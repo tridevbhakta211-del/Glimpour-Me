@@ -1,0 +1,255 @@
+{
+  "appTitle": "Water Sort",
+  "homeSubtitle": "EIN GEMÜTLICHES FARBSORTIER-SPIEL",
+  "homeLevelPill": "Level {level}",
+  "@homeLevelPill": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "startGame": "Spiel starten",
+  "continueGame": "Fortsetzen",
+  "gameModes": "Spielmodi",
+  "customization": "Anpassung",
+  "howToPlay": "Spielanleitung",
+  "settings": "Einstellungen",
+  "gameModesTitle": "SPIELMODI",
+  "selectLevel": "Level auswählen",
+  "randomPuzzle": "Zufälliges Rätsel",
+  "multiplayer": "Mehrspieler",
+  "tubeCapacity": "RÖHRCHEN-KAPAZITÄT",
+  "playPuzzle": "RÄTSEL SPIELEN",
+  "selectProfileTitle": "PROFIL AUSWÄHLEN",
+  "createNewProfile": "+ NEUES PROFIL ERSTELLEN",
+  "createProfileTitle": "PROFIL ERSTELLEN",
+  "enterProfileName": "Profilnamen eingeben",
+  "selectAvatarEmoji": "AVATAR-EMOJI AUSWÄHLEN",
+  "createUpper": "ERSTELLEN",
+  "editProfileTitle": "PROFIL BEARBEITEN",
+  "saveChanges": "ÄNDERUNGEN SPEICHERN",
+  "levelsTitle": "Level",
+  "howToPlayTitle": "SPIELANLEITUNG",
+  "howToPlayStep": "SCHRITT {stepNumber}",
+  "@howToPlayStep": {
+    "placeholders": {
+      "stepNumber": {
+        "type": "int"
+      }
+    }
+  },
+  "howToPlayStep1Title": "Wähle ein Röhrchen",
+  "howToPlayStep1Desc": "Tippe auf ein Röhrchen, um es auszuwählen. Es schwebt nach oben und leuchtet auf.",
+  "howToPlayStep2Title": "In passende Farbe gießen",
+  "howToPlayStep2Desc": "Tippe auf ein anderes Röhrchen zum Umfüllen. Wasser kann nur auf dieselbe Farbe oder in ein leeres Röhrchen gegossen werden.",
+  "howToPlayStep3Title": "Sortiere alle Farben",
+  "howToPlayStep3Desc": "Ordne alle Wassersegmente so an, dass jedes Röhrchen nur eine einzige Farbe enthält.",
+  "howToPlayStep4Title": "Senioren- & kinderfreundlich",
+  "howToPlayStep4Desc": "Nutze die eindeutigen Symbole in den Wasserblöcken, um Farben ohne Anstrengung für die Augen zu unterscheiden.",
+  "gotIt": "Verstanden!",
+  "multiplayerTitle": "MEHRSPIELER",
+  "createRoom": "RAUM ERSTELLEN",
+  "diffEasy": "EINFACH",
+  "diffMedium": "MITTEL",
+  "diffHard": "SCHWER",
+  "diffExpert": "EXPERTE",
+  "diffExtreme": "EXTREM",
+  "roomCode": "RAUM-CODE",
+  "roomCodeCopied": "Raum-Code in die Zwischenablage kopiert",
+  "playThisPuzzle": "DIESES RÄTSEL SPIELEN",
+  "joinRoom": "RAUM BEITRETEN",
+  "enterCodeHint": "CODE EINGEBEN (Z. B. {code})",
+  "@enterCodeHint": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "joinPuzzle": "RÄTSEL BEITRETEN",
+  "invalidRoomCode": "Ungültiger Raum-Code. Bitte überprüfen und erneut versuchen.",
+  "levelSolvable": "Level ist lösbar",
+  "levelNotSolvable": "Level ist nicht lösbar",
+  "random": "ZUFALL",
+  "levelTitle": "LEVEL {levelNumber}",
+  "@levelTitle": {
+    "placeholders": {
+      "levelNumber": {
+        "type": "int"
+      }
+    }
+  },
+  "retry": "Wiederholen",
+  "undo": "RÜCKGÄNGIG",
+  "moves": "ZÜGE",
+  "check": "PRÜFEN",
+  "hint": "HINWEIS",
+  "noSolutionPossible": "Aus dem aktuellen Zustand ist keine Lösung möglich. Versuche, einige Züge rückgängig zu machen!",
+  "levelComplete": "LEVEL ABGESCHLOSSEN!",
+  "levelCompleteRandomDesc": "Du hast dieses {difficulty}-Rätsel in {moveCount} Zügen gelöst.",
+  "@levelCompleteRandomDesc": {
+    "placeholders": {
+      "difficulty": {
+        "type": "String"
+      },
+      "moveCount": {
+        "type": "int"
+      }
+    }
+  },
+  "levelCompleteDesc": "Du hast Level {levelNumber} in {moveCount} Zügen gelöst.",
+  "@levelCompleteDesc": {
+    "placeholders": {
+      "levelNumber": {
+        "type": "int"
+      },
+      "moveCount": {
+        "type": "int"
+      }
+    }
+  },
+  "playAgain": "Nochmals spielen",
+  "nextLevel": "Nächstes Level",
+  "home": "Hauptmenü",
+  "buyMeACoffeeWithEmoji": "Gib mir einen Kaffee aus ☕",
+  "timesUp": "DIE ZEIT IST UM!",
+  "timesUpDesc": "Dir ist die Zeit zum Sortieren der Wasserfarben ausgegangen.",
+  "tryAgain": "Erneut versuchen",
+  "restartLevel": "LEVEL NEU STARTEN?",
+  "restartLevelDesc": "Bist du sicher, dass du das aktuelle Level neu starten möchtest? Dein aktueller Fortschritt geht verloren.",
+  "restart": "Neustart",
+  "cancel": "Abbrechen",
+  "cancelUpper": "ABBRECHEN",
+  "backupExportedSuccess": "Backup erfolgreich exportiert.",
+  "backupExportFailed": "Export des Backups fehlgeschlagen.",
+  "backupImportedSuccess": "Backup erfolgreich importiert.",
+  "backupImportInvalid": "Ungültiges Backup-Dateiformat.",
+  "backupImportFailed": "Import des Backups fehlgeschlagen.",
+  "resetProgressTitle": "Fortschritt zurücksetzen?",
+  "resetProgressDesc": "Dadurch werden alle abgeschlossenen Level, Sterne und gespeicherten Zustände für dieses Profil gelöscht. Diese Aktion kann nicht rückgängig gemacht werden.",
+  "resetUpper": "ZURÜCKSETZEN",
+  "progressResetSuccess": "Fortschritt wurde zurückgesetzt.",
+  "settingsTitle": "EINSTELLUNGEN",
+  "sectionGameplayRules": "SPIELEINSTELLUNGEN",
+  "settingTimerTitle": "Gameplay-Timer",
+  "settingTimerDesc": "Füge Levels einen Countdown-Timer für eine zusätzliche Herausforderung hinzu oder lasse ihn ausgeschaltet, um entspannt zu spielen.",
+  "settingHintHelperTitle": "Hinweis-Helfer",
+  "settingHintHelperDesc": "Zeige während des Spiels eine Hinweis-Schaltfläche an, um den nächsten optimalen Zug hervorzuheben.",
+  "settingCheckButtonTitle": "Prüfen-Schaltfläche",
+  "settingCheckButtonDesc": "Ersetze die Hinweis-Schaltfläche durch eine Prüfen-Schaltfläche, die per Tooltip anzeigt, ob das Level lösbar ist, ohne direkte Hinweise zu geben.",
+  "settingSuperHardTitle": "Super-schwerer Schwierigkeitsgrad",
+  "settingSuperHardDesc": "Zeige nur die oberste Farbe an. Alle darunter verborgenen Flüssigkeitssegmente sind rein weiß.",
+  "settingDecrementMovesTitle": "Züge bei Rückgängig verringern",
+  "settingDecrementMovesDesc": "Verringere den Zugzähler, wenn ein Zug rückgängig gemacht wird.",
+  "sectionAudioAnimations": "AUDIO & ANIMATIONEN",
+  "settingSoundEffectsTitle": "Soundeffekte",
+  "settingSoundEffectsDesc": "Geräusche beim Umfüllen von Flüssigkeiten, Töne beim Fertigstellen von Röhrchen und Siegesfanfaren.",
+  "settingTurnOffAnimationsTitle": "Animationen ausschalten",
+  "settingTurnOffAnimationsDesc": "Sofortiges Gameplay. Deaktiviert Gießphysik, Wellen, Effekte und alle Soundeffekte.",
+  "sectionBackupRestore": "SICHERUNG & WIEDERHERSTELLUNG",
+  "actionExportBackupTitle": "Backup exportieren",
+  "actionExportBackupDesc": "Sichere deinen Fortschritt",
+  "actionImportBackupTitle": "Backup importieren",
+  "actionImportBackupDesc": "Stelle deinen Fortschritt wieder her",
+  "sectionSupportAbout": "SUPPORT & INFO",
+  "actionReportBugsTitle": "Fehler melden / Vorschläge",
+  "actionReportBugsDesc": "Öffne GitHub, um Fehlerberichte einzureichen oder neue Funktionen vorzuschlagen.",
+  "actionBuyCoffeeTitle": "Gib mir einen Kaffee aus",
+  "actionBuyCoffeeDesc": "Unterstütze die unabhängige Entwicklung und zukünftige Spiel-Updates.",
+  "actionResetAllProgressTitle": "Gesamten Fortschritt zurücksetzen",
+  "actionResetAllProgressDesc": "Lösche alle gelösten Level-Einträge, Sterne und gespeicherten Zustände.",
+  "themeMidnight": "MITTERNACHT",
+  "themeCyberpunk": "CYBERPUNK",
+  "themeForest": "WALD",
+  "themeSpace": "WELTRAUM",
+  "themeRetro": "RETRO",
+  "themeSunset": "SONNENUNTERGANG",
+  "themeNeon": "NEON",
+  "themeOcean": "OZEAN",
+  "themeVolcano": "VULKAN",
+  "themeAurora": "AURORA",
+  "themeLavender": "LAVENDEL",
+  "themeDesert": "WÜSTE",
+  "themeGlitch": "GLITCH",
+  "themeSakura": "SAKURA",
+  "themeMonochrome": "MONOCHROM",
+  "themeAquamarine": "AQUAMARIN",
+  "themeSolar": "SOLAR",
+  "customizationTitle": "ANPASSUNG",
+  "themePalettesTitle": "THEMEN-PALETTEN",
+  "customizeLiquidColorsTitle": "FLÜSSIGKEITSFARBEN ANPASSEN",
+  "jsonUpper": "JSON",
+  "liquidColorsResetSuccess": "Flüssigkeitsfarben auf Standard zurückgesetzt.",
+  "resetAllUpper": "Alles zurücksetzen",
+  "visualsTitle": "OPTIK",
+  "frostSolvedTubesTitle": "Gelöste Röhrchen gefrieren",
+  "frostSolvedTubesDesc": "Wende einen Mattglas-Effekt auf fertiggestellte Röhrchen an, um dich leicht auf die aktiven zu konzentrieren.",
+  "tubeThicknessTitle": "Röhrchen-Dicke",
+  "tubeThicknessDesc": "Wähle, wie breit oder dünn die Röhrchen auf dem Bildschirm erscheinen.",
+  "tubeThicknessSlim": "Schmal",
+  "tubeThicknessMedium": "Mittel",
+  "tubeThicknessWide": "Breit",
+  "tubeThicknessAdaptive": "Anpassen",
+  "customBackgroundTitle": "Benutzerdefiniertes Hintergrundbild",
+  "customBackgroundDesc": "Wähle ein eigenes Bild von deinem Gerät als Spielhintergrund.",
+  "customBackgroundSetSuccess": "Benutzerdefiniertes Hintergrundbild erfolgreich festgelegt.",
+  "changeImage": "Bild ändern",
+  "setBackgroundImage": "Hintergrundbild festlegen",
+  "customBackgroundRemovedSuccess": "Benutzerdefiniertes Hintergrundbild entfernt.",
+  "customizeColorTitle": "FARBE ANPASSEN",
+  "hexNumber": "HEX #",
+  "iconColorTitle": "ICON-FARBE",
+  "whiteUpper": "WEISS",
+  "blackUpper": "SCHWARZ",
+  "hslAdjustmentTitle": "HSL-ANPASSUNG",
+  "palettePresetsTitle": "PALETTEN-VOREINSTELLUNGEN",
+  "defaultUpper": "STANDARD",
+  "applyUpper": "ANWENDEN",
+  "themeJsonTitle": "THEMEN-JSON",
+  "themeJsonCopiedSuccess": "Themen-JSON in die Zwischenablage kopiert.",
+  "themeJsonDesc": "Kopiere, füge ein oder bearbeite 16 Flüssigkeitsfarben im Format eines JSON-Arrays aus Hex-Codes.",
+  "jsonMustBe16Hex": "JSON muss eine Liste von 16 Hex-Farben sein.",
+  "jsonItemMustBeHex": "Jedes Farbelement muss eine Hex-Zeichenkette sein.",
+  "themeAppliedSuccess": "Design erfolgreich angewendet.",
+  "invalidJsonSyntax": "Ungültige JSON-Syntax.",
+  "mustContainExactColors": "Muss genau {count} Farben enthalten ({found} gefunden).",
+  "@mustContainExactColors": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "found": {
+        "type": "int"
+      }
+    }
+  },
+  "invalidHexColor": "Ungültige Hex-Farbe: {item}",
+  "@invalidHexColor": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "sectionLanguage": "SPRACHE",
+  "settingLanguageTitle": "Sprache",
+  "settingLanguageDesc": "Wähle deine bevorzugte App-Sprache oder folge dem System.",
+  "localeSystem": "System",
+  "localeSystemDesc": "Gerätesprache verwenden",
+  "chooseLanguageTitle": "Sprache wählen",
+  "localeEn": "English",
+  "localeDe": "Deutsch",
+  "followTwitter": "FOLGE MIR AUF TWITTER",
+  "followMastodon": "Folge mir auf Mastodon",
+  "themeChristmas": "WEIHNACHTEN",
+  "holidayModeTitle": "Feiertagsmodus",
+  "holidayModeDesc": "Festliche Winterhintergründe, Schneefall und Feiertagseffekte.",
+  "holidayGreeting": "FROHE FEIERTAGE",
+  "holidayBackgroundsTitle": "Feiertagsszenen",
+  "holidayDialogTitle": "FROHE FEIERTAGE!",
+  "holidayDialogMessage": "Ich wünsche dir eine schöne Weihnachtszeit! Probiere unser neues festliches Feiertagsthema mit Winterszenen und Schneefall aus.",
+  "holidayDialogTryBtn": "FEIERTAGSMODUS TESTEN",
+  "holidayDialogLaterBtn": "VIELLEICHT SPÄTER",
+  "homeGiftMe": "GESCHENK"
+}

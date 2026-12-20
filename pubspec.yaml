@@ -47,6 +47,8 @@ dependencies:
   path_provider: ^2.1.4
   file_picker: ^13.1.0
   material_ui: any
+  google_mobile_ads: ^5.3.1
+  shared_preferences: ^2.3.3
 dev_dependencies:
   flutter_test:
     sdk: flutter

@@ -464,7 +464,6 @@ class SettingsView extends ConsumerWidget {
                           size: 16,
                         ),
                       ),
-                      ),
                       _buildDivider(),
                       _buildActionRow(
                         icon: Icons.restart_alt_rounded,

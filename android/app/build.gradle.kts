@@ -56,6 +56,8 @@ android {
 
     buildTypes {
         release {
+            isMinifyEnabled = false
+            isShrinkResources = false
             val alias = keystoreProperties["keyAlias"] as? String
             val keyPwd = keystoreProperties["keyPassword"] as? String
             val storePath = keystoreProperties["storeFile"] as? String

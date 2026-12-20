@@ -582,10 +582,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get followTwitter => 'FOLGE MIR AUF TWITTER';
-
-  @override
-  String get followMastodon => 'Folge mir auf Mastodon';
-
   @override
   String get themeChristmas => 'WEIHNACHTEN';
 

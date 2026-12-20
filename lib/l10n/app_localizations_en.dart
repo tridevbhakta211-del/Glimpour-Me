@@ -357,7 +357,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionReportBugsDesc =>
-      'Open GitHub to submit bug reports or propose new features.';
+      'Send me an email to suggest ideas, share feedback, or report bugs to the creator.';
 
   @override
 
@@ -577,10 +577,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get followTwitter => 'FOLLOW ME ON TWITTER';
-
-  @override
-  String get followMastodon => 'Follow Me on Mastodon';
-
   @override
   String get themeChristmas => 'CHRISTMAS';
 

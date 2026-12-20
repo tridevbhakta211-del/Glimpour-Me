@@ -464,21 +464,6 @@ class SettingsView extends ConsumerWidget {
                           size: 16,
                         ),
                       ),
-                      _buildDivider(),
-                      _buildActionRow(
-                        icon: Icons.tag_rounded,
-                        title: l10n.followMastodon,
-                        onTap: () {
-                          HapticFeedback.lightImpact();
-                          _launchExternalUrl(
-                            'https://mastodon.social/@sidhant947',
-                          );
-                        },
-                        trailing: Icon(
-                          Icons.open_in_new_rounded,
-                          color: AppColors.subtext,
-                          size: 16,
-                        ),
                       ),
                       _buildDivider(),
                       _buildActionRow(

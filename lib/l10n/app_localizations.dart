@@ -737,7 +737,7 @@ abstract class AppLocalizations {
   /// No description provided for @actionReportBugsDesc.
   ///
   /// In en, this message translates to:
-  /// **'Open GitHub to submit bug reports or propose new features.'**
+  /// **'Send me an email to suggest ideas, share feedback, or report bugs to the creator.'**
   String get actionReportBugsDesc;
 
   /// No description provided for @actionBuyCoffeeTitle.
@@ -1152,13 +1152,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'FOLLOW ME ON TWITTER'**
   String get followTwitter;
-
-  /// No description provided for @followMastodon.
-  ///
-  /// In en, this message translates to:
-  /// **'Follow Me on Mastodon'**
-  String get followMastodon;
-
   /// No description provided for @themeChristmas.
   ///
   /// In en, this message translates to:

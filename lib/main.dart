@@ -41,6 +41,7 @@ class WaterSortApp extends ConsumerWidget {
     );
 
     return MaterialApp(
+      scaffoldMessengerKey: GlimPourDailyActions.messengerKey,
       locale: localeCode != null ? Locale(localeCode) : null,
       onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
       localizationsDelegates: [

@@ -17,7 +17,7 @@ class GlimPourDailyActions {
   // Official Google Android test interstitial ID.
   // Replace with your real AdMob interstitial ad unit ID before Play Store release.
   static const String _testInterstitialId =
-      'ca-app-pub-3940256099942544/1033173712';
+      'ca-app-pub-7396765760946610/8474057127';
 
   static const String _lastShownKey = 'glimpour_last_daily_ad_day';
 

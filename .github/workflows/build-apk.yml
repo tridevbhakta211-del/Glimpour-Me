@@ -13,7 +13,8 @@ on:
           - aab
           - both
   push:
-    branches: [ main ]
+    branches:
+      - main
 
 concurrency:
   group: glimpour-me-${{ github.ref }}
@@ -57,21 +58,21 @@ PROPS
       - run: flutter pub get
 
       - name: Build Release APK
-        if: ${{ inputs.target != 'aab' }}
+        if: github.event_name == 'push' || inputs.target != 'aab'
         run: flutter build apk --release
 
       - uses: actions/upload-artifact@v4
-        if: ${{ inputs.target != 'aab' }}
+        if: github.event_name == 'push' || inputs.target != 'aab'
         with:
           name: glimpour-release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
 
       - name: Build Release AAB
-        if: ${{ inputs.target == 'aab' || inputs.target == 'both' || github.event_name == 'push' }}
+        if: github.event_name == 'push' || inputs.target == 'aab' || inputs.target == 'both'
         run: flutter build appbundle --release
 
       - uses: actions/upload-artifact@v4
-        if: ${{ inputs.target == 'aab' || inputs.target == 'both' || github.event_name == 'push' }}
+        if: github.event_name == 'push' || inputs.target == 'aab' || inputs.target == 'both'
         with:
           name: glimpour-release-aab
           path: build/app/outputs/bundle/release/app-release.aab

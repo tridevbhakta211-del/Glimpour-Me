@@ -1,0 +1,2 @@
+-keep class androidx.work.impl.WorkDatabase_Impl { <init>(); }
+-keepclassmembers class * extends androidx.room.RoomDatabase { <init>(); }

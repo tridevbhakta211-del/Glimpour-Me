@@ -633,23 +633,6 @@ class _GameViewState extends ConsumerState<GameView> {
                       Navigator.pop(context);
                     },
                   ),
-                  const SizedBox(height: 12),
-                  TangibleButton(
-                    isSecondary: true,
-                    height: 50,
-                    onPressed: () async {
-                      final Uri url = Uri.parse('https://ko-fi.com/sidhant947');
-                      try {
-                        if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
-                          await launchUrl(url, mode: LaunchMode.platformDefault);
-                        }
-                      } catch (_) {
-                        try {
-                          await launchUrl(url, mode: LaunchMode.platformDefault);
-                        } catch (_) {}
-                      }
-                    },
-                  ),
                 ],
               ),
             ],

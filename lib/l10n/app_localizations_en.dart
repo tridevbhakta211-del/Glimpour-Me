@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Water Sort';
+  String get appTitle => 'GlimPour';
 
   @override
   String get homeSubtitle => 'A COZY COLOR SORTING GAME';

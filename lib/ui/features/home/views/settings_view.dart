@@ -33,7 +33,7 @@ class SettingsView extends ConsumerWidget {
           .exportBackupJson();
       final bytes = Uint8List.fromList(utf8.encode(jsonString));
       final fileName =
-          'watersort_backup_${DateTime.now().toIso8601String().replaceAll(':', '-').split('.').first}.json';
+          'glimpour_backup_${DateTime.now().toIso8601String().replaceAll(':', '-').split('.').first}.json';
       final uri = await FilePicker.saveFile(
         fileName: fileName,
         bytes: bytes,

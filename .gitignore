@@ -50,3 +50,5 @@ app.*.map.json
 # Signing
 *.jks
 key.properties
+android/app/upload-keystore.jks
+android/key.properties

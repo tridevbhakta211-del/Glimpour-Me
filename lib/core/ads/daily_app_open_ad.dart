@@ -1,10 +1,11 @@
 import 'dart:async';
+import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class DailyAppOpenAd {
   static const String _prefKey = 'last_app_open_ad_date';
-  static const String _adUnitId = 'ca-app-pub-7396765760946610/8474057127';
+  static const String _adUnitId = 'ca-app-pub-7396765760946610/5984900240';
 
   static bool _isShowingAd = false;
   static bool _sdkInitialized = false;
@@ -33,8 +34,6 @@ class DailyAppOpenAd {
     _sdkInitialized = true;
   }
 
-  /// Forces the first-open ad of the current calendar day before resolving.
-  /// Retries once on load failure; safe to call every day forever.
   static Future<void> showIfNeeded({
     Duration loadTimeout = const Duration(seconds: 8),
   }) async {
@@ -62,6 +61,7 @@ class DailyAppOpenAd {
                 if (!completed.isCompleted) completed.complete();
               },
               onAdFailedToShowFullScreenContent: (ad, error) {
+                debugPrint('DailyAppOpenAd show failed: $error');
                 _isShowingAd = false;
                 ad.dispose();
                 if (!completed.isCompleted) completed.complete();
@@ -70,6 +70,7 @@ class DailyAppOpenAd {
             ad.show();
           },
           onAdFailedToLoad: (error) {
+            debugPrint('DailyAppOpenAd load failed: $error');
             _isShowingAd = false;
             if (!completed.isCompleted) completed.complete();
           },

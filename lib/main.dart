@@ -13,7 +13,7 @@ import 'package:watersort/ui/features/home/views/home_view.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  DailyAppOpenAd.showIfNeeded();
+  await DailyAppOpenAd.showIfNeeded();
 
   final hiveService = HiveService();
   await hiveService.init();

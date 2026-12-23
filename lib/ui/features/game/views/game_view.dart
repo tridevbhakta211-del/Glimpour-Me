@@ -12,6 +12,7 @@ import 'package:watersort/ui/core/widgets/tangible_button.dart';
 import 'package:watersort/ui/features/game/view_models/game_view_model.dart';
 import 'package:watersort/ui/providers.dart';
 import 'package:watersort/ui/features/game/views/water_sort_game.dart';
+import 'package:watersort/core/ads/level_milestone_ad_gate.dart';
 
 class GameView extends ConsumerStatefulWidget {
   const GameView({
@@ -597,6 +598,17 @@ class _GameViewState extends ConsumerState<GameView> {
                     text: state.isRandomMode ? l10n.playAgain : l10n.nextLevel,
                     height: 50,
                     onPressed: () async {
+                      final navigator = Navigator.of(context);
+                      final locked = await LevelMilestoneAdGate.isNextLevelLocked(widget.levelNumber);
+                      if (!mounted) return;
+                      if (locked) {
+                        final ok = await LevelMilestoneAdGate.unlockNextLevelWithAdOrFallback(
+                          context: context,
+                          completedLevel: widget.levelNumber,
+                        );
+                        if (!ok || !mounted) return;
+                      }
+                      navigator;
                       final notifier = ref.read(gameViewModelProvider.notifier);
                       await notifier.completeLevel();
                       if (!mounted) return;

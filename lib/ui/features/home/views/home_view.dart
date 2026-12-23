@@ -50,7 +50,7 @@ class _HomeViewState extends ConsumerState<HomeView> {
   }
 
   Future<void> _launchKofi() async {
-    final Uri url = Uri.parse('mailto:tridevbhakta211@gmail.com?subject=GlimPour%20Feedback');
+    final Uri url = Uri.parse('Made With Love By Tridev Bhakta (TRIK LABS) Thank you Family!');
     try {
       if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
         await launchUrl(url, mode: LaunchMode.platformDefault);

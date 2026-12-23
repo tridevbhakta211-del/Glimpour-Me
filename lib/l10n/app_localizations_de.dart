@@ -9,7 +9,7 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
-  String get appTitle => 'GlimPour';
+  String get appTitle => 'Made With Love By Tridev Bhakta (TRIK LABS) Thank you Family!';
 
   @override
   String get homeSubtitle => 'EIN GEMÜTLICHES FARBSORTIER-SPIEL';

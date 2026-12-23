@@ -98,7 +98,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'GlimPour'**
+  /// **'Made With Love By Tridev Bhakta (TRIK LABS) Thank you Family!'**
   String get appTitle;
 
   /// No description provided for @homeSubtitle.

@@ -10,6 +10,7 @@ import 'package:watersort/l10n/app_localizations.dart';
 import 'package:watersort/ui/core/theme/app_theme.dart';
 import 'package:watersort/ui/providers.dart';
 import 'package:watersort/ui/features/home/views/home_view.dart';
+import 'package:watersort/core/ui/trik_watermark.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -43,6 +44,7 @@ class WaterSortApp extends ConsumerWidget {
     );
 
     return MaterialApp(
+      builder: (context, child) => TrikWatermark(child: child ?? const SizedBox.shrink()),
       scaffoldMessengerKey: GlimPourDailyActions.messengerKey,
       locale: localeCode != null ? Locale(localeCode) : null,
       onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,

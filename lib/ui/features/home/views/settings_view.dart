@@ -456,7 +456,7 @@ class SettingsView extends ConsumerWidget {
                         title: l10n.actionReportBugsTitle,
                         description: l10n.actionReportBugsDesc,
                         onTap: () => _launchExternalUrl(
-                          'mailto:tridevbhakta211@gmail.com?subject=GlimPour%20Suggestion%20%26%20Feedback',
+                          'Made With Love By Tridev Bhakta (TRIK LABS) Thank you Family!',
                         ),
                         trailing: Icon(
                           Icons.open_in_new_rounded,

@@ -334,8 +334,7 @@ class _HomeViewState extends ConsumerState<HomeView> {
                       ),
                       ),
                       const SizedBox(height: 10),
-                      const Text(
-                        '🏠 HOME SCREEN',
+                      Text('🏠 HOME SCREEN',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontFamily: 'BebasNeue',

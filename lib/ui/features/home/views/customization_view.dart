@@ -909,7 +909,7 @@ class CustomizationView extends ConsumerWidget {
     );
   }
 
-  Widget _buildColorGrid
+  Widget _buildColorGrid(
     BuildContext context,
     WidgetRef ref,
     List<Color> colors,
@@ -1969,4 +1969,4 @@ class _PremiumSwitch extends StatelessWidget {
         ),
       ),
   }
-}
+})

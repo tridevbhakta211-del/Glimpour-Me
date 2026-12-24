@@ -360,7 +360,11 @@ class _GameViewState extends ConsumerState<GameView> {
               ),
             ),
             if (state.isHintHelperEnabled)
-              if (state.isCheckButtonEnabled)
+              if (state.isCheckButtonEnabled) ...[
+                    _buildLiveSolvabilityBadge(context, state),
+                    const SizedBox(width: 6),
+                  ],
+                  if (state.isCheckButtonEnabled)
                 Tooltip(
                   key: _solvabilityTooltipKey,
                   message: _solvabilityTooltipMessage ?? l10n.levelSolvable,
@@ -528,6 +532,54 @@ class _GameViewState extends ConsumerState<GameView> {
         ? RepaintBoundary(child: GameWidget(game: _game!))
         : const SizedBox.shrink();
   }
+  Widget _buildLiveSolvabilityBadge(BuildContext context, GameViewState state) {
+    if (!state.isCheckButtonEnabled) return const SizedBox.shrink();
+    final msg = (_solvabilityTooltipMessage ?? '').toLowerCase();
+    final bool isSolvable = !(msg.contains('not') || msg.contains('dead') || msg.contains('stuck'));
+    final Color accent = isSolvable ? const Color(0xFF00E676) : const Color(0xFFFF5252);
+    final String label = isSolvable ? 'LIVE: CLEARABLE' : 'LIVE: COOKED / STUCK';
+
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 220),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: accent.withValues(alpha: 0.16),
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: accent.withValues(alpha: 0.7), width: 1.2),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            isSolvable ? Icons.bolt_rounded : Icons.local_fire_department_rounded,
+            size: 14,
+            color: accent,
+          ),
+          const SizedBox(width: 5),
+          Text(
+            label,
+            style: TextStyle(
+              color: accent,
+              fontSize: 11,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 0.6,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  String _egoRoastForLevel(int level) {
+    const roasts = [
+      'Even a goldfish could pour those tubes. Let us see if your brain survives the next one.',
+      'Warm-up over. Your ego is about to get poured down the drain.',
+      'Congrats, you matched colors. Try not to rage-quit the next board.',
+      'Not bad... for someone still buffering on basic logic.',
+    ];
+    return roasts[level % roasts.length];
+  }
+
 
   void _showCompleteDialog() {
     final state = ref.read(gameViewModelProvider);
@@ -567,15 +619,14 @@ class _GameViewState extends ConsumerState<GameView> {
               ),
               const SizedBox(height: 20),
               Text(
-                l10n.levelComplete,
-                style: TextStyle(
-                  fontFamily: 'BebasNeue',
-                  fontSize: 28,
-                  fontWeight: FontWeight.w900,
-                  color: AppColors.headingWhite,
-                  letterSpacing: 1.0,
+                  'Congratulations! You have completed this level ✅',
+                  textAlign: TextAlign.center,
                 ),
-              ),
+                const SizedBox(height: 8),
+                Text(
+                  _egoRoastForLevel(state.level?.levelNumber ?? widget.levelNumber),
+                  textAlign: TextAlign.center,
+                ),
               const SizedBox(height: 8),
               Text(
                 state.isRandomMode
@@ -595,7 +646,7 @@ class _GameViewState extends ConsumerState<GameView> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   TangibleButton(
-                    text: state.isRandomMode ? l10n.playAgain : l10n.nextLevel,
+                    text: state.isRandomMode ? l10n.playAgain : "Can U Complete This Next Level 😂 I Bet You Can't",
                     height: 50,
                     onPressed: () async {
                       final notifier = ref.read(gameViewModelProvider.notifier);

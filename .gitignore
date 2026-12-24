@@ -53,3 +53,4 @@ key.properties
 android/app/upload-keystore.jks
 android/key.properties
 .asset_backups/
+.audit_images/

@@ -11,7 +11,7 @@ class TextBootLoader extends StatefulWidget {
     super.key,
     required this.builder,
     this.onInit,
-    this.minShowDuration = const Duration(milliseconds: 450),
+    this.minShowDuration = const Duration(seconds: 3),
     this.maxWaitDuration = const Duration(seconds: 4),
   });
 

@@ -359,18 +359,19 @@ class _GameViewState extends ConsumerState<GameView> {
                 ],
               ),
             ),
-            if (state.isHintHelperEnabled)
-              if (state.isCheckButtonEnabled) ...[
-                    IconButton(
-  icon: Icon(
-    state.isCheckButtonEnabled ? Icons.fact_check : Icons.fact_check_outlined,
-  ),
-  tooltip: 'Toggle Live Check',
-  onPressed: () => ref.read(gameViewModelProvider.notifier).toggleInLevelCheck(),
-),
-                    _buildLiveSolvabilityBadge(context, state),
-                    const SizedBox(width: 6),
-                  ],
+              if (state.isHintHelperEnabled) ...[
+                IconButton(
+                  icon: Icon(
+                    state.isCheckButtonEnabled ? Icons.fact_check : Icons.fact_check_outlined,
+                  ),
+                  tooltip: 'Toggle Live Check',
+                  onPressed: () => ref.read(gameViewModelProvider.notifier).toggleInLevelCheck(),
+                ),
+                if (state.isCheckButtonEnabled) ...[
+                  _buildLiveSolvabilityBadge(context, state),
+                  const SizedBox(width: 6),
+                ],
+              ],
                   if (state.isCheckButtonEnabled)
                 Tooltip(
                   key: _solvabilityTooltipKey,

@@ -176,12 +176,35 @@ isUndoDecrementsMovesEnabled: isUndoDecrementsMovesEnabled ?? this.isUndoDecreme
 
 class GameViewModel extends StateNotifier<GameViewModelState> {
 
+    Timer? _liveCheckTimer;
+  int _liveCheckToken = 0;
+
   void toggleInLevelCheck() {
     final next = !state.isCheckButtonEnabled;
+    _liveCheckTimer?.cancel();
+    _liveCheckToken++;
     state = state.copyWith(
       isCheckButtonEnabled: next,
-      isLevelSolvable: _computeLevelSolvable(state.level),
+      isLevelSolvable: next ? state.isLevelSolvable : true,
     );
+    if (next) {
+      scheduleLiveCheck(delay: Duration.zero);
+    }
+  }
+
+  void scheduleLiveCheck({Duration delay = const Duration(seconds: 3)}) {
+    _liveCheckTimer?.cancel();
+    final token = ++_liveCheckToken;
+    if (!state.isCheckButtonEnabled || state.level == null) return;
+    _liveCheckTimer = Timer(delay, () async {
+      if (token != _liveCheckToken || !state.isCheckButtonEnabled || state.level == null) return;
+      final tubes = state.level!.tubes
+          .map((t) => Tube(id: t.id, capacity: t.capacity, colors: List.of(t.colors)))
+          .toList();
+      final solution = await LevelSolver.solveAsync(tubes);
+      if (token != _liveCheckToken || !state.isCheckButtonEnabled || state.level == null) return;
+      state = state.copyWith(isLevelSolvable: solution != null);
+    });
   }
 
   GameViewModel({
@@ -590,6 +613,7 @@ class GameViewModel extends StateNotifier<GameViewModelState> {
         pouringFromIndex: () => null,
         pouringToIndex: () => null,
       );
+    scheduleLiveCheck();
       return;
     }
 
@@ -673,6 +697,7 @@ class GameViewModel extends StateNotifier<GameViewModelState> {
     }
 
     void undoMove() {
+    scheduleLiveCheck();
       if (!state.canUndo || state.level == null) return;
 
       _solveGeneration++;
@@ -811,6 +836,8 @@ class GameViewModel extends StateNotifier<GameViewModelState> {
 
   @override
   void dispose() {
+    _liveCheckTimer?.cancel();
+    _liveCheckToken++;
     _timer?.cancel();
     super.dispose();
   }

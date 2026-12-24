@@ -332,9 +332,23 @@ class _HomeViewState extends ConsumerState<HomeView> {
                         color: AppColors.subtext,
                         letterSpacing: 1.2,
                       ),
+                      const SizedBox(height: 10),
+                      const Text(
+                        '🏠 HOME SCREEN',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontFamily: 'BebasNeue',
+                          fontSize: 30,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 1.8,
+                          color: AppColors.headingWhite,
+                        ),
+                      ),
                     ),
                     const Spacer(flex: 2),
                     if (state.progress != null) ...[
+                      const Text('CURRENT LEVEL', style: TextStyle(fontFamily: 'BebasNeue', fontSize: 12, letterSpacing: 1.5, color: AppColors.subtext)),
+                      const SizedBox(height: 4),
                       Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 22,
@@ -395,41 +409,19 @@ class _HomeViewState extends ConsumerState<HomeView> {
                     ),
                     const SizedBox(height: 12),
                     TangibleButton(
-                      text: l10n.gameModes,
+                      text: 'GAME MODES (LEVELS)',
                       isSecondary: true,
                       onPressed: () => _showGameModesSheet(context),
                     ),
                     const SizedBox(height: 12),
                     TangibleButton(
-                        text: 'OPEN',
+                        text: 'HOW TO PLAY',
                       isSecondary: true,
                       onPressed: () => Navigator.push(
                         context,
                         MaterialPageRoute(
                             builder: (context) => const HowToPlayView(),
-                        ),
-                      ),
                     ),
-                    const SizedBox(height: 12),
-                    TangibleButton(
-                        text: 'OPEN',
-                      isSecondary: true,
-                      onPressed: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const HowToPlayView(),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    TangibleButton(
-                      text: l10n.settings,
-                      isSecondary: true,
-                      onPressed: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const SettingsView(),
-                        ),
                       ),
                     ),
                     const Spacer(),

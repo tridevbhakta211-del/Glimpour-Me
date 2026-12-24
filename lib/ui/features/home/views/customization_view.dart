@@ -218,7 +218,7 @@ class CustomizationView extends ConsumerWidget {
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
                   children: [
                     _buildSectionHeader(
-                    title: const Text(''),
+                    title: '',
                       trailing: Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 10,
@@ -317,7 +317,7 @@ class CustomizationView extends ConsumerWidget {
                       ],
                     ),
                     _buildSectionHeader(
-                    title: const Text(''),
+                    title: '',
                       trailing: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -1964,12 +1964,13 @@ class _PremiumSwitch extends StatelessWidget {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: value ? AppColors.accent : const Color(0xFF888896),
-                  );
+                  ),
                 ),
               ),
             ),
           ],
         ),
       ),
+      );
   }
-})
+}

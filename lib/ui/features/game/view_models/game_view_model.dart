@@ -198,12 +198,79 @@ class GameViewModel extends StateNotifier<GameViewModelState> {
     if (!state.isCheckButtonEnabled || state.level == null) return;
     _liveCheckTimer = Timer(delay, () async {
       if (token != _liveCheckToken || !state.isCheckButtonEnabled || state.level == null) return;
-      final List<Tube> tubes = state.level!.tubes.map((t) => t.copyWith(colors: List.of(t.colors))).toList();
+      final tubes = state.level!.tubes
+          .map((t) => Tube(id: t.id, capacity: t.capacity, colors: List.of(t.colors)))
+          .toList();
       final solution = await LevelSolver.solveAsync(tubes);
       if (token != _liveCheckToken || !state.isCheckButtonEnabled || state.level == null) return;
       state = state.copyWith(isLevelSolvable: solution != null);
     });
   }
+
+  GameViewModel({
+    required this._progressRepository,
+    required this._levelGenerator,
+  }) : super(const GameViewModelState());
+
+  final ProgressRepository _progressRepository;
+  final LevelGenerator _levelGenerator;
+
+  Timer? _timer;
+
+  bool _shouldHaveTimer({required bool isRandom, required int levelNumber, required String difficulty}) {
+    if (!_progressRepository.isTimerEnabled()) {
+      return false;
+    }
+    if (isRandom) {
+      return difficulty != 'Easy';
+    } else {
+      return levelNumber >= 4;
+    }
+  }
+
+  int _calculateTimerDuration(int colorCount) {
+    return ((30 + (colorCount * 15)) * 1.5).round();
+  }
+
+  void _startTimer(int seconds) {
+    _timer?.cancel();
+    state = state.copyWith(timeLeft: () => seconds, isTimeOut: false);
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (state.timeLeft == null || state.timeLeft! <= 0) {
+        timer.cancel();
+        return;
+      }
+      final newTime = state.timeLeft! - 1;
+      if (newTime == 0) {
+        timer.cancel();
+        state = state.copyWith(
+          timeLeft: () => 0,
+          isTimeOut: true,
+        );
+        HapticFeedback.heavyImpact();
+      } else {
+        state = state.copyWith(timeLeft: () => newTime);
+      }
+    });
+  }
+
+  Future<void> loadLevel(int levelNumber) async {
+    _timer?.cancel();
+    state = const GameViewModelState(isLoading: true);
+
+    try {
+      final savedMap = _progressRepository.getSavedLevelState();
+      if (savedMap != null &&
+          savedMap['levelNumber'] == levelNumber &&
+          savedMap['isRandomMode'] == false) {
+        final savedTubes = (savedMap['tubes'] as List).map((t) {
+          final tMap = Map<dynamic, dynamic>.from(t as Map);
+          return Tube(
+            colors: (tMap['colors'] as List).map((c) => Color(c as int)).toList(),
+            capacity: tMap['capacity'] as int,
+          );
+        }).toList();
+
         final savedHistory = (savedMap['moveHistory'] as List).map((h) {
           final hMap = Map<dynamic, dynamic>.from(h as Map);
           final tubes = (hMap['tubes'] as List).map((t) {
@@ -289,6 +356,10 @@ class GameViewModel extends StateNotifier<GameViewModelState> {
       if (_shouldHaveTimer(isRandom: false, levelNumber: levelNumber, difficulty: '')) {
         _startTimer(_calculateTimerDuration(level.colorCount));
       }
+    } catch (e) {
+      state = state.copyWith(isLoading: false, error: 'Failed to load level: $e');
+    }
+  }
 
   Future<void> loadRandomLevel(
     String difficulty, {
@@ -770,3 +841,4 @@ class GameViewModel extends StateNotifier<GameViewModelState> {
     _timer?.cancel();
     super.dispose();
   }
+}

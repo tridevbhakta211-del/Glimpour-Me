@@ -532,7 +532,7 @@ class _GameViewState extends ConsumerState<GameView> {
         ? RepaintBoundary(child: GameWidget(game: _game!))
         : const SizedBox.shrink();
   }
-  Widget _buildLiveSolvabilityBadge(BuildContext context, GameViewState state) {
+  Widget _buildLiveSolvabilityBadge(BuildContext context, GameViewModelState state) {
     if (!state.isCheckButtonEnabled) return const SizedBox.shrink();
     final msg = (_solvabilityTooltipMessage ?? '').toLowerCase();
     final bool isSolvable = !(msg.contains('not') || msg.contains('dead') || msg.contains('stuck'));

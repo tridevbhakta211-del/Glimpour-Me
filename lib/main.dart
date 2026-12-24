@@ -1,3 +1,4 @@
+import 'core/ui/text_boot_loader.dart';
 import 'core/ads/daily_app_open_ad.dart';
 import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
 import 'glimpour_daily_actions.dart';
@@ -57,7 +58,10 @@ class WaterSortApp extends ConsumerWidget {
       theme: AppTheme.dark,
       darkTheme: AppTheme.dark,
       themeMode: ThemeMode.dark,
-      home: const HomeView(),
+      home: TextBootLoader(
+            onInit: () async {},
+            builder: (_) => const HomeView(),
+          ),
       debugShowCheckedModeBanner: false,
     );
   }

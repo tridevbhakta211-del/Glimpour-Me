@@ -218,6 +218,7 @@ class CustomizationView extends ConsumerWidget {
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
                   children: [
                     _buildSectionHeader(
+                    title: const Text(''),
                       trailing: Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 10,
@@ -316,6 +317,7 @@ class CustomizationView extends ConsumerWidget {
                       ],
                     ),
                     _buildSectionHeader(
+                    title: const Text(''),
                       trailing: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -371,6 +373,7 @@ class CustomizationView extends ConsumerWidget {
                                   .resetWaterColors();
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
+                                    content: const Text('Reset'),
                                   duration: const Duration(seconds: 2),
                                 ),
                               );
@@ -1361,7 +1364,7 @@ class CustomizationView extends ConsumerWidget {
                     FittedBox(
                       fit: BoxFit.scaleDown,
                       alignment: Alignment.centerLeft,
-                      child: Text(
+                      child: Text('CUSTOMIZE',
                         style: TextStyle(
                           fontFamily: 'BebasNeue',
                           fontSize: 13,
@@ -1961,7 +1964,7 @@ class _PremiumSwitch extends StatelessWidget {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: value ? AppColors.accent : const Color(0xFF888896),
-                  ),
+                  );
                 ),
               ),
             ),

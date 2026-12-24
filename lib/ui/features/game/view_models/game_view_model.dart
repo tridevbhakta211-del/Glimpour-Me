@@ -168,7 +168,7 @@ isUndoDecrementsMovesEnabled: isUndoDecrementsMovesEnabled ?? this.isUndoDecreme
   bool _computeLevelSolvable(GameLevel? level) {
     if (level == null) return true;
     try {
-      return LevelSolver.isSolvable(level);
+      return LevelSolver.solveSync(level.tubes) != null;
     } catch (_) {
       return true;
     }

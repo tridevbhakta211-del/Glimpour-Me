@@ -401,15 +401,18 @@ class _HomeViewState extends ConsumerState<HomeView> {
                     ),
                     const SizedBox(height: 12),
                     TangibleButton(
+                        text: 'OPEN',
                       isSecondary: true,
                       onPressed: () => Navigator.push(
                         context,
                         MaterialPageRoute(
+                            builder: (context) => const HowToPlayView(),
                         ),
                       ),
                     ),
                     const SizedBox(height: 12),
                     TangibleButton(
+                        text: 'OPEN',
                       isSecondary: true,
                       onPressed: () => Navigator.push(
                         context,

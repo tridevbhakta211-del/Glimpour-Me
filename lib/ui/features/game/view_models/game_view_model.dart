@@ -198,8 +198,8 @@ class GameViewModel extends StateNotifier<GameViewModelState> {
     if (!state.isCheckButtonEnabled || state.level == null) return;
     _liveCheckTimer = Timer(delay, () async {
       if (token != _liveCheckToken || !state.isCheckButtonEnabled || state.level == null) return;
-      final tubes = state.level!.tubes
-          .map((t) => Tube(id: t.id, capacity: t.capacity, colors: List.of(t.colors)))
+      final List<Tube> tubes = state.level!.tubes
+          .map((t) => Tube(colors: List.of(t.colors), capacity: t.capacity))
           .toList();
       final solution = await LevelSolver.solveAsync(tubes);
       if (token != _liveCheckToken || !state.isCheckButtonEnabled || state.level == null) return;

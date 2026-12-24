@@ -332,6 +332,7 @@ class _HomeViewState extends ConsumerState<HomeView> {
                         color: AppColors.subtext,
                         letterSpacing: 1.2,
                       ),
+                      ),
                       const SizedBox(height: 10),
                       const Text(
                         '🏠 HOME SCREEN',
@@ -343,11 +344,10 @@ class _HomeViewState extends ConsumerState<HomeView> {
                           letterSpacing: 1.8,
                           color: AppColors.headingWhite,
                         ),
-                      ),
                     ),
                     const Spacer(flex: 2),
                     if (state.progress != null) ...[
-                      const Text('CURRENT LEVEL', style: TextStyle(fontFamily: 'BebasNeue', fontSize: 12, letterSpacing: 1.5, color: AppColors.subtext)),
+                      Text('CURRENT LEVEL', style: TextStyle(fontFamily: 'BebasNeue', fontSize: 12, letterSpacing: 1.5, color: AppColors.subtext)),
                       const SizedBox(height: 4),
                       Container(
                         padding: const EdgeInsets.symmetric(

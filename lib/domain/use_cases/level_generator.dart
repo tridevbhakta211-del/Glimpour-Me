@@ -7,6 +7,12 @@ import 'package:watersort/domain/models/tube.dart';
 import 'package:watersort/ui/core/theme/app_colors.dart';
 
 class LevelGenerator {
+
+  static int difficultyTier(int levelNumber) {
+    if (levelNumber <= 50) return 0;
+    return ((levelNumber - 50) ~/ 3).clamp(1, 25);
+  }
+
   static const int _baseColors = 3;
   static const int _maxColors = 16;
 

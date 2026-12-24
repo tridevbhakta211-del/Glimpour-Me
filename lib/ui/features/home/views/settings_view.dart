@@ -1,3 +1,6 @@
+import 'customization_view.dart';
+import 'customization_view.dart';
+import 'customization_view.dart';
 import 'dart:convert';
 
 import 'package:file_picker/file_picker.dart';
@@ -118,6 +121,15 @@ class SettingsView extends ConsumerWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+          ListTile(
+            leading: const Icon(Icons.palette_outlined),
+            title: const Text('Customization'),
+            subtitle: const Text('Themes & tube styles'),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const CustomizationView()),
+            ),
+          ),
+
               Container(
                 width: 52,
                 height: 52,

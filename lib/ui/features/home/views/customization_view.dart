@@ -218,7 +218,6 @@ class CustomizationView extends ConsumerWidget {
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
                   children: [
                     _buildSectionHeader(
-                      title: l10n.themePalettesTitle,
                       trailing: Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 10,
@@ -317,7 +316,6 @@ class CustomizationView extends ConsumerWidget {
                       ],
                     ),
                     _buildSectionHeader(
-                      title: l10n.customizeLiquidColorsTitle,
                       trailing: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -373,7 +371,6 @@ class CustomizationView extends ConsumerWidget {
                                   .resetWaterColors();
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
-                                  content: Text(l10n.liquidColorsResetSuccess),
                                   duration: const Duration(seconds: 2),
                                 ),
                               );
@@ -415,7 +412,6 @@ class CustomizationView extends ConsumerWidget {
                         ],
                       ),
                     ),
-                    _buildLiquidColorsGrid(context, ref, state.customWaterColors),
                     _buildSectionHeader(title: l10n.visualsTitle),
                     _buildCardGroup(
                       children: [
@@ -913,7 +909,6 @@ class CustomizationView extends ConsumerWidget {
     );
   }
 
-  Widget _buildLiquidColorsGrid(
     BuildContext context,
     WidgetRef ref,
     List<Color> colors,
@@ -1366,7 +1361,6 @@ class CustomizationView extends ConsumerWidget {
                       fit: BoxFit.scaleDown,
                       alignment: Alignment.centerLeft,
                       child: Text(
-                        l10n.palettePresetsTitle,
                         style: TextStyle(
                           fontFamily: 'BebasNeue',
                           fontSize: 13,
@@ -1973,6 +1967,5 @@ class _PremiumSwitch extends StatelessWidget {
           ],
         ),
       ),
-    );
   }
 }

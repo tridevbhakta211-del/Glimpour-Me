@@ -361,6 +361,13 @@ class _GameViewState extends ConsumerState<GameView> {
             ),
             if (state.isHintHelperEnabled)
               if (state.isCheckButtonEnabled) ...[
+                    IconButton(
+  icon: Icon(
+    state.isCheckButtonEnabled ? Icons.fact_check : Icons.fact_check_outlined,
+  ),
+  tooltip: 'Toggle Live Check',
+  onPressed: () => ref.read(gameViewModelProvider.notifier).toggleInLevelCheck(),
+),
                     _buildLiveSolvabilityBadge(context, state),
                     const SizedBox(width: 6),
                   ],
@@ -534,35 +541,34 @@ class _GameViewState extends ConsumerState<GameView> {
   }
   Widget _buildLiveSolvabilityBadge(BuildContext context, GameViewModelState state) {
     if (!state.isCheckButtonEnabled) return const SizedBox.shrink();
-    final msg = (_solvabilityTooltipMessage ?? '').toLowerCase();
-    final bool isSolvable = !(msg.contains('not') || msg.contains('dead') || msg.contains('stuck'));
+    final bool isSolvable = state.isLevelSolvable;
     final Color accent = isSolvable ? const Color(0xFF00E676) : const Color(0xFFFF5252);
-    final String label = isSolvable ? 'LIVE: CLEARABLE' : 'LIVE: COOKED / STUCK';
+    final String label = isSolvable ? 'LIVE: CLEARABLE' : 'LIVE: COOKED';
 
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 220),
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      duration: const Duration(milliseconds: 180),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: accent.withValues(alpha: 0.16),
+        color: accent.withValues(alpha: 0.18),
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: accent.withValues(alpha: 0.7), width: 1.2),
+        border: Border.all(color: accent.withValues(alpha: 0.85), width: 1.4),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
             isSolvable ? Icons.bolt_rounded : Icons.local_fire_department_rounded,
-            size: 14,
+            size: 16,
             color: accent,
           ),
-          const SizedBox(width: 5),
+          const SizedBox(width: 6),
           Text(
             label,
             style: TextStyle(
               color: accent,
-              fontSize: 11,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.6,
+              fontSize: 12,
+              fontWeight: FontWeight.w900,
+              letterSpacing: 0.7,
             ),
           ),
         ],
@@ -647,7 +653,7 @@ class _GameViewState extends ConsumerState<GameView> {
                 children: [
                   TangibleButton(
                     text: state.isRandomMode ? l10n.playAgain : "Can U Complete This Next Level 😂 I Bet You Can't",
-                    height: 50,
+                    height: 64,
                     onPressed: () async {
                       final notifier = ref.read(gameViewModelProvider.notifier);
                       await notifier.completeLevel();

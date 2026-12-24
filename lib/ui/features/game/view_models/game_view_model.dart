@@ -42,7 +42,8 @@ class GameViewModelState {
     this.isInstantPouringEnabled = false,
     this.isHintHelperEnabled = false,
     this.isCheckButtonEnabled = false,
-    this.isUndoDecrementsMovesEnabled = false,
+        this.isLevelSolvable = true,
+this.isUndoDecrementsMovesEnabled = false,
     this.isSoundEffectsEnabled = true,
     this.tubeSize = 'medium',
     this.hintFromIndex,
@@ -74,7 +75,8 @@ class GameViewModelState {
   final bool isInstantPouringEnabled;
   final bool isHintHelperEnabled;
   final bool isCheckButtonEnabled;
-  final bool isUndoDecrementsMovesEnabled;
+    final bool isLevelSolvable;
+final bool isUndoDecrementsMovesEnabled;
   final bool isSoundEffectsEnabled;
   final String tubeSize;
   final int? hintFromIndex;
@@ -109,7 +111,8 @@ class GameViewModelState {
     bool? isInstantPouringEnabled,
     bool? isHintHelperEnabled,
     bool? isCheckButtonEnabled,
-    bool? isUndoDecrementsMovesEnabled,
+        bool? isLevelSolvable,
+bool? isUndoDecrementsMovesEnabled,
     bool? isSoundEffectsEnabled,
     String? tubeSize,
     int? Function()? hintFromIndex,
@@ -144,7 +147,8 @@ class GameViewModelState {
       isInstantPouringEnabled: isInstantPouringEnabled ?? this.isInstantPouringEnabled,
       isHintHelperEnabled: isHintHelperEnabled ?? this.isHintHelperEnabled,
       isCheckButtonEnabled: isCheckButtonEnabled ?? this.isCheckButtonEnabled,
-      isUndoDecrementsMovesEnabled: isUndoDecrementsMovesEnabled ?? this.isUndoDecrementsMovesEnabled,
+            isLevelSolvable: isLevelSolvable ?? this.isLevelSolvable,
+isUndoDecrementsMovesEnabled: isUndoDecrementsMovesEnabled ?? this.isUndoDecrementsMovesEnabled,
       isSoundEffectsEnabled: isSoundEffectsEnabled ?? this.isSoundEffectsEnabled,
       tubeSize: tubeSize ?? this.tubeSize,
       hintFromIndex:
@@ -160,7 +164,26 @@ class GameViewModelState {
   }
 }
 
+
+  bool _computeLevelSolvable(GameLevel? level) {
+    if (level == null) return true;
+    try {
+      return LevelSolver.isSolvable(level);
+    } catch (_) {
+      return true;
+    }
+  }
+
 class GameViewModel extends StateNotifier<GameViewModelState> {
+
+  void toggleInLevelCheck() {
+    final next = !state.isCheckButtonEnabled;
+    state = state.copyWith(
+      isCheckButtonEnabled: next,
+      isLevelSolvable: _computeLevelSolvable(state.level),
+    );
+  }
+
   GameViewModel({
     required this._progressRepository,
     required this._levelGenerator,

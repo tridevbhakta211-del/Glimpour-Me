@@ -27,13 +27,27 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Decode release keystore
+      - name: Decode release keystore and key.properties
         env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
           mkdir -p android/app
-          echo "$ANDROID_KEYSTORE_BASE64" | tr -d '\n\r ' | base64 -d > android/app/upload-keystore.jks
+          B64="${KEYSTORE_BASE64:-$ANDROID_KEYSTORE_BASE64}"
+          echo "$B64" | tr -d '\n\r ' | base64 -d > android/app/upload-keystore.jks
           test -s android/app/upload-keystore.jks
+          STORE_PWD="${KEY_STORE_PASSWORD:-${STORE_PASSWORD:-$ANDROID_KEYSTORE_PASSWORD}}"
+          cat > android/key.properties <<EOF
+storeFile=upload-keystore.jks
+storePassword=${STORE_PWD}
+keyAlias=${KEY_ALIAS}
+keyPassword=${KEY_PASSWORD}
+EOF
 
       - name: Build Android App Bundle (.aab)
         env:
@@ -60,4 +74,4 @@ jobs:
 
       - name: Remove temporary keystore
         if: always()
-        run: rm -f android/app/upload-keystore.jks
+        run: rm -f android/app/upload-keystore.jks android/key.properties

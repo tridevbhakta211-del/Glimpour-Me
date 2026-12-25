@@ -667,7 +667,7 @@ class _GameViewState extends ConsumerState<GameView> {
                   textAlign: TextAlign.center,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: 'BebasNeue',
                     fontSize: 28,
                     fontWeight: FontWeight.w700,

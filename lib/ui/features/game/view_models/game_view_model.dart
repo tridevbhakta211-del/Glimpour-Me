@@ -177,11 +177,13 @@ isUndoDecrementsMovesEnabled: isUndoDecrementsMovesEnabled ?? this.isUndoDecreme
 class GameViewModel extends StateNotifier<GameViewModelState> {
 
     Timer? _liveCheckTimer;
+  Timer? _livePeriodicTimer;
   int _liveCheckToken = 0;
 
   void toggleInLevelCheck() {
     final next = !state.isCheckButtonEnabled;
     _liveCheckTimer?.cancel();
+    _livePeriodicTimer?.cancel();
     _liveCheckToken++;
     state = state.copyWith(
       isCheckButtonEnabled: next,
@@ -189,22 +191,32 @@ class GameViewModel extends StateNotifier<GameViewModelState> {
     );
     if (next) {
       scheduleLiveCheck(delay: Duration.zero);
+      _livePeriodicTimer = Timer.periodic(const Duration(seconds: 3), (_) {
+        if (!mounted || !state.isCheckButtonEnabled || state.level == null) return;
+        scheduleLiveCheck(delay: Duration.zero);
+      });
     }
   }
 
   void scheduleLiveCheck({Duration delay = const Duration(seconds: 3)}) {
     _liveCheckTimer?.cancel();
     final token = ++_liveCheckToken;
-    if (!state.isCheckButtonEnabled || state.level == null) return;
+    if (!mounted || !state.isCheckButtonEnabled || state.level == null) return;
     _liveCheckTimer = Timer(delay, () async {
-      if (token != _liveCheckToken || !state.isCheckButtonEnabled || state.level == null) return;
-      final List<Tube> tubes = state.level!.tubes
-          .map((t) => Tube(colors: List.of(t.colors), capacity: t.capacity))
-          .toList();
-      final solution = await LevelSolver.solveAsync(tubes);
-      if (token != _liveCheckToken || !state.isCheckButtonEnabled || state.level == null) return;
-      state = state.copyWith(isLevelSolvable: solution != null);
+      if (!mounted || token != _liveCheckToken || !state.isCheckButtonEnabled || state.level == null) return;
+      try {
+        final List<Tube> tubes = state.level!.tubes
+            .map((t) => Tube(colors: List.of(t.colors), capacity: t.capacity))
+            .toList();
+        final solution = await LevelSolver.solveAsync(tubes);
+        if (!mounted || token != _liveCheckToken || !state.isCheckButtonEnabled || state.level == null) return;
+        final nextSolvable = solution != null;
+        if (state.isLevelSolvable != nextSolvable) {
+          state = state.copyWith(isLevelSolvable: nextSolvable);
+        }
+      } catch (_) {}
     });
+  }
   }
 
   GameViewModel({
@@ -837,8 +849,8 @@ class GameViewModel extends StateNotifier<GameViewModelState> {
   @override
   void dispose() {
     _liveCheckTimer?.cancel();
+    _livePeriodicTimer?.cancel();
     _liveCheckToken++;
     _timer?.cancel();
     super.dispose();
   }
-}

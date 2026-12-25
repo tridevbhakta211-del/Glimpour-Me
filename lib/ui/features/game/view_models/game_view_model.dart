@@ -217,7 +217,6 @@ class GameViewModel extends StateNotifier<GameViewModelState> {
       } catch (_) {}
     });
   }
-  }
 
   GameViewModel({
     required this._progressRepository,
@@ -854,3 +853,4 @@ class GameViewModel extends StateNotifier<GameViewModelState> {
     _timer?.cancel();
     super.dispose();
   }
+}

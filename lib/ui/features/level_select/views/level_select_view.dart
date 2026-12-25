@@ -6,6 +6,7 @@ import 'package:watersort/ui/core/theme/app_colors.dart';
 import 'package:watersort/ui/features/game/views/game_view.dart';
 import 'package:watersort/ui/providers.dart';
 
+import 'package:watersort/ui/core/widgets/home_water_ripple_backdrop.dart';
 class LevelSelectView extends ConsumerStatefulWidget {
   const LevelSelectView({super.key});
 
@@ -29,8 +30,10 @@ class _LevelSelectViewState extends ConsumerState<LevelSelectView> {
     final int totalLevelsToShow = currentLevel + 10;
 
     return Scaffold(
-      backgroundColor: AppColors.bg,
-      body: SafeArea(
+      backgroundColor: Colors.transparent,
+      body: HomeWaterRippleBackdrop(
+        dimOpacity: 0.56,
+        child: SafeArea(
         child: Column(
           children: [
             // Header Bar
@@ -106,6 +109,7 @@ class _LevelSelectViewState extends ConsumerState<LevelSelectView> {
             ),
           ],
         ),
+      ),
       ),
     );
   }

@@ -6,12 +6,14 @@ class _WaterRipple {
   _WaterRipple({
     required this.origin,
     required this.color,
+    required this.secondaryColor,
     required this.startMs,
     required this.durationMs,
   });
 
   final Offset origin;
   final Color color;
+  final Color secondaryColor;
   final int startMs;
   final int durationMs;
 }
@@ -20,8 +22,8 @@ class HomeWaterRippleBackdrop extends StatefulWidget {
   const HomeWaterRippleBackdrop({
     super.key,
     required this.child,
-    this.flowDuration = const Duration(seconds: 14),
-    this.dimOpacity = 0.42,
+    this.flowDuration = const Duration(seconds: 13),
+    this.dimOpacity = 0.46,
   });
 
   final Widget child;
@@ -53,12 +55,16 @@ class _HomeWaterRippleBackdropState extends State<HomeWaterRippleBackdrop>
     super.dispose();
   }
 
-  Color _pickRandomPaletteColor() {
+  Color _vibrantPaletteColor(int offset) {
     final palette = AppColors.waterColors;
     if (palette.isEmpty) return AppColors.accent;
-    final base = palette[_rng.nextInt(palette.length)];
-    final shift = (_rng.nextDouble() - 0.5) * 0.25;
-    return Color.lerp(base, AppColors.accent, shift.abs().clamp(0.0, 0.35)) ?? base;
+    final idx = (_rng.nextInt(palette.length) + offset) % palette.length;
+    final base = palette[idx];
+    final hsl = HSLColor.fromColor(base);
+    return hsl
+        .withSaturation((hsl.saturation * 1.25).clamp(0.0, 1.0))
+        .withLightness(hsl.lightness.clamp(0.45, 0.72))
+        .toColor();
   }
 
   void _spawnRipple(Offset localPos) {
@@ -71,9 +77,10 @@ class _HomeWaterRippleBackdropState extends State<HomeWaterRippleBackdrop>
     _ripples.add(
       _WaterRipple(
         origin: localPos,
-        color: _pickRandomPaletteColor(),
+        color: _vibrantPaletteColor(0),
+        secondaryColor: _vibrantPaletteColor(2),
         startMs: now,
-        durationMs: 720 + _rng.nextInt(280),
+        durationMs: 1050 + _rng.nextInt(320),
       ),
     );
     if (!_controller.isAnimating) {
@@ -102,7 +109,7 @@ class _HomeWaterRippleBackdropState extends State<HomeWaterRippleBackdrop>
                         t: _controller.value,
                         palette: AppColors.waterColors,
                         accent: AppColors.accent,
-                        dimOpacity: widget.dimOpacity.clamp(0.15, 0.75),
+                        dimOpacity: widget.dimOpacity.clamp(0.20, 0.75),
                         ripples: List<_WaterRipple>.unmodifiable(_ripples),
                         nowMs: now,
                       ),
@@ -158,45 +165,83 @@ class _HomeWaterPainter extends CustomPainter {
     final begin = Alignment(math.cos(angle) * 0.95, math.sin(angle) * 0.95);
     final end = Alignment(-math.cos(angle) * 0.95, -math.sin(angle) * 0.95);
 
-    const deepBase = Color(0xFF090D16);
+    const deepBase = Color(0xFF080D17);
     final flowPaint = Paint()
       ..shader = LinearGradient(
         begin: begin,
         end: end,
         colors: [
-          _lerp(deepBase, cA, 0.42),
-          _lerp(deepBase, cB, 0.36),
-          _lerp(deepBase, cC, 0.38),
-          _lerp(deepBase, cA, 0.32),
+          _lerp(deepBase, cA, 0.48),
+          _lerp(deepBase, cB, 0.42),
+          _lerp(deepBase, cC, 0.44),
+          _lerp(deepBase, cA, 0.36),
         ],
-        stops: const [0.0, 0.36, 0.72, 1.0],
+        stops: const [0.0, 0.34, 0.70, 1.0],
       ).createShader(Offset.zero & size);
 
     canvas.drawRect(Offset.zero & size, flowPaint);
 
-    // Dimming veil so foreground labels/buttons stay crisp over shifting colors.
     canvas.drawRect(
       Offset.zero & size,
       Paint()..color = Colors.black.withValues(alpha: dimOpacity),
     );
 
-    final maxR = math.max(size.width, size.height) * 0.38;
+    // Full-screen reach from any tap point to the farthest corner.
+    final maxReach = math.sqrt(size.width * size.width + size.height * size.height) * 0.92;
+
     for (final r in ripples) {
       final p = ((nowMs - r.startMs) / r.durationMs).clamp(0.0, 1.0);
-      final ease = Curves.easeOutCubic.transform(p);
-      final fade = (1.0 - p).clamp(0.0, 1.0);
+      final ease = Curves.easeOutQuart.transform(p);
+      final fade = math.pow(1.0 - p, 1.35).toDouble().clamp(0.0, 1.0);
+      final radius = 18.0 + ease * maxReach;
 
-      final ring = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.2 + fade * 4.0
-        ..color = r.color.withValues(alpha: fade * 0.52);
-      canvas.drawCircle(r.origin, 14 + ease * maxR, ring);
+      // Soft colored water wash inside the expanding wave.
+      final washRect = Rect.fromCircle(center: r.origin, radius: radius);
+      final washPaint = Paint()
+        ..shader = RadialGradient(
+          colors: [
+            r.color.withValues(alpha: fade * 0.22),
+            r.secondaryColor.withValues(alpha: fade * 0.14),
+            r.color.withValues(alpha: 0.0),
+          ],
+          stops: const [0.0, 0.65, 1.0],
+        ).createShader(washRect);
+      canvas.drawCircle(r.origin, radius, washPaint);
 
-      final wave = Paint()
+      // 3D refraction shadow just behind the crest.
+      if (radius > 14) {
+        final shadowPaint = Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 6.0 + fade * 10.0
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8)
+          ..color = Colors.black.withValues(alpha: fade * 0.42);
+        canvas.drawCircle(r.origin, (radius - 7.0).clamp(1.0, maxReach), shadowPaint);
+      }
+
+      // Main vibrant crest.
+      final crestPaint = Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 0.8 + fade * 2.0
-        ..color = Colors.white.withValues(alpha: fade * 0.18);
-      canvas.drawCircle(r.origin, 8 + ease * maxR * 0.62, wave);
+        ..strokeWidth = 2.0 + fade * 6.5
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4)
+        ..color = r.color.withValues(alpha: fade * 0.72);
+      canvas.drawCircle(r.origin, radius, crestPaint);
+
+      // Crisp specular highlight rim for 3D depth.
+      final highlightPaint = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.0 + fade * 2.2
+        ..color = Colors.white.withValues(alpha: fade * 0.45);
+      canvas.drawCircle(r.origin, radius + 2.5, highlightPaint);
+
+      // Secondary inner echo ring.
+      final innerRadius = radius * 0.64;
+      if (innerRadius > 10) {
+        final innerPaint = Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.2 + fade * 3.0
+          ..color = r.secondaryColor.withValues(alpha: fade * 0.42);
+        canvas.drawCircle(r.origin, innerRadius, innerPaint);
+      }
     }
   }
 

@@ -14,6 +14,7 @@ import 'package:watersort/ui/providers.dart';
 import 'package:watersort/ui/features/game/views/water_sort_game.dart';
 import 'package:watersort/core/ads/retry_reward_ad.dart';
 
+import 'package:watersort/ui/core/widgets/home_water_ripple_backdrop.dart';
 class GameView extends ConsumerStatefulWidget {
   const GameView({
     super.key,
@@ -148,8 +149,10 @@ class _GameViewState extends ConsumerState<GameView> {
     final bgImage = resolveBackgroundImage(bgPath);
 
     return Scaffold(
-      backgroundColor: AppColors.bg,
-      body: Container(
+      backgroundColor: Colors.transparent,
+      body: HomeWaterRippleBackdrop(
+        dimOpacity: 0.56,
+        child: Container(
         decoration: bgImage != null
             ? BoxDecoration(
                 image: DecorationImage(
@@ -266,6 +269,7 @@ class _GameViewState extends ConsumerState<GameView> {
         ),
           ],
         ),
+      ),
       ),
     );
   }

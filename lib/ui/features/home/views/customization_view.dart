@@ -8,6 +8,7 @@ import 'package:watersort/l10n/app_localizations.dart';
 import 'package:watersort/ui/core/theme/app_colors.dart';
 import 'package:watersort/ui/providers.dart';
 
+import 'package:watersort/ui/core/widgets/home_water_ripple_backdrop.dart';
 class CustomizationView extends ConsumerWidget {
   const CustomizationView({super.key});
 
@@ -158,8 +159,10 @@ class CustomizationView extends ConsumerWidget {
         textTheme: Theme.of(context).textTheme.apply(fontFamily: 'sans-serif'),
       ),
       child: Scaffold(
-        backgroundColor: AppColors.bg,
-        body: SafeArea(
+        backgroundColor: Colors.transparent,
+        body: HomeWaterRippleBackdrop(
+          dimOpacity: 0.56,
+          child: SafeArea(
           child: Column(
             children: [
               Padding(
@@ -442,6 +445,7 @@ class CustomizationView extends ConsumerWidget {
               ),
             ],
           ),
+        ),
         ),
       ),
     );

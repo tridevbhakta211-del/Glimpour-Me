@@ -3,6 +3,7 @@ import 'package:watersort/l10n/app_localizations.dart';
 import 'package:watersort/ui/core/theme/app_colors.dart';
 import 'package:watersort/ui/core/widgets/tangible_button.dart';
 
+import 'package:watersort/ui/core/widgets/home_water_ripple_backdrop.dart';
 class HowToPlayView extends StatelessWidget {
   const HowToPlayView({super.key});
 
@@ -11,8 +12,10 @@ class HowToPlayView extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      backgroundColor: AppColors.bg,
-      body: SafeArea(
+      backgroundColor: Colors.transparent,
+      body: HomeWaterRippleBackdrop(
+        dimOpacity: 0.56,
+        child: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -111,6 +114,7 @@ class HowToPlayView extends StatelessWidget {
             ),
           ],
         ),
+      ),
       ),
     );
   }

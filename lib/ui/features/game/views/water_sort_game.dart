@@ -221,13 +221,7 @@ class WaterSortGame extends FlameGame with TapCallbacks, ScaleCallbacks {
   }
 
   @override
-  Color backgroundColor() {
-    if (_state.isHolidayModeEnabled ||
-        resolveBackgroundImage(_state.customBackgroundImagePath) != null) {
-      return Colors.transparent;
-    }
-    return AppColors.bg;
-  }
+  Color backgroundColor() => Colors.transparent;
 
   @override
   void onGameResize(Vector2 size) {

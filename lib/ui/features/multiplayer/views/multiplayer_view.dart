@@ -6,6 +6,7 @@ import 'package:watersort/ui/core/theme/app_colors.dart';
 import 'package:watersort/ui/core/widgets/tangible_button.dart';
 import 'package:watersort/ui/features/game/views/game_view.dart';
 
+import 'package:watersort/ui/core/widgets/home_water_ripple_backdrop.dart';
 class MultiplayerView extends StatefulWidget {
   const MultiplayerView({super.key});
 
@@ -114,8 +115,10 @@ class _MultiplayerViewState extends State<MultiplayerView> {
     final code = _encodeRoom(_selectedDifficulty, _seed);
 
     return Scaffold(
-      backgroundColor: AppColors.bg,
-      body: SafeArea(
+      backgroundColor: Colors.transparent,
+      body: HomeWaterRippleBackdrop(
+        dimOpacity: 0.56,
+        child: SafeArea(
         child: Column(
           children: [
             Padding(
@@ -339,6 +342,7 @@ class _MultiplayerViewState extends State<MultiplayerView> {
             ),
           ],
         ),
+      ),
       ),
     );
   }

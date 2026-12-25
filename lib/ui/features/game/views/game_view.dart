@@ -463,8 +463,7 @@ class _GameViewState extends ConsumerState<GameView> {
                   ),
                 ),
               ),
-            )
-                else
+              ),
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -582,14 +581,11 @@ class _GameViewState extends ConsumerState<GameView> {
                         ),
                     ],
                   ),
-                  ),
-                ),
+                ],
               ),
             ),
-          ],
-        ),
-      ),
-    );
+          ),
+        ;
   }
 
   Widget _buildGame(GameViewModelState state) {

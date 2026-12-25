@@ -110,7 +110,7 @@ class SettingsView extends ConsumerWidget {
       builder: (dialogContext) => DefaultTextStyle.merge(
         style: const TextStyle(fontFamily: 'sans-serif'),
         child: Dialog(
-        backgroundColor: const Color(0xFF181818),
+        backgroundColor: const Color(0xFF0E141F),
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
@@ -692,7 +692,7 @@ class SettingsView extends ConsumerWidget {
 
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF141418),
+      backgroundColor: const Color(0xFF0A0F18),
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),

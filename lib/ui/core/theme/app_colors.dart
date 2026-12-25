@@ -27,7 +27,7 @@ enum ThemePack {
 class AppColors {
   AppColors._();
 
-  static ThemePack _activeTheme = ThemePack.neon;
+  static ThemePack _activeTheme = ThemePack.aurora;
 
   static ThemePack get activeTheme => _activeTheme;
 
@@ -85,16 +85,16 @@ class AppColors {
     }
   }
 
-  static Color get gridLines => const Color(0xFF222222);
+  static Color get gridLines => const Color(0xFF24344D);
 
   static Color get darkBg => bg;
-  static Color get darkSurface => const Color(0xFF16161C);
-  static Color get darkCard => const Color(0xFF1C1C22);
+  static Color get darkSurface => const Color(0xFF151E2E);
+  static Color get darkCard => const Color(0xFF1B273B);
   static Color get darkBorder => accent;
 
   static Color get lightBg => bg;
-  static Color get lightSurface => const Color(0xFF16161C);
-  static Color get lightCard => const Color(0xFF1C1C22);
+  static Color get lightSurface => const Color(0xFF151E2E);
+  static Color get lightCard => const Color(0xFF1B273B);
   static Color get lightBorder => accent;
 
   static const List<Color> defaultWaterColors = [

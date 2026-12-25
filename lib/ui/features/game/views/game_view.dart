@@ -497,28 +497,10 @@ class _GameViewState extends ConsumerState<GameView> {
                           child: Center(
                             widthFactor: 1.0,
                             child: Padding(
-                              padding: const EdgeInsets.fromLTRB(14, 6, 14, 8),
+                              padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
                               child: Column(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                                    decoration: BoxDecoration(
-                                      color: const Color(0xFFFFEB3B),
-                                      borderRadius: BorderRadius.circular(5),
-                                    ),
-                                    child: const Text(
-                                      'HINT',
-                                      style: TextStyle(
-                                        fontFamily: 'BebasNeue',
-                                        fontSize: 11,
-                                        fontWeight: FontWeight.w900,
-                                        color: Color(0xFF141414),
-                                        letterSpacing: 0.8,
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 3),
                                   Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
@@ -558,7 +540,7 @@ class _GameViewState extends ConsumerState<GameView> {
                       ),
                       if (_showHintBackToLive)
                         Padding(
-                          padding: const EdgeInsets.only(left: 4),
+                          padding: const EdgeInsets.only(left: 2),
                           child: TextButton.icon(
                             onPressed: () {
                               setState(() => _showHintBackToLive = false);
@@ -651,7 +633,7 @@ class _GameViewState extends ConsumerState<GameView> {
       context: context,
       barrierDismissible: false,
       builder: (_) => Dialog(
-        backgroundColor: const Color(0xFF181818),
+        backgroundColor: const Color(0xFF0E141F),
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
@@ -680,14 +662,32 @@ class _GameViewState extends ConsumerState<GameView> {
                 }),
               ),
               const SizedBox(height: 20),
-              Text(
+                Text(
                   'Congratulations! You have completed this level ✅',
                   textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontFamily: 'BebasNeue',
+                    fontSize: 28,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.headingWhite,
+                    letterSpacing: 0.6,
+                    height: 1.15,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 Text(
                   _egoRoastForLevel(state.level?.levelNumber ?? widget.levelNumber),
                   textAlign: TextAlign.center,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.headingWhite.withValues(alpha: 0.85),
+                    height: 1.35,
+                  ),
                 ),
               const SizedBox(height: 8),
               Text(
@@ -763,7 +763,7 @@ class _GameViewState extends ConsumerState<GameView> {
       context: context,
       barrierDismissible: false,
       builder: (_) => Dialog(
-        backgroundColor: const Color(0xFF181818),
+        backgroundColor: const Color(0xFF0E141F),
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
@@ -854,7 +854,7 @@ class _GameViewState extends ConsumerState<GameView> {
       context: context,
       barrierDismissible: true,
       builder: (_) => Dialog(
-        backgroundColor: const Color(0xFF181818),
+        backgroundColor: const Color(0xFF0E141F),
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),

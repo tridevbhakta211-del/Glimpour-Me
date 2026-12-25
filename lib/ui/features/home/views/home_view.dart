@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:watersort/l10n/app_localizations.dart';
 import 'package:watersort/ui/core/theme/app_colors.dart';
+import 'package:watersort/ui/core/widgets/home_water_ripple_backdrop.dart';
 import 'package:watersort/ui/core/widgets/snowfall_overlay.dart';
 import 'package:watersort/ui/core/widgets/tangible_button.dart';
 import 'package:watersort/ui/features/game/views/game_view.dart';
@@ -168,9 +169,14 @@ class _HomeViewState extends ConsumerState<HomeView> {
     );
     final bgImage = resolveBackgroundImage(bgPath);
 
+    final useHomeRipple = bgImage == null && !state.isHolidayModeEnabled;
     return Scaffold(
-      backgroundColor: isDark ? AppColors.darkBg : AppColors.lightBg,
-      body: Container(
+      backgroundColor: useHomeRipple
+          ? Colors.transparent
+          : (isDark ? AppColors.darkBg : AppColors.lightBg),
+      body: HomeWaterRippleBackdrop(
+        dimOpacity: 0.44,
+        child: Container(
         decoration: bgImage != null
             ? BoxDecoration(
                 image: DecorationImage(
@@ -430,6 +436,7 @@ class _HomeViewState extends ConsumerState<HomeView> {
             ),
           ],
         ),
+      ),
       ),
     );
   }

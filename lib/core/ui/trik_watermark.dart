@@ -21,10 +21,10 @@ class TrikWatermark extends StatelessWidget {
               child: Align(
                 alignment: Alignment.bottomCenter,
                 child: Padding(
-                  padding: const EdgeInsets.only(bottom: 6, left: 12, right: 12),
+                  padding: const EdgeInsets.only(bottom: 2, left: 16, right: 16),
                   child: DecoratedBox(
                     decoration: BoxDecoration(
-                      color: Colors.black.withValues(alpha: 0.08),
+                      color: Colors.black.withValues(alpha: 0.35),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Padding(
@@ -38,11 +38,11 @@ class TrikWatermark extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          fontSize: 9.5,
+                          fontSize: 9.0,
                           fontWeight: FontWeight.w500,
                           letterSpacing: 0.3,
                           decoration: TextDecoration.none,
-                          color: Colors.white.withValues(alpha: 0.28),
+                          color: Colors.white.withValues(alpha: 0.38),
                         ),
                       ),
                     ),

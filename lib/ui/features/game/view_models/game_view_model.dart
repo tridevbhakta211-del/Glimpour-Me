@@ -708,7 +708,6 @@ class GameViewModel extends StateNotifier<GameViewModelState> {
     }
 
     void undoMove() {
-    scheduleLiveCheck();
       if (!state.canUndo || state.level == null) return;
 
       _solveGeneration++;
@@ -731,6 +730,9 @@ class GameViewModel extends StateNotifier<GameViewModelState> {
       );
 
     _saveCurrentState();
+    if (state.isCheckButtonEnabled) {
+      scheduleLiveCheck(delay: Duration.zero);
+    }
   }
 
   void _saveCurrentState() {

@@ -81,6 +81,7 @@ class _GameViewState extends ConsumerState<GameView> {
           s.isSolving,
           s.isHintHelperEnabled,
           s.isCheckButtonEnabled,
+          s.isLevelSolvable,
           s.hintFromIndex,
           s.hintToIndex,
           s.customBackgroundImagePath,
@@ -172,7 +173,7 @@ class _GameViewState extends ConsumerState<GameView> {
               child: Column(
                 children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              padding: const EdgeInsets.fromLTRB(8, 6, 8, 6),
               child: Container(
                 decoration: BoxDecoration(
                   color: const Color(0xFF1E1E24).withValues(alpha: 0.8),
@@ -278,7 +279,7 @@ class _GameViewState extends ConsumerState<GameView> {
     final l10n = AppLocalizations.of(context)!;
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: const EdgeInsets.fromLTRB(8, 6, 8, 6),
       child: Container(
         decoration: BoxDecoration(
           color: const Color(0xFF1E1E24).withValues(alpha: 0.8),
@@ -306,7 +307,7 @@ class _GameViewState extends ConsumerState<GameView> {
                 child: Center(
                   widthFactor: 1.0,
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 14, 16, 14),
+                    padding: const EdgeInsets.fromLTRB(8, 10, 6, 10),
                     child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -337,7 +338,7 @@ class _GameViewState extends ConsumerState<GameView> {
           ),
         ),
             Padding(
-              padding: EdgeInsets.only(right: state.isHintHelperEnabled ? 0 : 20),
+              padding: EdgeInsets.only(right: state.isHintHelperEnabled ? 4 : 12),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -431,7 +432,7 @@ class _GameViewState extends ConsumerState<GameView> {
                       child: Center(
                         widthFactor: 1.0,
                         child: Padding(
-                          padding: const EdgeInsets.fromLTRB(16, 14, 20, 14),
+                          padding: const EdgeInsets.fromLTRB(6, 10, 8, 10),
                           child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -501,7 +502,7 @@ class _GameViewState extends ConsumerState<GameView> {
                           child: Center(
                             widthFactor: 1.0,
                             child: Padding(
-                              padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
+                              padding: const EdgeInsets.fromLTRB(6, 8, 8, 8),
                               child: Column(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
@@ -712,7 +713,7 @@ class _GameViewState extends ConsumerState<GameView> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   TangibleButton(
-                    text: state.isRandomMode ? l10n.playAgain : "Can U Complete This Next Level 😂 I Bet You Can't",
+                    text: state.isRandomMode ? l10n.playAgain : "Can U Complete This Next Level? 😂\nI Bet You Can't",
                     height: 86,
                     onPressed: () async {
                       final notifier = ref.read(gameViewModelProvider.notifier);

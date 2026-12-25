@@ -40,6 +40,7 @@ class _GameViewState extends ConsumerState<GameView> {
   WaterSortGame? _game;
   final GlobalKey<TooltipState> _solvabilityTooltipKey = GlobalKey<TooltipState>();
   String? _solvabilityTooltipMessage;
+  bool _showHintBackToLive = false;
 
   @override
   void initState() {
@@ -365,7 +366,10 @@ class _GameViewState extends ConsumerState<GameView> {
                     state.isCheckButtonEnabled ? Icons.fact_check : Icons.fact_check_outlined,
                   ),
                   tooltip: 'Toggle Live Check',
-                  onPressed: () => ref.read(gameViewModelProvider.notifier).toggleInLevelCheck(),
+                  onPressed: () {
+                      setState(() => _showHintBackToLive = false);
+                      ref.read(gameViewModelProvider.notifier).toggleInLevelCheck();
+                    },
                 ),
                 if (state.isCheckButtonEnabled) ...[
                   _buildLiveSolvabilityBadge(context, state),
@@ -460,68 +464,124 @@ class _GameViewState extends ConsumerState<GameView> {
                 ),
               ),
             )
-              else
-                GestureDetector(
-                  onTap: state.isSolving
-                      ? null
-                      : () async {
-                          final success = await ref
-                                .read(gameViewModelProvider.notifier)
-                                .showHint();
-                          if (!mounted) return;
-                          if (!success) {
-                            ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                  l10n.noSolutionPossible,
-                                ),
-                                duration: const Duration(seconds: 2),
-                              ),
-                            );
-                          }
-                        },
-                  behavior: HitTestBehavior.opaque,
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      minWidth: kMinInteractiveDimension,
-                      minHeight: kMinInteractiveDimension,
-                    ),
-                    child: Center(
-                      widthFactor: 1.0,
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 14, 20, 14),
-                        child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (state.isSolving)
-                          const SizedBox(
-                            width: 14,
-                            height: 14,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: Color(0xFFFFB300),
-                            ),
-                          )
-                        else
-                          const Icon(
-                            Icons.lightbulb_rounded,
-                            size: 18,
-                            color: Color(0xFFFFB300),
+                else
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      GestureDetector(
+                        onTap: state.isSolving
+                            ? null
+                            : () async {
+                                final success = await ref
+                                    .read(gameViewModelProvider.notifier)
+                                    .showHint();
+                                if (!mounted) return;
+                                setState(() => _showHintBackToLive = true);
+                                if (!success) {
+                                  ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                      content: Text(
+                                        l10n.noSolutionPossible,
+                                      ),
+                                      duration: const Duration(seconds: 2),
+                                    ),
+                                  );
+                                }
+                              },
+                        behavior: HitTestBehavior.opaque,
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(
+                            minWidth: kMinInteractiveDimension,
+                            minHeight: kMinInteractiveDimension,
                           ),
-                        const SizedBox(width: 6),
-                        Text(
-                          l10n.hint,
-                          style: const TextStyle(
-                            fontFamily: 'BebasNeue',
-                            fontSize: 15,
-                            fontWeight: FontWeight.w900,
-                            color: Color(0xFFFFB300),
-                            letterSpacing: 0.8,
+                          child: Center(
+                            widthFactor: 1.0,
+                            child: Padding(
+                              padding: const EdgeInsets.fromLTRB(14, 6, 14, 8),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                                    decoration: BoxDecoration(
+                                      color: const Color(0xFFFFEB3B),
+                                      borderRadius: BorderRadius.circular(5),
+                                    ),
+                                    child: const Text(
+                                      'HINT',
+                                      style: TextStyle(
+                                        fontFamily: 'BebasNeue',
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w900,
+                                        color: Color(0xFF141414),
+                                        letterSpacing: 0.8,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 3),
+                                  Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      if (state.isSolving)
+                                        const SizedBox(
+                                          width: 15,
+                                          height: 15,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2,
+                                            color: Color(0xFFFFB300),
+                                          ),
+                                        )
+                                      else
+                                        const Icon(
+                                          Icons.lightbulb_rounded,
+                                          size: 19,
+                                          color: Color(0xFFFFB300),
+                                        ),
+                                      const SizedBox(width: 6),
+                                      Text(
+                                        l10n.hint,
+                                        style: const TextStyle(
+                                          fontFamily: 'BebasNeue',
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w900,
+                                          color: Color(0xFFFFB300),
+                                          letterSpacing: 0.8,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
                           ),
                         ),
-                      ],
-                    ),
+                      ),
+                      if (_showHintBackToLive)
+                        Padding(
+                          padding: const EdgeInsets.only(left: 4),
+                          child: TextButton.icon(
+                            onPressed: () {
+                              setState(() => _showHintBackToLive = false);
+                              if (!state.isCheckButtonEnabled) {
+                                ref.read(gameViewModelProvider.notifier).toggleInLevelCheck();
+                              }
+                            },
+                            icon: const Icon(Icons.arrow_back_rounded, size: 16, color: Color(0xFF00E676)),
+                            label: const Text(
+                              'BACK',
+                              style: TextStyle(
+                                fontFamily: 'BebasNeue',
+                                fontSize: 14,
+                                fontWeight: FontWeight.w900,
+                                color: Color(0xFF00E676),
+                                letterSpacing: 0.7,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
                   ),
                 ),
               ),
@@ -654,7 +714,7 @@ class _GameViewState extends ConsumerState<GameView> {
                 children: [
                   TangibleButton(
                     text: state.isRandomMode ? l10n.playAgain : "Can U Complete This Next Level 😂 I Bet You Can't",
-                    height: 64,
+                    height: 86,
                     onPressed: () async {
                       final notifier = ref.read(gameViewModelProvider.notifier);
                       await notifier.completeLevel();

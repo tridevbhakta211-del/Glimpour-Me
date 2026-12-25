@@ -584,8 +584,7 @@ class _GameViewState extends ConsumerState<GameView> {
                 ],
               ),
             ),
-          ),
-        ;
+          );
   }
 
   Widget _buildGame(GameViewModelState state) {

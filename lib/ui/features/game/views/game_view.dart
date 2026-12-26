@@ -621,10 +621,16 @@ class _GameViewState extends ConsumerState<GameView> {
 
   String _egoRoastForLevel(int level) {
     const roasts = [
-      'Even a goldfish could pour those tubes. Let us see if your brain survives the next one.',
       'Warm-up over. Your ego is about to get poured down the drain.',
-      'Congrats, you matched colors. Try not to rage-quit the next board.',
-      'Not bad... for someone still buffering on basic logic.',
+      'Lucky clear. Let us see if your brain survives the next tube.',
+      "Don't celebrate yet—the next level already has your undo button sweating.",
+      'Bro, even my grandma solves this faster 💀',
+      'Skill issue detected in advance. Try not to panic.',
+      'You call that a strategy? Cute. 🤡',
+      'Next level is going to humble you real quick.',
+      'Still stuck on easy-mode habits, huh?',
+      'That took way too many moves… just saying. 👀',
+      'Bet you tap Hint within 10 seconds next level. 😂',
     ];
     return roasts[level % roasts.length];
   }

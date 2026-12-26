@@ -147,6 +147,19 @@ class _HomeViewState extends ConsumerState<HomeView> {
       ),
     );
   }
+  Future<void> _openInstagramProfile() async {
+    final appUrl = Uri.parse('instagram://user?username=drx_tridev_08');
+    final webUrl = Uri.parse('https://www.instagram.com/drx_tridev_08/');
+    try {
+      if (await canLaunchUrl(appUrl)) {
+        if (await launchUrl(appUrl, mode: LaunchMode.externalApplication)) return;
+      }
+    } catch (_) {}
+    if (!await launchUrl(webUrl, mode: LaunchMode.externalApplication)) {
+      await launchUrl(webUrl, mode: LaunchMode.platformDefault);
+    }
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -249,7 +262,7 @@ class _HomeViewState extends ConsumerState<HomeView> {
                           const SizedBox.shrink(),
                         GestureDetector(
                           behavior: HitTestBehavior.opaque,
-                          onTap: _launchKofi,
+                          onTap: _openInstagramProfile,
                           child: Container(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 12,

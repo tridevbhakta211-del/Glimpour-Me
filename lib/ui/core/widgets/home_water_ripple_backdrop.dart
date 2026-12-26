@@ -63,7 +63,7 @@ class _HomeWaterRippleBackdropState extends State<HomeWaterRippleBackdrop>
     final hsl = HSLColor.fromColor(base);
     return hsl
         .withSaturation((hsl.saturation * 1.25).clamp(0.0, 1.0))
-        .withLightness(hsl.lightness.clamp(0.45, 0.72))
+        .withLightness(hsl.lightness.clamp(0.54, 0.82))
         .toColor();
   }
 
@@ -71,7 +71,7 @@ class _HomeWaterRippleBackdropState extends State<HomeWaterRippleBackdrop>
     if (!mounted) return;
     final now = DateTime.now().millisecondsSinceEpoch;
     _ripples.removeWhere((r) => now - r.startMs >= r.durationMs);
-    if (_ripples.length >= 7) {
+    while (_ripples.length >= 1) {
       _ripples.removeAt(0);
     }
     _ripples.add(
@@ -171,10 +171,10 @@ class _HomeWaterPainter extends CustomPainter {
         begin: begin,
         end: end,
         colors: [
+          _lerp(deepBase, cA, 0.62),
+          _lerp(deepBase, cB, 0.56),
+          _lerp(deepBase, cC, 0.58),
           _lerp(deepBase, cA, 0.48),
-          _lerp(deepBase, cB, 0.42),
-          _lerp(deepBase, cC, 0.44),
-          _lerp(deepBase, cA, 0.36),
         ],
         stops: const [0.0, 0.34, 0.70, 1.0],
       ).createShader(Offset.zero & size);

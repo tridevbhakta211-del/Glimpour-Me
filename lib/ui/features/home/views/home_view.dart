@@ -14,6 +14,8 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:watersort/domain/models/user_profile.dart';
 import 'package:watersort/ui/features/home/views/settings_view.dart';
 import 'package:watersort/ui/features/multiplayer/views/multiplayer_view.dart';
+import '../../../core/feedback/glimpour_wiring.dart';
+import '../../../core/audio/glimpour_feedback.dart';
 
 class HomeView extends ConsumerStatefulWidget {
   const HomeView({super.key});
@@ -187,7 +189,8 @@ class _HomeViewState extends ConsumerState<HomeView> {
       backgroundColor: useHomeRipple
           ? Colors.transparent
           : (isDark ? AppColors.darkBg : AppColors.lightBg),
-      body: HomeWaterRippleBackdrop(
+      body: Glimpour3DHomeBackdrop(
+        child: HomeWaterRippleBackdrop(
         dimOpacity: 0.44,
         child: Container(
         decoration: bgImage != null
@@ -260,6 +263,12 @@ class _HomeViewState extends ConsumerState<HomeView> {
                           )
                         else
                           const SizedBox.shrink(),
+                        buildHomeTopControls(
+                          soundOn: state.isSoundEffectsEnabled,
+                          hapticsOn: true,
+                          onToggleSound: () => ref.read(homeViewModelProvider.notifier).toggleSoundEffects(),
+                          onToggleHaptics: () => GlimpourFeedback.instance.play(GlimpourCue.tap),
+                        ),
                         GestureDetector(
                           behavior: HitTestBehavior.opaque,
                           onTap: _openInstagramProfile,
@@ -449,6 +458,7 @@ class _HomeViewState extends ConsumerState<HomeView> {
             ),
           ],
         ),
+      ),
       ),
       ),
     );

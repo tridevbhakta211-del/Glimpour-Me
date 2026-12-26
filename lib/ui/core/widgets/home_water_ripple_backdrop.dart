@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:watersort/ui/core/theme/app_colors.dart';
+import '../../feedback/glimpour_wiring.dart';
 
 class _WaterRipple {
   _WaterRipple({
@@ -74,6 +75,7 @@ class _HomeWaterRippleBackdropState extends State<HomeWaterRippleBackdrop>
     while (_ripples.length >= 1) {
       _ripples.removeAt(0);
     }
+    _ripples.clear();
     _ripples.add(
       _WaterRipple(
         origin: localPos,

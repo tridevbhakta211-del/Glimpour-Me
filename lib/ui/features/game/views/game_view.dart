@@ -15,6 +15,8 @@ import 'package:watersort/ui/features/game/views/water_sort_game.dart';
 import 'package:watersort/core/ads/retry_reward_ad.dart';
 
 import 'package:watersort/ui/core/widgets/home_water_ripple_backdrop.dart';
+import '../../../core/feedback/glimpour_wiring.dart';
+import '../../../core/audio/glimpour_feedback.dart';
 class GameView extends ConsumerStatefulWidget {
   const GameView({
     super.key,
@@ -119,6 +121,9 @@ class _GameViewState extends ConsumerState<GameView> {
               prev?.tubeSize != next.tubeSize ||
               prev?.customBackgroundImagePath != next.customBackgroundImagePath ||
               prev?.isHolidayModeEnabled != next.isHolidayModeEnabled)) {
+        if ((prev?.pouringFromIndex != next.pouringFromIndex || prev?.pouringToIndex != next.pouringToIndex) && next.pouringFromIndex != null) {
+          GlimpourFeedback.instance.play(GlimpourCue.pour);
+        }
         _game!.updateState(next);
       }
       if (next.isComplete && !(prev?.isComplete ?? false)) {

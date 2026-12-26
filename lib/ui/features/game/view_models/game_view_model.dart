@@ -9,6 +9,8 @@ import 'package:watersort/domain/models/game_level.dart';
 import 'package:watersort/domain/models/tube.dart';
 import 'package:watersort/domain/use_cases/level_generator.dart';
 import 'package:watersort/domain/use_cases/level_solver.dart';
+import '../../../core/audio/glimpour_feedback.dart';
+import '../../../data/economy/star_reward_service.dart';
 
 @immutable
 class MoveSnapshot {
@@ -682,6 +684,12 @@ class GameViewModel extends StateNotifier<GameViewModelState> {
       _progressRepository.clearActiveLevelState();
       final filledStars = state.level!.calculateStars(state.moveCount);
       await _progressRepository.saveLevelStars(state.level!.levelNumber, filledStars);
+      await StarRewardService.grantWinReward(
+        levelIndex: state.level!.levelNumber,
+        movesUsed: state.moveCount,
+        parMoves: (state.level!.tubeCount * 2).clamp(6, 60),
+      );
+      await GlimpourFeedback.instance.play(GlimpourCue.win);
       if (state.isRandomMode) {
         await _progressRepository.addRandomLevelMoves(state.moveCount);
       } else {

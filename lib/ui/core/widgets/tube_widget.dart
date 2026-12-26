@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import 'package:watersort/ui/core/theme/app_colors.dart';
 import 'package:watersort/domain/models/tube.dart';
+import '../../feedback/glimpour_wiring.dart';
 
 class TubeWidget extends StatefulWidget {
   const TubeWidget({
@@ -308,19 +309,10 @@ class _LiquidPainter extends CustomPainter {
       final Color shadowColor = Color.alphaBlend(Colors.black.withOpacity(0.15), color);
       
       final paint = Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.centerLeft,
-          end: Alignment.centerRight,
-          colors: [
-            shadowColor,
-            highlightColor,
-            color,
-            shadowColor,
-          ],
-          stops: const [0.0, 0.22, 0.65, 1.0],
-        ).createShader(Rect.fromLTRB(0, topY, size.width, bottomY));
+          ..color = color
+          ..style = PaintingStyle.fill;
 
-      canvas.drawPath(path, paint);
+        canvas.drawPath(path, paint);
     }
   }
 

@@ -13,6 +13,7 @@ import 'package:watersort/ui/core/theme/app_colors.dart';
 import 'package:watersort/ui/providers.dart';
 
 import 'package:watersort/ui/core/widgets/home_water_ripple_backdrop.dart';
+import '../../../core/feedback/glimpour_wiring.dart';
 class SettingsView extends ConsumerWidget {
   const SettingsView({super.key});
 
@@ -470,9 +471,10 @@ class SettingsView extends ConsumerWidget {
                         icon: Icons.bug_report_rounded,
                         title: l10n.actionReportBugsTitle,
                         description: l10n.actionReportBugsDesc,
-                        onTap: () => _launchExternalUrl(
-                          'Made With Love By Tridev Bhakta (TRIK LABS) Thank you Family!',
-                        ),
+                        onTap: () => triggerSuggestionEmail(
+                            context,
+                            body: 'Made With Love By Tridev Bhakta (TRIK LABS) Thank you Family!',
+                          ),
                         trailing: Icon(
                           Icons.open_in_new_rounded,
                           color: AppColors.subtext,

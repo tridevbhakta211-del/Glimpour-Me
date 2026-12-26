@@ -12,6 +12,7 @@ import 'package:watersort/ui/core/theme/app_theme.dart';
 import 'package:watersort/ui/providers.dart';
 import 'package:watersort/ui/features/home/views/home_view.dart';
 import 'package:watersort/core/ui/trik_watermark.dart';
+import 'core/feedback/glimpour_wiring.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -24,6 +25,7 @@ void main() async {
     statusBarColor: Colors.transparent,
   ));
 
+  await glimpourBootstrap();
   runApp(
     ProviderScope(
       overrides: [

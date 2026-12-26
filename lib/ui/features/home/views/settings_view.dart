@@ -14,6 +14,7 @@ import 'package:watersort/ui/providers.dart';
 
 import 'package:watersort/ui/core/widgets/home_water_ripple_backdrop.dart';
 import '../../../core/feedback/glimpour_wiring.dart';
+import 'package:watersort/core/feedback/suggestion_mailer.dart';
 class SettingsView extends ConsumerWidget {
   const SettingsView({super.key});
 

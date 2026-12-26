@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../core/audio/glimpour_feedback.dart';
+import 'package:watersort/core/audio/glimpour_feedback.dart';
 import 'package:watersort/core/audio/glimpour_feedback.dart';
 
 /// 1. Compact single-circle tap feedback (no large screen ripple).

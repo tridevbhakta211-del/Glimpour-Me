@@ -39,4 +39,27 @@ class GlimpourPrefs {
     await prefs.setInt(_coinsKey, next);
     return next;
   }
+
+  static const _soundKey = 'glimpour_sound_enabled_v1';
+  static const _hapticsKey = 'glimpour_haptics_enabled_v1';
+
+  static Future<bool> soundEnabled() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_soundKey) ?? true;
+  }
+
+  static Future<bool> hapticsEnabled() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_hapticsKey) ?? true;
+  }
+
+  static Future<void> setSoundEnabled(bool value) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_soundKey, value);
+  }
+
+  static Future<void> setHapticsEnabled(bool value) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_hapticsKey, value);
+  }
 }

@@ -14,8 +14,8 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:watersort/domain/models/user_profile.dart';
 import 'package:watersort/ui/features/home/views/settings_view.dart';
 import 'package:watersort/ui/features/multiplayer/views/multiplayer_view.dart';
-import '../../../core/feedback/glimpour_wiring.dart';
-import '../../../core/audio/glimpour_feedback.dart';
+import 'package:watersort/core/feedback/glimpour_wiring.dart';
+import 'package:watersort/core/audio/glimpour_feedback.dart';
 
 class HomeView extends ConsumerStatefulWidget {
   const HomeView({super.key});

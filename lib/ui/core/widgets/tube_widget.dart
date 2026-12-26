@@ -2,7 +2,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import 'package:watersort/ui/core/theme/app_colors.dart';
 import 'package:watersort/domain/models/tube.dart';
-import '../../feedback/glimpour_wiring.dart';
+import 'package:watersort/core/feedback/glimpour_wiring.dart';
 
 class TubeWidget extends StatefulWidget {
   const TubeWidget({

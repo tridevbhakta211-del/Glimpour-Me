@@ -15,8 +15,8 @@ import 'package:watersort/ui/features/game/views/water_sort_game.dart';
 import 'package:watersort/core/ads/retry_reward_ad.dart';
 
 import 'package:watersort/ui/core/widgets/home_water_ripple_backdrop.dart';
-import '../../../core/feedback/glimpour_wiring.dart';
-import '../../../core/audio/glimpour_feedback.dart';
+import 'package:watersort/core/feedback/glimpour_wiring.dart';
+import 'package:watersort/core/audio/glimpour_feedback.dart';
 import 'package:watersort/core/audio/glimpour_feedback.dart';
 class GameView extends ConsumerStatefulWidget {
   const GameView({

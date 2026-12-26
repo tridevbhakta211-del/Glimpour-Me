@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:watersort/ui/core/theme/app_colors.dart';
-import '../../feedback/glimpour_wiring.dart';
+import 'package:watersort/core/feedback/glimpour_wiring.dart';
 
 class _WaterRipple {
   _WaterRipple({

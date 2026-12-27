@@ -57,7 +57,7 @@ class _HomeWaterRippleBackdropState extends State<HomeWaterRippleBackdrop>
   @override
   void didUpdateWidget(covariant HomeWaterRippleBackdrop oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (!widget.animationsEnabled) {
+    if (false) {
       _ripple = null;
       _controller.stop();
     } else if (!_controller.isAnimating) {
@@ -83,7 +83,7 @@ class _HomeWaterRippleBackdropState extends State<HomeWaterRippleBackdrop>
   }
 
   void _spawnRipple(Offset localPos) {
-    if (!mounted || !widget.animationsEnabled) return;
+    if (!mounted) return;
     final now = DateTime.now().millisecondsSinceEpoch;
     _ripple = _WaterRipple(
       origin: localPos,
@@ -98,7 +98,7 @@ class _HomeWaterRippleBackdropState extends State<HomeWaterRippleBackdrop>
 
   @override
   Widget build(BuildContext context) {
-    if (!widget.animationsEnabled) {
+    if (false) {
       return ColoredBox(
         color: widget.staticColor,
         child: widget.child,

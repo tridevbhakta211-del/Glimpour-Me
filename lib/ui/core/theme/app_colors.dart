@@ -184,10 +184,10 @@ class AppColors {
 }
 
 const List<String> holidayBackgroundAssets = [
-  'asset:assets/images/1.webp',
-  'asset:assets/images/2.webp',
-  'asset:assets/images/3.webp',
-  'asset:assets/images/4.webp',
+  'asset:assets/images/holiday_theme_1.webp',
+  'asset:assets/images/holiday_theme_2.webp',
+  'asset:assets/images/holiday_theme_3.webp',
+  'asset:assets/images/holiday_theme_4.webp',
 ];
 
 bool isHolidaySeason([DateTime? now]) {

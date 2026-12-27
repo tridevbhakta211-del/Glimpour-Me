@@ -17,7 +17,7 @@ import 'package:watersort/core/ads/retry_reward_ad.dart';
 import 'package:watersort/ui/core/widgets/home_water_ripple_backdrop.dart';
 import 'package:watersort/core/feedback/glimpour_wiring.dart';
 import 'package:watersort/core/audio/glimpour_feedback.dart';
-import 'package:watersort/core/audio/glimpour_feedback.dart';
+import 'package:watersort/ui/features/game/widgets/flying_pour_tube_overlay.dart';
 class GameView extends ConsumerStatefulWidget {
   const GameView({
     super.key,
@@ -41,6 +41,11 @@ class GameView extends ConsumerStatefulWidget {
 }
 
 class _GameViewState extends ConsumerState<GameView> {
+  Rect? _pourFromRect;
+  Rect? _pourToRect;
+  Color? _pourColor;
+  bool _showFlyOverlay = false;
+  int _flySeq = 0;
   WaterSortGame? _game;
   final GlobalKey<TooltipState> _solvabilityTooltipKey = GlobalKey<TooltipState>();
   String? _solvabilityTooltipMessage;
@@ -272,6 +277,21 @@ class _GameViewState extends ConsumerState<GameView> {
             ),
             _buildBottomBar(state),
             ],
+            if (_showFlyOverlay &&
+                _pourFromRect != null &&
+                _pourToRect != null &&
+                _pourColor != null)
+              FlyingPourTubeOverlay(
+                key: ValueKey('fly_$_flySeq'),
+                fromRect: _pourFromRect!,
+                toRect: _pourToRect!,
+                liquidColor: _pourColor!,
+                onCompleted: () {
+                  if (!mounted) return;
+                  setState(() => _showFlyOverlay = false);
+                  ref.read(gameViewModelProvider.notifier).completePendingPour();
+                },
+              ),
           ),
         ),
           ],

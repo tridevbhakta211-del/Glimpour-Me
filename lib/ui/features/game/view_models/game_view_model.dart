@@ -180,13 +180,11 @@ isUndoDecrementsMovesEnabled: isUndoDecrementsMovesEnabled ?? this.isUndoDecreme
 class GameViewModel extends StateNotifier<GameViewModelState> {
 
     Timer? _liveCheckTimer;
-  Timer? _livePeriodicTimer;
   int _liveCheckToken = 0;
 
   void toggleInLevelCheck() {
     final next = !state.isCheckButtonEnabled;
     _liveCheckTimer?.cancel();
-    _livePeriodicTimer?.cancel();
     _liveCheckToken++;
     state = state.copyWith(
       isCheckButtonEnabled: next,
@@ -194,14 +192,10 @@ class GameViewModel extends StateNotifier<GameViewModelState> {
     );
     if (next) {
       scheduleLiveCheck(delay: Duration.zero);
-      _livePeriodicTimer = Timer.periodic(const Duration(seconds: 3), (_) {
-        if (!mounted || !state.isCheckButtonEnabled || state.level == null) return;
-        scheduleLiveCheck(delay: Duration.zero);
-      });
     }
   }
 
-  void scheduleLiveCheck({Duration delay = const Duration(seconds: 3)}) {
+  void scheduleLiveCheck({Duration delay = const Duration(milliseconds: 150)}) {
     _liveCheckTimer?.cancel();
     final token = ++_liveCheckToken;
     if (!mounted || !state.isCheckButtonEnabled || state.level == null) return;
@@ -673,6 +667,9 @@ class GameViewModel extends StateNotifier<GameViewModelState> {
       );
 
       _saveCurrentState();
+      if (state.isCheckButtonEnabled && !isComplete) {
+        scheduleLiveCheck(delay: const Duration(milliseconds: 120));
+      }
 
       if (isComplete) {
         await completeLevel();
@@ -859,7 +856,6 @@ class GameViewModel extends StateNotifier<GameViewModelState> {
   @override
   void dispose() {
     _liveCheckTimer?.cancel();
-    _livePeriodicTimer?.cancel();
     _liveCheckToken++;
     _timer?.cancel();
     super.dispose();

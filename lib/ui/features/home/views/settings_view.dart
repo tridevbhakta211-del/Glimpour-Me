@@ -434,7 +434,6 @@ class SettingsView extends ConsumerWidget {
                             },
                           ),
                         ),
-                      ),
                     ],
                   ),
                   _buildSectionHeader(title: l10n.sectionLanguage),

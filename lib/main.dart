@@ -40,11 +40,40 @@ void main() async {
   Future.microtask(() => GlimPourDailyActions.runFirstOpenDailyAdIfNeeded());
 }
 
-class WaterSortApp extends ConsumerWidget {
+class WaterSortApp extends ConsumerStatefulWidget {
   const WaterSortApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<WaterSortApp> createState() => _WaterSortAppState();
+}
+
+class _WaterSortAppState extends ConsumerState<WaterSortApp> with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      BgmPlayer.instance.resumeFromLifecycle();
+    } else if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.detached) {
+      BgmPlayer.instance.pauseForLifecycle();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final localeCode = ref.watch(
       homeViewModelProvider.select((state) => state.localeCode),
     );

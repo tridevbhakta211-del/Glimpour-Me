@@ -27,7 +27,7 @@ class _LevelSelectViewState extends ConsumerState<LevelSelectView> {
     final highestCompleted = state.progress?.highestLevelCompleted ?? 0;
     final currentLevel = state.progress?.currentLevel ?? 1;
 
-    final int totalLevelsToShow = currentLevel + 10;
+    const int totalLevelsToShow = 1000000;
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -69,7 +69,7 @@ class _LevelSelectViewState extends ConsumerState<LevelSelectView> {
                           fontSize: 28,
                           fontWeight: FontWeight.w900,
                           color: AppColors.headingWhite,
-                          letterSpacing: 1.0,
+                          letterSpacing: 2.2,
                         ),
                       ),
                     ),
@@ -95,7 +95,7 @@ class _LevelSelectViewState extends ConsumerState<LevelSelectView> {
                   final levelNumber = index + 1;
                   final isCompleted = levelNumber <= highestCompleted;
                   final isCurrent = levelNumber == currentLevel;
-                  final isLocked = levelNumber > currentLevel;
+                  const isLocked = false;
 
                   return _buildLevelCard(
                     context,

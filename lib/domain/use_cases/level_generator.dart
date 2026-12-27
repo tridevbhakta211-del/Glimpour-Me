@@ -16,6 +16,49 @@ class LevelGenerator {
   static const int _baseColors = 3;
   static const int _maxColors = 16;
 
+  static String levelTitle(int levelNumber, {String mode = 'easy'}) {
+    final prefix = mode == 'hard'
+        ? 'Vault'
+        : mode == 'medium'
+            ? 'Flow'
+            : 'Pour';
+    return '$prefix $levelNumber';
+  }
+
+  GameLevel generateForMode(int levelNumber, {String mode = 'easy'}) {
+    final modeOffset = mode == 'hard'
+        ? 500000
+        : mode == 'medium'
+            ? 250000
+            : 0;
+    final scaledLevel = mode == 'hard'
+        ? (levelNumber + 6)
+        : mode == 'medium'
+            ? (levelNumber + 2)
+            : levelNumber;
+    final random = Random(modeOffset + levelNumber * 31);
+    final colorCount = _getColorCount(scaledLevel).clamp(
+      mode == 'hard' ? 6 : 3,
+      _maxColors,
+    );
+    final tubeCount = _getTubeCount(scaledLevel);
+    final capacity = _getCapacity(scaledLevel);
+    final colors = _pickColors(colorCount, random);
+    final tubes = _generatePuzzle(
+      colorCount: colorCount,
+      tubeCount: tubeCount,
+      capacity: capacity,
+      colors: colors,
+      random: random,
+      levelNumber: scaledLevel,
+    );
+    return GameLevel(
+      levelNumber: levelNumber,
+      tubes: tubes,
+      optimalMoves: _getPredefinedOptimalMoves(colorCount, capacity, modeOffset + levelNumber),
+    );
+  }
+
   GameLevel generate(int levelNumber) {
     final random = Random(levelNumber);
     final colorCount = _getColorCount(levelNumber);

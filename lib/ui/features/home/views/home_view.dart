@@ -297,11 +297,11 @@ class _HomeViewState extends ConsumerState<HomeView> {
                                   color: Colors.redAccent,
                                 ),
                                 const SizedBox(width: 8),
-                                IconButton(
-                                  icon: const CoinBadge(),
-                      const SizedBox(width: 8),
-                      const Icon(Icons.settings_rounded),
-                                  tooltip: 'Settings',
+                                const CoinBadge(),
+const SizedBox(width: 8),
+IconButton(
+  icon: const Icon(Icons.settings_rounded),
+  tooltip: 'Settings',
                                   onPressed: () => Navigator.of(context).push(
                                     MaterialPageRoute(builder: (_) => const SettingsView()),
                                   ),

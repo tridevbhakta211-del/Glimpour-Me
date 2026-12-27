@@ -400,6 +400,39 @@ class SettingsView extends ConsumerWidget {
                         onTap: () => ref
                             .read(homeViewModelProvider.notifier)
                             .toggleHolidayMode(),
+                        _buildDivider(),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                          child: DropdownButtonFormField<ThemePack>(
+                            value: state.activeTheme,
+                            decoration: const InputDecoration(
+                              labelText: 'Theme Pack (Holiday / Custom)',
+                              border: OutlineInputBorder(),
+                            ),
+                            items: [
+                            DropdownMenuItem(value: ThemePack.midnight, child: Text('Midnight')),
+                            DropdownMenuItem(value: ThemePack.cyberpunk, child: Text('Cyberpunk')),
+                            DropdownMenuItem(value: ThemePack.forest, child: Text('Forest')),
+                            DropdownMenuItem(value: ThemePack.space, child: Text('Space')),
+                            DropdownMenuItem(value: ThemePack.retro, child: Text('Retro')),
+                            DropdownMenuItem(value: ThemePack.sunset, child: Text('Sunset')),
+                            DropdownMenuItem(value: ThemePack.neon, child: Text('Neon')),
+                            DropdownMenuItem(value: ThemePack.ocean, child: Text('Ocean')),
+                            DropdownMenuItem(value: ThemePack.volcano, child: Text('Volcano')),
+                            DropdownMenuItem(value: ThemePack.aurora, child: Text('Aurora')),
+                            DropdownMenuItem(value: ThemePack.lavender, child: Text('Lavender')),
+                            DropdownMenuItem(value: ThemePack.desert, child: Text('Desert')),
+                            ],
+                            onChanged: (pack) async {
+                              if (pack == null) return;
+                              final notifier = ref.read(homeViewModelProvider.notifier);
+                              await notifier.setThemePack(pack);
+                              if (!state.isHolidayModeEnabled) {
+                                await notifier.toggleHolidayMode();
+                              }
+                            },
+                          ),
+                        ),
                       ),
                     ],
                   ),

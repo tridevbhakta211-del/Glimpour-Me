@@ -1,6 +1,6 @@
+import 'package:flutter/material.dart';
 import 'core/ui/text_boot_loader.dart';
 import 'core/ads/daily_app_open_ad.dart';
-import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
 import 'glimpour_daily_actions.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -14,6 +14,7 @@ import 'package:watersort/ui/features/home/views/home_view.dart';
 import 'package:watersort/core/ui/trik_watermark.dart';
 import 'core/feedback/glimpour_wiring.dart';
 
+import 'package:watersort/core/audio/bgm_player.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await DailyAppOpenAd.showIfNeeded();

@@ -61,7 +61,7 @@ class _FlyingPourTubeOverlayState extends State<FlyingPourTubeOverlay>
               : Curves.easeInOutCubic.transform((t - 0.82) / 0.18);
 
           final targetCenter = Offset(
-            widget.toRect.center.dx + (widget.fromRect.dx < widget.toRect.dx ? -46 : 46),
+            widget.toRect.center.dx + (widget.fromRect.center.dx < widget.toRect.center.dx ? -46 : 46),
             widget.toRect.top - 58,
           );
           final startCenter = widget.fromRect.center;
@@ -70,7 +70,7 @@ class _FlyingPourTubeOverlayState extends State<FlyingPourTubeOverlay>
           final pos = Offset.lerp(startCenter, targetCenter, flyT)!;
           final finalPos = Offset.lerp(pos, startCenter, retT)! + Offset(0, arcLift * (1 - retT));
 
-          final dir = widget.fromRect.dx < widget.toRect.dx ? 1.0 : -1.0;
+          final dir = widget.fromRect.center.dx < widget.toRect.center.dx ? 1.0 : -1.0;
           final tiltAngle = dir * (0.92 * pourT) * (1 - retT * 0.85);
 
           return Stack(

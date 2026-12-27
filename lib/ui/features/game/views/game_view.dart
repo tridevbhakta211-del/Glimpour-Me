@@ -1107,7 +1107,6 @@ class _HudTimerPillState extends ConsumerState<_HudTimerPill> {
       builder: (_) => StuckRecoveryModal(
         levelNumber: widget.levelNumber,
         onRetry: () {
-          _chestShown = false;
           onRetry();
         },
         onBuyTempTube: onBuyTempTube,
@@ -1125,7 +1124,7 @@ class _HudTimerPillState extends ConsumerState<_HudTimerPill> {
 
   Future<void> maybeShowRetroactiveLevelReward(int completedLevels) async {
     if (!mounted || completedLevels <= 0) return;
-    final preview = await CoinService.instance.previewRetroactiveLevelCoins(completedLevels);
+    final preview = await CoinService.instance.previewRetroactiveCoins(completedLevels);
     if (!mounted || preview <= 0) return;
     await showDialog<void>(
       context: context,

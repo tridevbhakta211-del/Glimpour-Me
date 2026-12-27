@@ -168,11 +168,27 @@ class _LevelSelectViewState extends ConsumerState<LevelSelectView> {
         ),
       );
     } else {
-      // Locked state
-      content = Icon(
-        Icons.lock_outline_rounded,
-        size: 18,
-        color: AppColors.subtext,
+      // Locked state with level number above lock icon
+      content = Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            '$levelNumber',
+            style: TextStyle(
+              fontFamily: 'BebasNeue',
+              fontSize: 20,
+              fontWeight: FontWeight.w800,
+              color: Colors.white.withOpacity(0.65),
+              letterSpacing: 1.2,
+            ),
+          ),
+          const SizedBox(height: 3),
+          Icon(
+            Icons.lock_outline_rounded,
+            size: 14,
+            color: AppColors.subtext,
+          ),
+        ],
       );
     }
 

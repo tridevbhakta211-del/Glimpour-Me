@@ -1,3 +1,4 @@
+import 'package:watersort/core/updates/play_in_app_update_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'core/ui/text_boot_loader.dart';
@@ -29,6 +30,9 @@ void main() async {
 
   await glimpourBootstrap();
   BgmPlayer.instance.ensurePlaying();
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    PlayInAppUpdateService.instance.checkAndStartFlexibleUpdate();
+  });
   runApp(
     ProviderScope(
       overrides: [

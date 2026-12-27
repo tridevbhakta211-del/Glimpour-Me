@@ -1,3 +1,10 @@
+import 'package:watersort/ui/features/game/widgets/retroactive_reward_modal.dart';
+import 'package:watersort/core/rewards/coin_service.dart';
+import 'package:watersort/ui/features/game/widgets/ad_fallback_modal.dart';
+import 'package:watersort/ui/features/game/widgets/stuck_recovery_modal.dart';
+import 'package:watersort/ui/features/game/widgets/reward_chest_modal.dart';
+import 'package:watersort/ui/features/game/widgets/coin_burst_overlay.dart';
+import 'package:watersort/ui/core/widgets/coin_badge.dart';
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -41,6 +48,10 @@ class GameView extends ConsumerStatefulWidget {
 }
 
 class _GameViewState extends ConsumerState<GameView> {
+  final _coinKey = GlobalKey();
+  bool _chestShown = false;
+  int? _burstCoins;
+  Offset? _bStart, _bEnd;
   Rect? _pourFromRect;
   Rect? _pourToRect;
   Color? _pourColor;
@@ -133,6 +144,21 @@ class _GameViewState extends ConsumerState<GameView> {
         _game!.updateState(next);
       }
       if (next.isComplete && !(prev?.isComplete ?? false)) {
+            if (!_chestShown) {
+              _chestShown = true;
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (!mounted) return;
+                showDialog<void>(context: context, barrierDismissible: false, builder: (_) => RewardChestModal(
+                  levelNumber: widget.levelNumber, baseCoins: 35,
+                  onClaimed: (c) {
+                    if (!mounted) return;
+                    final sz = MediaQuery.sizeOf(context);
+                    final box = _coinKey.currentContext?.findRenderObject() as RenderBox?;
+                    setState(() { _burstCoins = c; _bStart = Offset(sz.width * .5, sz.height * .55); _bEnd = box?.localToGlobal(box.size.center(Offset.zero)) ?? Offset(sz.width - 48, 48); });
+                  },
+                ));
+              });
+            }
         if (!next.isInstantPouringEnabled) {
           Future.delayed(const Duration(milliseconds: 500), () {
             if (!mounted) return;
@@ -277,21 +303,6 @@ class _GameViewState extends ConsumerState<GameView> {
             ),
             _buildBottomBar(state),
             ],
-            if (_showFlyOverlay &&
-                _pourFromRect != null &&
-                _pourToRect != null &&
-                _pourColor != null)
-              FlyingPourTubeOverlay(
-                key: ValueKey('fly_$_flySeq'),
-                fromRect: _pourFromRect!,
-                toRect: _pourToRect!,
-                liquidColor: _pourColor!,
-                onCompleted: () {
-                  if (!mounted) return;
-                  setState(() => _showFlyOverlay = false);
-                  ref.read(gameViewModelProvider.notifier).completePendingPour();
-                },
-              ),
           ),
         ),
           ],
@@ -967,6 +978,21 @@ class _GameViewState extends ConsumerState<GameView> {
                   ),
                 ],
               ),
+            
+            if (_burstCoins != null && _bStart != null && _bEnd != null)
+const Positioned(
+  top: 12,
+  right: 12,
+  child: IgnorePointer(child: CoinBadge()),
+),
+              CoinBurstOverlay(
+                start: _bStart!,
+                end: _bEnd!,
+                coins: _burstCoins!,
+                onDone: () {
+                  if (mounted) setState(() => _burstCoins = null);
+                },
+              ),
             ],
           ),
         ),
@@ -1066,6 +1092,48 @@ class _HudTimerPillState extends ConsumerState<_HudTimerPill> {
                 letterSpacing: 0.8,
               ),
             ),
+    );
+  }
+
+  Future<void> _openStuckRecoveryModal({
+    required VoidCallback onRetry,
+    required VoidCallback onBuyTempTube,
+  }) async {
+    if (!mounted) return;
+    final svc = CoinService.instance;
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => StuckRecoveryModal(
+        levelNumber: widget.levelNumber,
+        onRetry: () {
+          _chestShown = false;
+          onRetry();
+        },
+        onBuyTempTube: onBuyTempTube,
+      ),
+    );
+  }
+
+  Future<void> _openAdFallbackIfNeeded(int neededCoins) async {
+    if (!mounted) return;
+    await showDialog<void>(
+      context: context,
+      builder: (_) => AdFallbackModal(neededCoins: neededCoins),
+    );
+  }
+
+  Future<void> maybeShowRetroactiveLevelReward(int completedLevels) async {
+    if (!mounted || completedLevels <= 0) return;
+    final preview = await CoinService.instance.previewRetroactiveLevelCoins(completedLevels);
+    if (!mounted || preview <= 0) return;
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => RetroactiveRewardModal(
+        completedLevels: completedLevels,
+        rewardCoins: preview,
+      ),
     );
   }
 }

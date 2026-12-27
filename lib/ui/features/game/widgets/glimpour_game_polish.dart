@@ -96,6 +96,7 @@ class TopBorderAudioHapticBar extends StatelessWidget {
   final VoidCallback onToggleSound;
   final VoidCallback onToggleHaptics;
   final Widget? trailing;
+  final Widget? coinBadge;
 
   const TopBorderAudioHapticBar({
     super.key,
@@ -104,6 +105,7 @@ class TopBorderAudioHapticBar extends StatelessWidget {
     required this.onToggleSound,
     required this.onToggleHaptics,
     this.trailing,
+    this.coinBadge,
   });
 
   @override
@@ -122,7 +124,8 @@ class TopBorderAudioHapticBar extends StatelessWidget {
           active: hapticsOn,
           onTap: onToggleHaptics,
         ),
-        if (trailing != null) ...[const SizedBox(width: 6), trailing!],
+        if (coinBadge != null) ...[const SizedBox(width: 6), coinBadge!],
+          if (trailing != null) ...[const SizedBox(width: 6), trailing!],
       ],
     );
   }

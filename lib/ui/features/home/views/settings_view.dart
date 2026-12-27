@@ -17,6 +17,7 @@ import 'package:watersort/ui/providers.dart';
 import 'package:watersort/ui/core/widgets/home_water_ripple_backdrop.dart';
 import 'package:watersort/core/feedback/glimpour_wiring.dart' hide triggerSuggestionEmail;
 import 'package:watersort/core/feedback/suggestion_mailer.dart';
+import 'package:watersort/core/audio/glimpour_feedback.dart';
 class SettingsView extends ConsumerWidget {
   const SettingsView({super.key});
 
@@ -265,7 +266,7 @@ class SettingsView extends ConsumerWidget {
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () {
-                      HapticFeedback.lightImpact();
+                      unawaited(GlimpourFeedback.instance.runHaptic(HapticFeedback.lightImpact));
                       Navigator.pop(context);
                     },
                     child: ConstrainedBox(
@@ -601,14 +602,14 @@ class SettingsView extends ConsumerWidget {
       isActive: value && isEnabled,
       isEnabled: isEnabled,
       onTap: () {
-        HapticFeedback.selectionClick();
+        unawaited(GlimpourFeedback.instance.runHaptic(HapticFeedback.selectionClick));
         onTap();
       },
       trailing: _PremiumSwitch(
         value: value && isEnabled,
         onTap: isEnabled
             ? () {
-                HapticFeedback.selectionClick();
+                unawaited(GlimpourFeedback.instance.runHaptic(HapticFeedback.selectionClick));
                 onTap();
               }
             : () {},
@@ -789,7 +790,7 @@ class SettingsView extends ConsumerWidget {
                       return InkWell(
                         borderRadius: BorderRadius.circular(12),
                         onTap: () {
-                          HapticFeedback.selectionClick();
+                          unawaited(GlimpourFeedback.instance.runHaptic(HapticFeedback.selectionClick));
                           Navigator.pop(sheetContext);
                           ref
                               .read(homeViewModelProvider.notifier)

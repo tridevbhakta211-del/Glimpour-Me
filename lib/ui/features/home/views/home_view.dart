@@ -276,9 +276,9 @@ class _HomeViewState extends ConsumerState<HomeView> {
                           const SizedBox.shrink(),
                         buildHomeTopControls(
                           soundOn: state.isSoundEffectsEnabled,
-                          hapticsOn: true,
+                          hapticsOn: GlimpourFeedback.instance.hapticsEnabled,
                           onToggleSound: () => ref.read(homeViewModelProvider.notifier).toggleSoundEffects(),
-                          onToggleHaptics: () => GlimpourFeedback.instance.play(GlimpourCue.tap),
+                          onToggleHaptics: () async { await GlimpourFeedback.instance.toggleHaptics(); if (mounted) setState(() {}); },
                         ),
                         GestureDetector(
                           behavior: HitTestBehavior.opaque,

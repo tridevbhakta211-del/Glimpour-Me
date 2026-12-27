@@ -49,4 +49,9 @@ class GlimpourFeedback {
       );
     }
   }
+
+  Future<void> runHaptic(Future<void> Function() action) async {
+    if (!hapticsEnabled) return;
+    await action();
+  }
 }

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -9,6 +10,7 @@ import 'package:watersort/ui/core/theme/app_colors.dart';
 import 'package:watersort/ui/providers.dart';
 
 import 'package:watersort/ui/core/widgets/home_water_ripple_backdrop.dart';
+import 'package:watersort/core/audio/glimpour_feedback.dart';
 class CustomizationView extends ConsumerWidget {
   const CustomizationView({super.key});
 
@@ -173,7 +175,7 @@ class CustomizationView extends ConsumerWidget {
                     GestureDetector(
                       behavior: HitTestBehavior.opaque,
                       onTap: () {
-                        HapticFeedback.lightImpact();
+                        unawaited(GlimpourFeedback.instance.runHaptic(HapticFeedback.lightImpact));
                         Navigator.pop(context);
                       },
                       child: ConstrainedBox(
@@ -273,7 +275,7 @@ class CustomizationView extends ConsumerWidget {
                                 padding: const EdgeInsets.only(right: 10),
                                 child: GestureDetector(
                                   onTap: () {
-                                    HapticFeedback.selectionClick();
+                                    unawaited(GlimpourFeedback.instance.runHaptic(HapticFeedback.selectionClick));
                                     ref
                                         .read(homeViewModelProvider.notifier)
                                         .setThemePack(theme);
@@ -326,7 +328,7 @@ class CustomizationView extends ConsumerWidget {
                         children: [
                           GestureDetector(
                             onTap: () {
-                              HapticFeedback.lightImpact();
+                              unawaited(GlimpourFeedback.instance.runHaptic(HapticFeedback.lightImpact));
                               _showJsonThemeDialog(
                                 context,
                                 ref,
@@ -370,7 +372,7 @@ class CustomizationView extends ConsumerWidget {
                           const SizedBox(width: 6),
                           GestureDetector(
                             onTap: () {
-                              HapticFeedback.lightImpact();
+                              unawaited(GlimpourFeedback.instance.runHaptic(HapticFeedback.lightImpact));
                               ref
                                   .read(homeViewModelProvider.notifier)
                                   .resetWaterColors();
@@ -525,7 +527,7 @@ class CustomizationView extends ConsumerWidget {
                 return Expanded(
                   child: GestureDetector(
                     onTap: () {
-                      HapticFeedback.selectionClick();
+                      unawaited(GlimpourFeedback.instance.runHaptic(HapticFeedback.selectionClick));
                       ref
                           .read(homeViewModelProvider.notifier)
                           .setTubeSize(opt['key']!);
@@ -639,7 +641,7 @@ class CustomizationView extends ConsumerWidget {
     return InkWell(
       onTap: isEnabled
           ? () {
-              HapticFeedback.selectionClick();
+              unawaited(GlimpourFeedback.instance.runHaptic(HapticFeedback.selectionClick));
               onTap();
             }
           : null,
@@ -699,7 +701,7 @@ class CustomizationView extends ConsumerWidget {
                 value: isActive,
                 onTap: isEnabled
                     ? () {
-                        HapticFeedback.selectionClick();
+                        unawaited(GlimpourFeedback.instance.runHaptic(HapticFeedback.selectionClick));
                         onTap();
                       }
                     : () {},
@@ -790,7 +792,7 @@ class CustomizationView extends ConsumerWidget {
                 final isSelected = customBgPath == assetPath;
                 return GestureDetector(
                   onTap: () {
-                    HapticFeedback.lightImpact();
+                    unawaited(GlimpourFeedback.instance.runHaptic(HapticFeedback.lightImpact));
                     ref
                         .read(homeViewModelProvider.notifier)
                         .setPresetBackgroundImage(assetPath);
@@ -936,7 +938,7 @@ class CustomizationView extends ConsumerWidget {
         final iconColor = AppColors.getIconColorForSlot(index);
         return GestureDetector(
           onTap: () {
-            HapticFeedback.selectionClick();
+            unawaited(GlimpourFeedback.instance.runHaptic(HapticFeedback.selectionClick));
             _showColorPickerDialog(context, ref, index, color, iconColor);
           },
           child: Container(
@@ -1196,7 +1198,7 @@ class CustomizationView extends ConsumerWidget {
                           Expanded(
                             child: GestureDetector(
                               onTap: () {
-                                HapticFeedback.selectionClick();
+                                unawaited(GlimpourFeedback.instance.runHaptic(HapticFeedback.selectionClick));
                                 setState(() {
                                   currentIconColor = Colors.white;
                                 });
@@ -1246,7 +1248,7 @@ class CustomizationView extends ConsumerWidget {
                           Expanded(
                             child: GestureDetector(
                               onTap: () {
-                                HapticFeedback.selectionClick();
+                                unawaited(GlimpourFeedback.instance.runHaptic(HapticFeedback.selectionClick));
                                 setState(() {
                                   currentIconColor = Colors.black;
                                 });
@@ -1388,7 +1390,7 @@ class CustomizationView extends ConsumerWidget {
                             (currentColor.toARGB32() & 0xFFFFFF);
                         return GestureDetector(
                           onTap: () {
-                            HapticFeedback.selectionClick();
+                            unawaited(GlimpourFeedback.instance.runHaptic(HapticFeedback.selectionClick));
                             setState(() {
                               currentColor = color;
                               currentHsl = HSLColor.fromColor(color);
@@ -1451,7 +1453,7 @@ class CustomizationView extends ConsumerWidget {
                                         MaterialTapTargetSize.shrinkWrap,
                                   ),
                                   onPressed: () {
-                                    HapticFeedback.lightImpact();
+                                    unawaited(GlimpourFeedback.instance.runHaptic(HapticFeedback.lightImpact));
                                     final defaultColor =
                                         AppColors.defaultWaterColors[slotIndex];
                                     setState(() {
@@ -1531,7 +1533,7 @@ class CustomizationView extends ConsumerWidget {
                                         elevation: 0,
                                       ),
                                       onPressed: () {
-                                        HapticFeedback.mediumImpact();
+                                        unawaited(GlimpourFeedback.instance.runHaptic(HapticFeedback.mediumImpact));
                                         ref
                                             .read(
                                               homeViewModelProvider.notifier,

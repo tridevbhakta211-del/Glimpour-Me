@@ -261,7 +261,7 @@ class GameViewModel extends StateNotifier<GameViewModelState> {
           timeLeft: () => 0,
           isTimeOut: true,
         );
-        HapticFeedback.heavyImpact();
+        unawaited(GlimpourFeedback.instance.runHaptic(HapticFeedback.heavyImpact));
       } else {
         state = state.copyWith(timeLeft: () => newTime);
       }
@@ -564,12 +564,12 @@ class GameViewModel extends StateNotifier<GameViewModelState> {
 
     if (state.selectedTubeIndex == null) {
       if (!state.level!.tubes[index].isEmpty) {
-        HapticFeedback.lightImpact();
+        unawaited(GlimpourFeedback.instance.runHaptic(HapticFeedback.lightImpact));
         state = state.copyWith(selectedTubeIndex: () => index);
       }
     } else {
       if (state.selectedTubeIndex == index) {
-        HapticFeedback.lightImpact();
+        unawaited(GlimpourFeedback.instance.runHaptic(HapticFeedback.lightImpact));
         state = state.copyWith(selectedTubeIndex: () => null);
       } else {
         if (isValidPour(state.selectedTubeIndex!, index)) {
@@ -577,10 +577,10 @@ class GameViewModel extends StateNotifier<GameViewModelState> {
         } else {
           // If tap on another non-empty tube and we can't pour there, select that one instead
           if (!state.level!.tubes[index].isEmpty) {
-            HapticFeedback.lightImpact();
+            unawaited(GlimpourFeedback.instance.runHaptic(HapticFeedback.lightImpact));
             state = state.copyWith(selectedTubeIndex: () => index);
           } else {
-            HapticFeedback.lightImpact();
+            unawaited(GlimpourFeedback.instance.runHaptic(HapticFeedback.lightImpact));
             state = state.copyWith(selectedTubeIndex: () => null);
           }
         }
@@ -590,7 +590,7 @@ class GameViewModel extends StateNotifier<GameViewModelState> {
 
   Future<void> _pourWater(int fromIndex, int toIndex) async {
     if (state.level == null) return;
-    HapticFeedback.mediumImpact();
+    unawaited(GlimpourFeedback.instance.runHaptic(HapticFeedback.mediumImpact));
     state = state.copyWith(
       pouringFromIndex: () => fromIndex,
       pouringToIndex: () => toIndex,
@@ -650,7 +650,7 @@ class GameViewModel extends StateNotifier<GameViewModelState> {
 
       if (isComplete) {
         _timer?.cancel();
-        HapticFeedback.heavyImpact();
+        unawaited(GlimpourFeedback.instance.runHaptic(HapticFeedback.heavyImpact));
       }
 
       if (_cachedSolution != null && _cachedSolution!.isNotEmpty) {
@@ -721,7 +721,7 @@ class GameViewModel extends StateNotifier<GameViewModelState> {
 
       _solveGeneration++;
       _cachedSolution = null;
-      HapticFeedback.lightImpact();
+      unawaited(GlimpourFeedback.instance.runHaptic(HapticFeedback.lightImpact));
 
       final snapshot = state.moveHistory.last;
       final newHistory = List<MoveSnapshot>.from(state.moveHistory)..removeLast();
@@ -800,7 +800,7 @@ class GameViewModel extends StateNotifier<GameViewModelState> {
       if (currentGen != _solveGeneration) return false;
 
       if (_cachedSolution != null && _cachedSolution!.isNotEmpty) {
-        HapticFeedback.lightImpact();
+        unawaited(GlimpourFeedback.instance.runHaptic(HapticFeedback.lightImpact));
         final nextMove = _cachedSolution!.first;
         state = state.copyWith(
           isSolving: false,

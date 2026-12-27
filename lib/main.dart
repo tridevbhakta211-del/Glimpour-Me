@@ -26,6 +26,7 @@ void main() async {
   ));
 
   await glimpourBootstrap();
+  BgmPlayer.instance.ensurePlaying();
   runApp(
     ProviderScope(
       overrides: [

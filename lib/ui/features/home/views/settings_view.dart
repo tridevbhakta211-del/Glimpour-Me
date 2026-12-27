@@ -400,6 +400,7 @@ class SettingsView extends ConsumerWidget {
                         onTap: () => ref
                             .read(homeViewModelProvider.notifier)
                             .toggleHolidayMode(),
+                        ),
                         _buildDivider(),
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),

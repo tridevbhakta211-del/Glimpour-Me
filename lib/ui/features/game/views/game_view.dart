@@ -82,6 +82,14 @@ class _GameViewState extends ConsumerState<GameView> {
   }
 
   @override
+  void didUpdateWidget(covariant GameView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.levelNumber != widget.levelNumber) {
+      _chestShown = false;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     _solvabilityTooltipMessage ??= l10n.levelSolvable;
@@ -160,24 +168,9 @@ class _GameViewState extends ConsumerState<GameView> {
         }
         _game!.updateState(next);
       }
-      if (next.isComplete && !(prev?.isComplete ?? false)) {
-            if (!_chestShown) {
-              _chestShown = true;
-              WidgetsBinding.instance.addPostFrameCallback((_) {
-                if (!mounted) return;
-                showDialog<void>(context: context, barrierDismissible: false, builder: (_) => RewardChestModal(
-                  levelNumber: widget.levelNumber, baseCoins: 35,
-                  onClaimed: (c) {
-                    if (!mounted) return;
-                    final sz = MediaQuery.sizeOf(context);
-                    final box = _coinKey.currentContext?.findRenderObject() as RenderBox?;
-                    setState(() { _burstCoins = c; _bStart = Offset(sz.width * .5, sz.height * .55); _bEnd = box?.localToGlobal(box.size.center(Offset.zero)) ?? Offset(sz.width - 48, 48); });
-                  },
-                ));
-              });
-            }
-        if (!next.isInstantPouringEnabled) {
-          Future.delayed(const Duration(milliseconds: 500), () {
+        if (next.isComplete && !(prev?.isComplete ?? false)) {
+          final delayMs = next.isInstantPouringEnabled ? 0 : 500;
+          Future<void>.delayed(Duration(milliseconds: delayMs), () async {
             if (!mounted) return;
             final currentState = ref.read(gameViewModelProvider);
             if (!currentState.isComplete) return;
@@ -186,12 +179,32 @@ class _GameViewState extends ConsumerState<GameView> {
                 FlameAudio.play('level_complete.mp3');
               } catch (_) {}
             }
+            if (!_chestShown) {
+              _chestShown = true;
+              await showDialog<void>(
+                context: context,
+                barrierDismissible: false,
+                builder: (_) => RewardChestModal(
+                  levelNumber: widget.levelNumber,
+                  baseCoins: 35,
+                  onClaimed: (c) {
+                    if (!mounted) return;
+                    final sz = MediaQuery.sizeOf(context);
+                    final box = _coinKey.currentContext?.findRenderObject() as RenderBox?;
+                    setState(() {
+                      _burstCoins = c;
+                      _bStart = Offset(sz.width * .5, sz.height * .55);
+                      _bEnd = box?.localToGlobal(box.size.center(Offset.zero)) ??
+                          Offset(sz.width - 48, 48);
+                    });
+                  },
+                ),
+              );
+            }
+            if (!mounted) return;
             _showCompleteDialog();
           });
-        } else {
-          _showCompleteDialog();
         }
-      }
       if (next.isTimeOut && !(prev?.isTimeOut ?? false)) {
         _showTimeOutDialog();
       }
@@ -887,10 +900,13 @@ class _GameViewState extends ConsumerState<GameView> {
                     height: 50,
                     onPressed: () async {
   if (!context.mounted) return;
-  await RetryRewardAd.handleRetry(context: context, levelNumber: widget.levelNumber);
-  if (!context.mounted) return;
+  final allowed = await RetryRewardAd.handleRetry(
+    context: context,
+    levelNumber: widget.levelNumber,
+  );
+  if (!allowed || !context.mounted) return;
   Navigator.pop(context);
-                      ref.read(gameViewModelProvider.notifier).resetLevel();
+  ref.read(gameViewModelProvider.notifier).resetLevel();
 },
                   ),
                   const SizedBox(height: 12),
@@ -978,10 +994,13 @@ class _GameViewState extends ConsumerState<GameView> {
                     height: 50,
                     onPressed: () async {
   if (!context.mounted) return;
-  await RetryRewardAd.handleRetry(context: context, levelNumber: widget.levelNumber);
-  if (!context.mounted) return;
+  final allowed = await RetryRewardAd.handleRetry(
+    context: context,
+    levelNumber: widget.levelNumber,
+  );
+  if (!allowed || !context.mounted) return;
   Navigator.pop(context);
-                      ref.read(gameViewModelProvider.notifier).resetLevel();
+  ref.read(gameViewModelProvider.notifier).resetLevel();
 },
                   ),
                   const SizedBox(height: 12),
@@ -1008,18 +1027,19 @@ const Positioned(
                   fromRect: _pourFromRect!,
                   toRect: _pourToRect!,
                   liquidColor: _pourColor ?? const Color(0xFF22C55E),
-                  onCompleted: () {
+                  onComplete: () {
                     if (mounted) setState(() => _showFlyOverlay = false);
                   },
                 ),
-              CoinBurstOverlay(
-                start: _bStart!,
-                end: _bEnd!,
-                coins: _burstCoins!,
-                onDone: () {
-                  if (mounted) setState(() => _burstCoins = null);
-                },
-              ),
+              if (_burstCoins != null && _bStart != null && _bEnd != null)
+                CoinBurstOverlay(
+                  start: _bStart!,
+                  end: _bEnd!,
+                  coins: _burstCoins!,
+                  onDone: () {
+                    if (mounted) setState(() => _burstCoins = null);
+                  },
+                ),
             ],
           ),
         ),

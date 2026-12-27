@@ -297,8 +297,6 @@ class _HomeViewState extends ConsumerState<HomeView> {
                                   color: Colors.redAccent,
                                 ),
                                 const SizedBox(width: 8),
-                                const CoinBadge(),
-const SizedBox(width: 8),
 IconButton(
   icon: const Icon(Icons.settings_rounded),
   tooltip: 'Settings',

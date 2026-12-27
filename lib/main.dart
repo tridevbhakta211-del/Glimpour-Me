@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart' show GlobalCupertinoLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'core/ui/text_boot_loader.dart';
 import 'core/ads/daily_app_open_ad.dart';
 import 'glimpour_daily_actions.dart';

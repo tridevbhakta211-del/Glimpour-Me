@@ -1,3 +1,8 @@
+import 'package:watersort/core/audio/bgm_player.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:watersort/ui/features/game/widgets/retroactive_reward_modal.dart';
+import 'package:watersort/core/rewards/coin_service.dart';
+import 'package:watersort/ui/core/widgets/coin_badge.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -293,7 +298,9 @@ class _HomeViewState extends ConsumerState<HomeView> {
                                 ),
                                 const SizedBox(width: 8),
                                 IconButton(
-                                  icon: const Icon(Icons.settings_rounded),
+                                  icon: const CoinBadge(),
+                      const SizedBox(width: 8),
+                      const Icon(Icons.settings_rounded),
                                   tooltip: 'Settings',
                                   onPressed: () => Navigator.of(context).push(
                                     MaterialPageRoute(builder: (_) => const SettingsView()),
@@ -1116,6 +1123,37 @@ class _HomeViewState extends ConsumerState<HomeView> {
           },
         );
       },
+    );
+  }
+
+  
+  Future<int> _readCurrentSavedLevel() async {
+    final p = await SharedPreferences.getInstance();
+    for (final key in const [
+      'current_level',
+      'highest_level',
+      'unlocked_level',
+      'level_number',
+      'saved_level',
+    ]) {
+      final v = p.getInt(key);
+      if (v != null && v > 0) return v;
+    }
+    return 1;
+  }
+
+  Future<void> checkHomeRetroactiveRewardFromPrefs() async {
+    if (!mounted) return;
+    final currentLevel = await _readCurrentSavedLevel();
+    final reward = await CoinService.instance.previewLevelWiseRetroCoins(currentLevel);
+    if (!mounted || reward <= 0) return;
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => RetroactiveRewardModal(
+        completedLevels: currentLevel,
+        rewardCoins: reward,
+      ),
     );
   }
 }

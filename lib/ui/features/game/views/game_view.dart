@@ -140,6 +140,23 @@ class _GameViewState extends ConsumerState<GameView> {
               prev?.isHolidayModeEnabled != next.isHolidayModeEnabled)) {
         if ((prev?.pouringFromIndex != next.pouringFromIndex || prev?.pouringToIndex != next.pouringToIndex) && next.pouringFromIndex != null) {
           GlimpourFeedback.instance.play(GlimpourCue.pour);
+          if (!next.isInstantPouringEnabled && next.pouringToIndex != null) {
+            final sz = MediaQuery.sizeOf(context);
+            final fromIdx = next.pouringFromIndex!;
+            final toIdx = next.pouringToIndex!;
+            final fromX = sz.width * (0.22 + ((fromIdx % 4) * 0.18));
+            final toX = sz.width * (0.22 + ((toIdx % 4) * 0.18));
+            final baseY = sz.height * 0.42;
+            final srcTube = (next.level != null && fromIdx < next.level!.tubes.length) ? next.level!.tubes[fromIdx] : null;
+            final topColor = (srcTube != null && srcTube.colors.isNotEmpty) ? srcTube.colors.last : const Color(0xFF22C55E);
+            setState(() {
+              _pourFromRect = Rect.fromCenter(center: Offset(fromX, baseY), width: 54, height: 156);
+              _pourToRect = Rect.fromCenter(center: Offset(toX, baseY), width: 54, height: 156);
+              _pourColor = topColor;
+              _flySeq += 1;
+              _showFlyOverlay = true;
+            });
+          }
         }
         _game!.updateState(next);
       }
@@ -985,6 +1002,16 @@ const Positioned(
   right: 12,
   child: IgnorePointer(child: CoinBadge()),
 ),
+              if (_showFlyOverlay && _pourFromRect != null && _pourToRect != null)
+                FlyingPourTubeOverlay(
+                  key: ValueKey(_flySeq),
+                  fromRect: _pourFromRect!,
+                  toRect: _pourToRect!,
+                  liquidColor: _pourColor ?? const Color(0xFF22C55E),
+                  onCompleted: () {
+                    if (mounted) setState(() => _showFlyOverlay = false);
+                  },
+                ),
               CoinBurstOverlay(
                 start: _bStart!,
                 end: _bEnd!,

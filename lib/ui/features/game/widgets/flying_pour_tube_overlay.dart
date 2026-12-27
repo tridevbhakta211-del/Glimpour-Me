@@ -82,7 +82,10 @@ class _FlyingPourTubeOverlayState extends State<FlyingPourTubeOverlay>
                 height: widget.fromRect.height,
                 child: Transform.rotate(
                   angle: tiltAngle,
-                  child: DecoratedBox(
+                  child: Stack(
+                                fit: StackFit.expand,
+                                children: [
+                                  DecoratedBox(
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(18),
                       border: Border.all(color: Colors.white.withValues(alpha: 0.7), width: 2),
@@ -103,6 +106,13 @@ class _FlyingPourTubeOverlayState extends State<FlyingPourTubeOverlay>
                       ],
                     ),
                   ),
+                                  Image.asset(
+                                    'assets/images/generated_rewards/tube_glass_template.png',
+                                    fit: BoxFit.fill,
+                                    errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                                  ),
+                                ],
+                              ),
                 ),
               ),
               if (pourT > 0.05 && retT < 0.4)

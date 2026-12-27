@@ -1,3 +1,5 @@
+import 'package:watersort/core/audio/audio_ripple_sync.dart';
+import 'package:watersort/core/audio/bgm_player.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -200,6 +202,7 @@ class HomeViewModel extends StateNotifier<HomeViewModelState> {
         localeCode: () => localeCode,
         isLoading: false,
       );
+      unawaited(BgmPlayer.instance.setMuted(!isSoundEffectsEnabled));
     } catch (e) {
       state = state.copyWith(isLoading: false);
     }
@@ -270,6 +273,7 @@ class HomeViewModel extends StateNotifier<HomeViewModelState> {
     final newValue = !state.isInstantPouringEnabled;
     await _progressRepository.setInstantPouringEnabled(newValue);
     state = state.copyWith(isInstantPouringEnabled: newValue);
+    AudioRippleSync.instance.setRipplesDisabled(newValue);
   }
 
   Future<void> toggleHintHelper() async {
@@ -298,6 +302,7 @@ class HomeViewModel extends StateNotifier<HomeViewModelState> {
     final newValue = !state.isSoundEffectsEnabled;
     await _progressRepository.setSoundEffectsEnabled(newValue);
     state = state.copyWith(isSoundEffectsEnabled: newValue);
+    unawaited(BgmPlayer.instance.setMuted(!newValue));
   }
 
   Future<void> setTubeSize(String size) async {

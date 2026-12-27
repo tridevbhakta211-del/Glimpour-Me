@@ -1,3 +1,4 @@
+import 'package:watersort/ui/core/widgets/coin_badge.dart';
 import 'package:watersort/core/audio/bgm_player.dart';
 import 'package:flutter/material.dart';
 import 'package:watersort/core/audio/glimpour_feedback.dart';
@@ -105,7 +106,7 @@ class TopBorderAudioHapticBar extends StatelessWidget {
     required this.onToggleSound,
     required this.onToggleHaptics,
     this.trailing,
-    this.coinBadge,
+    this.coinBadge = const CoinBadge(),
   });
 
   @override

@@ -132,6 +132,41 @@ class CoinService extends ChangeNotifier {
     return reward;
   }
 
+  int coinsForLevel(int level) {
+    if (level <= 0) return 0;
+    // Level-wise curve: base 35 + small step every 5 levels
+    return coinsPerClearedLevel + ((level - 1) ~/ 5) * 5;
+  }
+
+  int totalLevelWiseCoins(int currentLevel) {
+    if (currentLevel <= 0) return 0;
+    var sum = 0;
+    for (var lv = 1; lv <= currentLevel; lv++) {
+      sum += coinsForLevel(lv);
+    }
+    return sum;
+  }
+
+  Future<int> previewLevelWiseRetroCoins(int currentLevel) async {
+    await ensureLoaded();
+    if (_retroClaimed || currentLevel <= 0) return 0;
+    return totalLevelWiseCoins(currentLevel);
+  }
+
+  Future<int> claimLevelWiseRetroCoins(int currentLevel) async {
+    await ensureLoaded();
+    final p = await SharedPreferences.getInstance();
+    if (_retroClaimed || p.getBool(_retroKey) == true || currentLevel <= 0) {
+      _retroClaimed = true;
+      return 0;
+    }
+    final reward = totalLevelWiseCoins(currentLevel);
+    _retroClaimed = true;
+    await p.setBool(_retroKey, true);
+    await awardCoins(reward, source: RewardSource.levelClear);
+    return reward;
+  }
+
   Future<void> recordChestOpened() async {
     await ensureLoaded();
     _snap = _snap.copyWith(chestsOpened: _snap.chestsOpened + 1);

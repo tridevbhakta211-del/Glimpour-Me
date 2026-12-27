@@ -474,6 +474,7 @@ class SettingsView extends ConsumerWidget {
                         description: l10n.actionReportBugsDesc,
                         onTap: () => triggerSuggestionEmail(
                             context,
+                            subject: 'GlimPour Feedback',
                             body: 'Made With Love By Tridev Bhakta (TRIK LABS) Thank you Family!',
                           ),
                         trailing: Icon(

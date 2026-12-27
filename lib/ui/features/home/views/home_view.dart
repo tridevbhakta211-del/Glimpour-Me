@@ -184,15 +184,20 @@ class _HomeViewState extends ConsumerState<HomeView> {
       state.isHolidayModeEnabled,
     );
     final bgImage = resolveBackgroundImage(bgPath);
-
-    final useHomeRipple = bgImage == null && !state.isHolidayModeEnabled;
-    return Scaffold(
-      backgroundColor: useHomeRipple
-          ? Colors.transparent
-          : (isDark ? AppColors.darkBg : AppColors.lightBg),
-      body: Glimpour3DHomeBackdrop(
-        child: HomeWaterRippleBackdrop(
-        dimOpacity: 0.44,
+      final animEnabled = true;
+      final useHomeRipple = bgImage == null && !state.isHolidayModeEnabled && animEnabled;
+      const burgundyBg = Color(0xFF2A1026);
+      return Scaffold(
+        backgroundColor: !animEnabled
+            ? burgundyBg
+            : (useHomeRipple ? Colors.transparent : (isDark ? AppColors.darkBg : AppColors.lightBg)),
+        body: Glimpour3DHomeBackdrop(
+          animationsEnabled: animEnabled,
+          staticColor: burgundyBg,
+          child: HomeWaterRippleBackdrop(
+          animationsEnabled: animEnabled,
+          staticColor: burgundyBg,
+          dimOpacity: 0.44,
         child: Container(
         decoration: bgImage != null
             ? BoxDecoration(

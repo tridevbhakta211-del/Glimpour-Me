@@ -4,9 +4,10 @@ import 'package:url_launcher/url_launcher.dart';
 
 class SuggestionMailer {
   static const String recipient = 'tridevbhakta211@gmail.com';
+  static const String defaultSubject = 'GlimPour Feedback';
 
   static Future<bool> openSuggestionMail({
-    String subject = 'GlimPour Suggestion / Bug Report',
+    String subject = defaultSubject,
     String body = '',
   }) async {
     final uri = Uri(
@@ -20,13 +21,17 @@ class SuggestionMailer {
     if (await canLaunchUrl(uri)) {
       return launchUrl(uri, mode: LaunchMode.externalApplication);
     }
-    return false;
+    try {
+      return await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (_) {
+      return false;
+    }
   }
 }
 
 Future<void> triggerSuggestionEmail(
   BuildContext context, {
-  String subject = 'GlimPour Suggestion / Bug Report',
+  String subject = SuggestionMailer.defaultSubject,
   String body = '',
 }) async {
   final ok = await SuggestionMailer.openSuggestionMail(

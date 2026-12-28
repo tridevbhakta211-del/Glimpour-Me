@@ -300,7 +300,7 @@ class _GameViewState extends ConsumerState<GameView> {
                           width: 28,
                           height: 44,
                           decoration: BoxDecoration(
-                            color: _pourColor.withValues(alpha: 0.9),
+                            color: (_pourColor ?? const Color(0xFF22C55E)).withValues(alpha: 0.9),
                             borderRadius: BorderRadius.circular(10),
                             border: Border.all(color: Colors.white70, width: 1.5),
                           ),

@@ -152,14 +152,23 @@ class _GameViewState extends ConsumerState<GameView> {
             final sz = MediaQuery.sizeOf(context);
             final fromIdx = next.pouringFromIndex!;
             final toIdx = next.pouringToIndex!;
-            final fromX = sz.width * (0.22 + ((fromIdx % 4) * 0.18));
-            final toX = sz.width * (0.22 + ((toIdx % 4) * 0.18));
-            final baseY = sz.height * 0.42;
+            final fallbackFrom = Rect.fromCenter(
+              center: Offset(sz.width * (0.22 + ((fromIdx % 4) * 0.18)), sz.height * 0.42),
+              width: 54,
+              height: 156,
+            );
+            final fallbackTo = Rect.fromCenter(
+              center: Offset(sz.width * (0.22 + ((toIdx % 4) * 0.18)), sz.height * 0.42),
+              width: 54,
+              height: 156,
+            );
+            final fromRect = _game?.tubeScreenRect(fromIdx) ?? fallbackFrom;
+            final toRect = _game?.tubeScreenRect(toIdx) ?? fallbackTo;
             final srcTube = (next.level != null && fromIdx < next.level!.tubes.length) ? next.level!.tubes[fromIdx] : null;
             final topColor = (srcTube != null && srcTube.colors.isNotEmpty) ? srcTube.colors.last : const Color(0xFF22C55E);
             setState(() {
-              _pourFromRect = Rect.fromCenter(center: Offset(fromX, baseY), width: 54, height: 156);
-              _pourToRect = Rect.fromCenter(center: Offset(toX, baseY), width: 54, height: 156);
+              _pourFromRect = fromRect;
+              _pourToRect = toRect;
               _pourColor = topColor;
               _flySeq += 1;
               _showFlyOverlay = true;
@@ -820,8 +829,9 @@ class _GameViewState extends ConsumerState<GameView> {
                     onPressed: () async {
                       final notifier = ref.read(gameViewModelProvider.notifier);
                       await notifier.completeLevel();
-                      if (!mounted) return;
+                      if (!mounted || !context.mounted) return;
                       Navigator.pop(context);
+                      if (!context.mounted) return;
                       Navigator.pop(context);
                     },
                   ),
@@ -1022,7 +1032,8 @@ const Positioned(
   child: IgnorePointer(child: CoinBadge()),
 ),
               if (_showFlyOverlay && _pourFromRect != null && _pourToRect != null)
-                FlyingPourTubeOverlay(
+                Positioned.fill(
+                  child: FlyingPourTubeOverlay(
                   key: ValueKey(_flySeq),
                   fromRect: _pourFromRect!,
                   toRect: _pourToRect!,
@@ -1030,6 +1041,7 @@ const Positioned(
                   onComplete: () {
                     if (mounted) setState(() => _showFlyOverlay = false);
                   },
+                ),
                 ),
               if (_burstCoins != null && _bStart != null && _bEnd != null)
                 CoinBurstOverlay(

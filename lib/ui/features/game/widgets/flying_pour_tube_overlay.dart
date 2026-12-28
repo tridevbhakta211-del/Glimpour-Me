@@ -129,7 +129,15 @@ class _FlyingPourTubeOverlayState extends State<FlyingPourTubeOverlay>
                       Image.asset(
                         'assets/images/generated_rewards/tube_glass_template.png',
                         fit: BoxFit.contain,
-                        errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                        errorBuilder: (_, __, ___) => Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(18),
+                              border: Border.all(
+                                color: Colors.white.withValues(alpha: 0.75),
+                                width: 2,
+                              ),
+                            ),
+                          ),
                       ),
                     ],
                   ),

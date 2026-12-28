@@ -54,6 +54,22 @@ class WaterSortGame extends FlameGame with TapCallbacks, ScaleCallbacks {
 
   final List<TubeComponent> _tubes = [];
   List<TubeComponent> get tubes => _tubes;
+
+  Rect? tubeScreenRect(int index) {
+    if (index < 0 || index >= _tubes.length) return null;
+    final comp = _tubes[index];
+    final topLeftGame = comp.position;
+    final sizeGame = comp.size;
+    final topLeftScreen = Offset(
+      topLeftGame.x * _zoom + _pan.x,
+      topLeftGame.y * _zoom + _pan.y,
+    );
+    final sizeScreen = Size(
+      sizeGame.x * _zoom,
+      sizeGame.y * _zoom,
+    );
+    return topLeftScreen & sizeScreen;
+  }
   ActivePourAnimation? _activePour;
 
   final List<GameParticle> _particles = [];

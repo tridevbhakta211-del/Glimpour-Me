@@ -440,7 +440,8 @@ IconButton(
                                   ),
                                 ),
                               );
-                              ref
+                              if (!context.mounted) return;
+                              await ref
                                   .read(homeViewModelProvider.notifier)
                                   .loadProgress();
                             },

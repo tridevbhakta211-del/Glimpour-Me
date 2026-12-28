@@ -10,9 +10,9 @@ import 'package:watersort/ui/features/game/view_models/game_view_model.dart';
 import 'package:watersort/ui/core/theme/app_colors.dart';
 
 class WaterSortGame extends FlameGame with TapCallbacks, ScaleCallbacks {
-  SpriteAnimation? _pourStreamAnim;
+  SpriteAnimationTicker? _pourStreamAnim;
   bool _pourStreamLoaded = false;
-  Image? _tubeGlassImage;
+  ui.Image? _tubeGlassImage;
 
   WaterSortGame({
     required GameViewModelState initialState,
@@ -519,7 +519,7 @@ class WaterSortGame extends FlameGame with TapCallbacks, ScaleCallbacks {
           textureSize: Vector2(128, 256),
           loop: true,
         ),
-      );
+      ).createTicker();
     } catch (_) {
       _pourStreamAnim = null;
     }
@@ -644,8 +644,8 @@ class TubeComponent extends PositionComponent {
   double pourDeltaX = 0.0;
   double pourDeltaY = 0.0;
   double pourTiltSign = 1.0;
-  SpriteAnimation? pourStreamAnim;
-  Image? tubeGlassImage;
+  SpriteAnimationTicker? pourStreamAnim;
+  ui.Image? tubeGlassImage;
   Color? animatingColor;
   int animatingPourCount = 0;
 

@@ -272,44 +272,6 @@ class _GameViewState extends ConsumerState<GameView> {
                   return const SnowfallOverlay();
                 },
               ),
-            if (_showFlyOverlay && _pourFromRect != null && _pourToRect != null)
-              TweenAnimationBuilder<double>(
-                key: ValueKey(_flySeq),
-                tween: Tween(begin: 0.0, end: 1.0),
-                duration: const Duration(milliseconds: 520),
-                curve: Curves.easeInOutCubic,
-                onEnd: () {
-                  if (mounted) {
-                    setState(() => _showFlyOverlay = false);
-                  }
-                },
-                builder: (context, t, child) {
-                  final dx = _pourFromRect!.center.dx +
-                      (_pourToRect!.center.dx - _pourFromRect!.center.dx) * t;
-                  final arcLift = 90.0 * (4 * t * (1 - t));
-                  final dy = (_pourFromRect!.top +
-                          (_pourToRect!.top - _pourFromRect!.top) * t) -
-                      arcLift;
-                  return Positioned(
-                    left: dx - 14,
-                    top: dy - 22,
-                    child: IgnorePointer(
-                      child: Transform.rotate(
-                        angle: (1 - t) * 0.65,
-                        child: Container(
-                          width: 28,
-                          height: 44,
-                          decoration: BoxDecoration(
-                            color: (_pourColor ?? const Color(0xFF22C55E)).withValues(alpha: 0.9),
-                            borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: Colors.white70, width: 1.5),
-                          ),
-                        ),
-                      ),
-                    ),
-                  );
-                },
-              ),
             SafeArea(
               child: Column(
                 children: [

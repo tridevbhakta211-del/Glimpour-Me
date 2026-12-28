@@ -416,7 +416,7 @@ IconButton(
                           ],
                         ),
                         child: Text(
-                          l10n.homeLevelPill(state.progress!.currentLevel),
+                          l10n.homeLevelPill(state.progress!.currentLevel > state.progress!.highestLevelCompleted + 1 ? state.progress!.currentLevel : state.progress!.highestLevelCompleted + 1),
                           style: TextStyle(
                             fontFamily: 'BebasNeue',
                             fontSize: 16,

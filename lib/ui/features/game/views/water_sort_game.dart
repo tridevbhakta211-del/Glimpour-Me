@@ -10,6 +10,10 @@ import 'package:watersort/ui/features/game/view_models/game_view_model.dart';
 import 'package:watersort/ui/core/theme/app_colors.dart';
 
 class WaterSortGame extends FlameGame with TapCallbacks, ScaleCallbacks {
+  SpriteAnimation? _pourStreamAnim;
+  bool _pourStreamLoaded = false;
+  Image? _tubeGlassImage;
+
   WaterSortGame({
     required GameViewModelState initialState,
     required this.onTubeTap,
@@ -173,6 +177,8 @@ class WaterSortGame extends FlameGame with TapCallbacks, ScaleCallbacks {
     final availableSpace = toTube.capacity - toTube.colors.length;
     final pourCount = countToMove.clamp(0, availableSpace);
 
+    toComp.pourStreamAnim = _pourStreamAnim;
+    fromComp.tubeGlassImage = _tubeGlassImage;
     if (pourCount > 0) {
       _activePour = ActivePourAnimation(
         fromComponent: fromComp,
@@ -495,8 +501,34 @@ class WaterSortGame extends FlameGame with TapCallbacks, ScaleCallbacks {
     }
   }
 
+  Future<void> _ensurePourStreamLoaded() async {
+    if (_pourStreamLoaded) return;
+    _pourStreamLoaded = true;
+    try {
+      try {
+        _tubeGlassImage = await images.load('images/generated_rewards/tube_glass_template.png');
+      } catch (_) {
+        _tubeGlassImage = null;
+      }
+      final image = await images.load('animations/pour_stream_sheet.png');
+      _pourStreamAnim = SpriteAnimation.fromFrameData(
+        image,
+        SpriteAnimationData.sequenced(
+          amount: 12,
+          stepTime: 0.045,
+          textureSize: Vector2(128, 256),
+          loop: true,
+        ),
+      );
+    } catch (_) {
+      _pourStreamAnim = null;
+    }
+  }
+
   @override
   void update(double dt) {
+    _ensurePourStreamLoaded();
+    _pourStreamAnim?.update(dt.clamp(0.0, 0.05));
     final double safeDt = dt.clamp(0.0, 0.033);
     super.update(safeDt);
 
@@ -532,6 +564,7 @@ class WaterSortGame extends FlameGame with TapCallbacks, ScaleCallbacks {
       }
     }
   }
+
 
   @override
   void render(Canvas canvas) {
@@ -608,6 +641,11 @@ class TubeComponent extends PositionComponent {
   bool isAnimatingSource = false;
   bool isAnimatingTarget = false;
   double animationProgress = 0.0;
+  double pourDeltaX = 0.0;
+  double pourDeltaY = 0.0;
+  double pourTiltSign = 1.0;
+  SpriteAnimation? pourStreamAnim;
+  Image? tubeGlassImage;
   Color? animatingColor;
   int animatingPourCount = 0;
 
@@ -684,8 +722,53 @@ class TubeComponent extends PositionComponent {
     return AppColors.getIconForColor(color);
   }
 
+  void _drawPourArcEffect(Canvas canvas) {
+    if (!isAnimatingSource && !isAnimatingTarget) return;
+    final p = animationProgress.clamp(0.0, 1.0);
+    final arc = math.sin(p * math.pi);
+    if (isAnimatingSource) {
+      final tilt = pourTiltSign * 0.95 * arc;
+      canvas.translate(size.x / 2 + pourDeltaX, size.y / 2 + pourDeltaY);
+      canvas.rotate(tilt);
+      canvas.translate(-size.x / 2, -size.y / 2);
+      final glassImg = tubeGlassImage;
+      if (glassImg != null) {
+        final srcRect = Rect.fromLTWH(0, 0, glassImg.width.toDouble(), glassImg.height.toDouble());
+        final dstRect = Rect.fromLTWH(0, 0, size.x, size.y);
+        final glassPaint = Paint()
+          ..color = Color.fromRGBO(255, 255, 255, (0.55 + 0.35 * arc).clamp(0.0, 0.9));
+        canvas.drawImageRect(glassImg, srcRect, dstRect, glassPaint);
+      }
+    } else if (isAnimatingTarget) {
+      final streamColor = animatingColor ?? const Color(0xFF22C55E);
+      final anim = pourStreamAnim;
+      if (anim != null) {
+        final spritePaint = Paint()
+          ..colorFilter = ColorFilter.mode(streamColor, BlendMode.modulate);
+        anim.getSprite().renderRect(
+          canvas,
+          Rect.fromLTWH(size.x * 0.5 - 24, -size.y * 0.45, 48, size.y * 0.85),
+          overridePaint: spritePaint,
+        );
+      } else {
+        final paint = Paint()
+          ..color = streamColor.withValues(alpha: 0.85 * arc)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = (4.0 + animatingPourCount * 1.5).clamp(4.0, 10.0)
+          ..strokeCap = StrokeCap.round;
+        canvas.drawLine(
+          Offset(size.x * 0.5, -size.y * 0.35),
+          Offset(size.x * 0.5, size.y * 0.35),
+          paint,
+        );
+      }
+    }
+  }
+
   @override
   void render(Canvas canvas) {
+    canvas.save();
+    _drawPourArcEffect(canvas);
     final double bottomRadius = size.x / 2;
     const double topRadius = 6.0;
     const double borderWidth = 1.8;
@@ -812,6 +895,7 @@ class TubeComponent extends PositionComponent {
         ..close();
       canvas.drawPath(arrowPath, arrowPaint);
     }
+    canvas.restore();
   }
 
   void _renderLiquid(Canvas canvas) {
@@ -1206,6 +1290,9 @@ class ActivePourAnimation {
   void reset() {
     fromComponent.isAnimatingSource = false;
     fromComponent.animationProgress = 0.0;
+    fromComponent.pourDeltaX = 0.0;
+    fromComponent.pourDeltaY = 0.0;
+    fromComponent.pourTiltSign = 1.0;
     toComponent.isAnimatingTarget = false;
     toComponent.animationProgress = 0.0;
     toComponent.animatingColor = null;

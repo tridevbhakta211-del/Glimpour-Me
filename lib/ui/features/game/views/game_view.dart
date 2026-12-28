@@ -194,7 +194,6 @@ class _GameViewState extends ConsumerState<GameView> {
                 _game?.updateState(latest);
               },
             );
-            );
           });
         }
         if (next.isComplete && !(prev?.isComplete ?? false)) {

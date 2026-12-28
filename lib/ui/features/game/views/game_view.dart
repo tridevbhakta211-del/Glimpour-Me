@@ -193,7 +193,7 @@ class _GameViewState extends ConsumerState<GameView> {
                 final latest = ref.read(gameViewModelProvider);
                 _game?.updateState(latest);
               },
-            );
+            )
             );
           });
         }

@@ -59,7 +59,7 @@ class CoinService extends ChangeNotifier {
   }
 
   static const int retryCoinCost = 25;
-  static const int tempTubeCoinCost = 50;
+  static const int tempTubeCoinCost = 200;
   final Set<int> _usedFreeRetryLevels = <int>{};
   int tempTubesBought = 0;
 

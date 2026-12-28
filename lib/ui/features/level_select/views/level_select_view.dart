@@ -93,9 +93,12 @@ class _LevelSelectViewState extends ConsumerState<LevelSelectView> {
                 itemCount: totalLevelsToShow,
                 itemBuilder: (context, index) {
                   final levelNumber = index + 1;
+                  final maxUnlocked = (highestCompleted + 1) < currentLevel
+                      ? currentLevel
+                      : (highestCompleted + 1);
                   final isCompleted = levelNumber <= highestCompleted;
-                  final isCurrent = levelNumber == currentLevel;
-                  const isLocked = false;
+                  final isCurrent = levelNumber == maxUnlocked;
+                  final isLocked = levelNumber > maxUnlocked;
 
                   return _buildLevelCard(
                     context,
@@ -193,18 +196,27 @@ class _LevelSelectViewState extends ConsumerState<LevelSelectView> {
     }
 
     return GestureDetector(
-      onTap: isClickable
-          ? () async {
+      onTap: () async {
+        if (!isClickable) {
+          ScaffoldMessenger.of(context).hideCurrentSnackBar();
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('Complete level ${levelNumber - 1} first to unlock Level $levelNumber'),
+              duration: const Duration(seconds: 1),
+            ),
+          );
+          return;
+        }
               await Navigator.push(
                 context,
                 MaterialPageRoute(
                   builder: (context) => GameView(levelNumber: levelNumber),
                 ),
               );
+              if (!mounted) return;
               // Refresh when returning to update completions
-              ref.read(homeViewModelProvider.notifier).loadProgress();
-            }
-          : null,
+              await ref.read(homeViewModelProvider.notifier).loadProgress();
+            },
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 150),
         decoration: BoxDecoration(

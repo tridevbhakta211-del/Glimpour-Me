@@ -28,7 +28,7 @@ class _FlyingPourTubeOverlayState extends State<FlyingPourTubeOverlay>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 620),
+      duration: const Duration(milliseconds: 680),
     )..addStatusListener((status) {
         if (status == AnimationStatus.completed && mounted) {
           widget.onComplete();
@@ -50,32 +50,63 @@ class _FlyingPourTubeOverlayState extends State<FlyingPourTubeOverlay>
         animation: _controller,
         builder: (context, _) {
           final t = _controller.value;
-          final liftT = Curves.easeOutCubic.transform((t / 0.22).clamp(0.0, 1.0));
-          final flyT = Curves.easeInOutCubic.transform(((t - 0.18) / 0.44).clamp(0.0, 1.0));
-          final pourT = t < 0.52
+          final liftT = Curves.easeOutCubic.transform((t / 0.20).clamp(0.0, 1.0));
+          final flyT = Curves.easeInOutCubic.transform(((t - 0.16) / 0.40).clamp(0.0, 1.0));
+          final pourWave = t < 0.48
+              ? 0.0
+              : t > 0.84
+                  ? 0.0
+                  : math.sin(((t - 0.48) / 0.36) * math.pi).clamp(0.0, 1.0);
+          final drainT = t < 0.50
               ? 0.0
               : t > 0.84
                   ? 1.0
-                  : Curves.easeInOut.transform((t - 0.52) / 0.32);
+                  : Curves.easeInOut.transform((t - 0.50) / 0.34);
           final retT = Curves.easeInCubic.transform(((t - 0.82) / 0.18).clamp(0.0, 1.0));
-
-          final startCenter = widget.fromRect.center;
-          final targetHover = Offset(
-            widget.toRect.center.dx,
-            widget.toRect.top - widget.fromRect.height * 0.48,
-          );
-          final liftedStart = Offset(startCenter.dx, startCenter.dy - 34 * liftT);
-          final currentCenter = Offset.lerp(liftedStart, targetHover, flyT)!;
-          final finalCenter = Offset.lerp(currentCenter, startCenter, retT)!;
-
-          final dir = widget.fromRect.center.dx <= widget.toRect.center.dx ? 1.0 : -1.0;
-          final tiltAngle = dir * (1.05 * pourT) * (1.0 - retT);
 
           final width = widget.fromRect.width;
           final height = widget.fromRect.height;
+          final dir = widget.fromRect.center.dx <= widget.toRect.center.dx ? 1.0 : -1.0;
+
+          final startCenter = widget.fromRect.center;
+          final targetHover = Offset(
+            widget.toRect.center.dx - dir * (width * 0.45),
+            widget.toRect.top - height * 0.46,
+          );
+          final liftedStart = Offset(startCenter.dx, startCenter.dy - 34 * liftT);
+          final midCenter = Offset.lerp(liftedStart, targetHover, flyT)!;
+          final finalCenter = Offset.lerp(midCenter, startCenter, retT)!;
+
+          final tiltAngle = dir * 1.12 * pourWave;
+          final liquidFraction = (0.58 * (1.0 - 0.45 * drainT)).clamp(0.12, 0.75);
+
+          final lipX = widget.toRect.center.dx - dir * (width * 0.12);
+          final streamTop = targetHover.dy + height * 0.18;
+          final streamBottom = widget.toRect.top + widget.toRect.height * 0.55;
+          final streamHeight = math.max(0.0, (streamBottom - streamTop) * pourWave);
 
           return Stack(
             children: [
+              if (pourWave > 0.06)
+                Positioned(
+                  left: lipX - 4,
+                  top: streamTop,
+                  width: 8,
+                  height: streamHeight,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(99),
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          widget.liquidColor,
+                          widget.liquidColor.withValues(alpha: 0.45),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
               Positioned(
                 left: finalCenter.dx - width / 2,
                 top: finalCenter.dy - height / 2,
@@ -83,14 +114,15 @@ class _FlyingPourTubeOverlayState extends State<FlyingPourTubeOverlay>
                 height: height,
                 child: Transform.rotate(
                   angle: tiltAngle,
+                  alignment: Alignment.bottomCenter,
                   child: Stack(
                     alignment: Alignment.bottomCenter,
                     children: [
                       Container(
                         margin: const EdgeInsets.all(5),
-                        height: height * 0.55,
+                        height: height * liquidFraction,
                         decoration: BoxDecoration(
-                          color: widget.liquidColor.withValues(alpha: 0.78),
+                          color: widget.liquidColor.withValues(alpha: 0.80),
                           borderRadius: BorderRadius.circular(14),
                         ),
                       ),
@@ -103,26 +135,6 @@ class _FlyingPourTubeOverlayState extends State<FlyingPourTubeOverlay>
                   ),
                 ),
               ),
-              if (pourT > 0.05 && retT < 0.5)
-                Positioned(
-                  left: widget.toRect.center.dx - 4,
-                  top: targetHover.dy + 12,
-                  width: 8,
-                  height: math.max(0, (widget.toRect.bottom - (targetHover.dy + 12)) * pourT),
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(99),
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          widget.liquidColor,
-                          widget.liquidColor.withValues(alpha: 0.35),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
             ],
           );
         },

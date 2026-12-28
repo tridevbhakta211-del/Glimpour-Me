@@ -1143,9 +1143,10 @@ class _HudTimerPillState extends ConsumerState<_HudTimerPill> {
   }
 
   Future<void> _openStuckRecoveryModal({
-    required VoidCallback onRetry,
-    required VoidCallback onBuyTempTube,
-  }) async {
+      required VoidCallback onRetry,
+      required VoidCallback onBuyTempTube,
+      VoidCallback? onLoseLevel,
+    }) async {
     if (!mounted) return;
     final svc = CoinService.instance;
     await showDialog<void>(
@@ -1157,6 +1158,7 @@ class _HudTimerPillState extends ConsumerState<_HudTimerPill> {
           onRetry();
         },
         onBuyTempTube: onBuyTempTube,
+          onLoseLevel: onLoseLevel ?? () => Navigator.of(context).maybePop(),
       ),
     );
   }

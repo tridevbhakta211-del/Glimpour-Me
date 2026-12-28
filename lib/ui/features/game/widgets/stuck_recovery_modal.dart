@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:watersort/core/rewards/coin_service.dart';
+import 'package:watersort/core/rewards/generated_reward_assets.dart';
 
 class StuckRecoveryModal extends StatelessWidget {
   const StuckRecoveryModal({
@@ -7,11 +8,13 @@ class StuckRecoveryModal extends StatelessWidget {
     required this.levelNumber,
     required this.onRetry,
     required this.onBuyTempTube,
+    this.onLoseLevel,
   });
 
   final int levelNumber;
   final VoidCallback onRetry;
   final VoidCallback onBuyTempTube;
+  final VoidCallback? onLoseLevel;
 
   @override
   Widget build(BuildContext context) {
@@ -33,10 +36,21 @@ class StuckRecoveryModal extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.warning_amber_rounded, size: 46, color: Color(0xFFFFC857)),
+            SizedBox(
+              height: 84,
+              child: Image.asset(
+                GeneratedRewardAssets.tubeGlassTemplate,
+                fit: BoxFit.contain,
+                errorBuilder: (_, __, ___) => const Icon(
+                  Icons.science_rounded,
+                  size: 46,
+                  color: Color(0xFFFFC857),
+                ),
+              ),
+            ),
             const SizedBox(height: 8),
             Text(
-              'NO MOVES LEFT • LVL $levelNumber',
+              'LEVEL COOKED • LVL $levelNumber',
               style: const TextStyle(
                 fontFamily: 'BebasNeue',
                 fontSize: 24,
@@ -46,7 +60,7 @@ class StuckRecoveryModal extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              'Balance: ${snap.balance} coins  •  Spent: ${snap.totalSpent}',
+              'Balance: ${snap.balance} coins  •  Extra Tube: ${CoinService.tempTubeCoinCost}',
               style: const TextStyle(color: Colors.white70, fontSize: 12),
             ),
             const SizedBox(height: 16),
@@ -62,7 +76,7 @@ class StuckRecoveryModal extends StatelessWidget {
                       }
                     : null,
                 icon: const Icon(Icons.add_circle_outline_rounded),
-                label: Text('TEMP EXTRA TUBE (-${CoinService.tempTubeCoinCost} COINS)'),
+                label: Text('BUY EXTRA TUBE (-${CoinService.tempTubeCoinCost} COINS)'),
               ),
             ),
             const SizedBox(height: 10),
@@ -79,6 +93,21 @@ class StuckRecoveryModal extends StatelessWidget {
                     : null,
                 icon: const Icon(Icons.refresh_rounded),
                 label: Text(freeRetry ? 'RETRY LEVEL (FREE)' : 'RETRY LEVEL (-$retryCost COINS)'),
+              ),
+            ),
+            const SizedBox(height: 8),
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context);
+                if (onLoseLevel != null) {
+                  onLoseLevel!();
+                } else {
+                  onRetry();
+                }
+              },
+              child: const Text(
+                'LOSE LEVEL',
+                style: TextStyle(color: Colors.redAccent, fontWeight: FontWeight.w700),
               ),
             ),
           ],

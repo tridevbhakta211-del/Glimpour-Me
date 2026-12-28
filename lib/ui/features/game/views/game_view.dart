@@ -227,6 +227,7 @@ class _GameViewState extends ConsumerState<GameView> {
                     });
                   },
                 ),
+              );
             }
             if (!mounted) return;
             _showCompleteDialog();
@@ -236,6 +237,7 @@ class _GameViewState extends ConsumerState<GameView> {
         _showTimeOutDialog();
       }
     });
+    );
 
     final bgPath = effectiveBackgroundPath(
       state.customBackgroundImagePath,
@@ -371,6 +373,8 @@ class _GameViewState extends ConsumerState<GameView> {
         ),
           ],
         ),
+        ),
+      ),
     );
   }
 

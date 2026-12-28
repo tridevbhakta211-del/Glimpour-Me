@@ -237,7 +237,6 @@ class _GameViewState extends ConsumerState<GameView> {
         _showTimeOutDialog();
       }
     });
-    );
 
     final bgPath = effectiveBackgroundPath(
       state.customBackgroundImagePath,

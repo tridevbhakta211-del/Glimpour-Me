@@ -1,0 +1,53 @@
+{
+  "@@locale": "bn",
+  "appTitle": "GlimPour",
+  "homeLevelPill": "লেভেল {level}",
+  "@homeLevelPill": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "startGame": "খেলা শুরু করুন",
+  "continueGame": "চালিয়ে যান",
+  "gameModes": "গেম মোড",
+  "customization": "কাস্টমাইজেশন",
+  "howToPlay": "কীভাবে খেলবেন",
+  "settings": "সেটিংস",
+  "selectLevel": "লেভেল বেছে নিন",
+  "randomPuzzle": "র‍্যান্ডম পাজল",
+  "multiplayer": "মাল্টিপ্লেয়ার",
+  "howToPlayStep": "ধাপ {stepNumber}",
+  "@howToPlayStep": {
+    "placeholders": {
+      "stepNumber": {
+        "type": "int"
+      }
+    }
+  },
+  "gotIt": "বুঝেছি!",
+  "diffEasy": "সহজ",
+  "diffMedium": "মাঝারি",
+  "diffHard": "কঠিন",
+  "diffExpert": "এক্সপার্ট",
+  "diffExtreme": "এক্সট্রিম",
+  "roomCodeCopied": "রুম কোড ক্লিপবোর্ডে কপি হয়েছে",
+  "levelSolvable": "লেভেলটি সমাধানযোগ্য",
+  "levelNotSolvable": "লেভেলটি সমাধান করা যাচ্ছে না",
+  "levelTitle": "লেভেল {levelNumber}",
+  "@levelTitle": {
+    "placeholders": {
+      "levelNumber": {
+        "type": "int"
+      }
+    }
+  },
+  "retry": "আবার চেষ্টা করুন",
+  "undo": "আগের অবস্থায় যান",
+  "moves": "চাল",
+  "check": "যাচাই করুন",
+  "hint": "ইঙ্গিত",
+  "noSolutionPossible": "বর্তমান অবস্থা থেকে কোনো সমাধান সম্ভব নয়। কয়েকটি চাল পূর্বাবস্থায় ফেরান!",
+  "levelComplete": "লেভেল সম্পন্ন!"
+}

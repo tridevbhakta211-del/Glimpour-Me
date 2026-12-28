@@ -1,7 +1,8 @@
+import 'package:watersort/data/economy/star_reward_service.dart';
+import 'package:watersort/core/feedback/glimpour_prefs.dart';
 import 'package:watersort/ui/core/widgets/coin_badge.dart';
 import 'package:watersort/core/audio/bgm_player.dart';
 import 'package:flutter/material.dart';
-import 'package:watersort/core/audio/glimpour_feedback.dart';
 import 'package:watersort/core/audio/glimpour_feedback.dart';
 
 /// 1. Compact single-circle tap feedback (no large screen ripple).
@@ -261,4 +262,103 @@ class _PourArcPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _PourArcPainter oldDelegate) => true;
+}
+
+
+/// Reusable toggles for Colorblind Patterns and Snowfall overlay.
+class GlimpourAccessibilityPrefsCard extends StatefulWidget {
+  const GlimpourAccessibilityPrefsCard({super.key});
+
+  @override
+  State<GlimpourAccessibilityPrefsCard> createState() =>
+      _GlimpourAccessibilityPrefsCardState();
+}
+
+class _GlimpourAccessibilityPrefsCardState
+    extends State<GlimpourAccessibilityPrefsCard> {
+  bool _colorblind = false;
+  bool _snowfall = true;
+  bool _loaded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final cb = await GlimpourPrefs.colorblindPatterns();
+    final sn = await GlimpourPrefs.snowfallEnabled();
+    if (!mounted) return;
+    setState(() {
+      _colorblind = cb;
+      _snowfall = sn;
+      _loaded = true;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_loaded) return const SizedBox.shrink();
+    return Card(
+      color: const Color(0xFF151C28),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SwitchListTile(
+            title: const Text('Colorblind Tube Patterns'),
+            subtitle: const Text('Add stripes and dots on liquid layers'),
+            value: _colorblind,
+            onChanged: (v) async {
+              await GlimpourPrefs.setColorblindPatterns(v);
+              if (mounted) setState(() => _colorblind = v);
+            },
+          ),
+          SwitchListTile(
+            title: const Text('Snowfall Overlay'),
+            subtitle: const Text('Show snow during holiday mode'),
+            value: _snowfall,
+            onChanged: (v) async {
+              await GlimpourPrefs.setSnowfallEnabled(v);
+              if (mounted) setState(() => _snowfall = v);
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+
+/// Compact breakdown card for WinRewardResult on level completion.
+class WinRewardBreakdownCard extends StatelessWidget {
+  const WinRewardBreakdownCard({super.key, required this.reward});
+
+  final WinRewardResult reward;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      decoration: BoxDecoration(
+        color: const Color(0xFF141C2B),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text('Stars: ${reward.stars} / 3'),
+          const SizedBox(height: 4),
+          Text('Base Win: +${reward.winCoins} coins'),
+          Text('Star Bonus: +${reward.starBonusCoins} coins'),
+          const Divider(height: 12),
+          Text(
+            'Total Earned: +${reward.totalCoinsEarned} coins',
+            style: const TextStyle(fontWeight: FontWeight.bold),
+          ),
+        ],
+      ),
+    );
+  }
 }

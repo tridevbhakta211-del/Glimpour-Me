@@ -1,3 +1,4 @@
+import 'package:watersort/core/feedback/glimpour_prefs.dart';
 import 'package:watersort/ui/features/game/widgets/retroactive_reward_modal.dart';
 import 'package:watersort/core/rewards/coin_service.dart';
 import 'package:watersort/ui/features/game/widgets/ad_fallback_modal.dart';
@@ -263,7 +264,14 @@ class _GameViewState extends ConsumerState<GameView> {
             : null,
         child: Stack(
           children: [
-            if (state.isHolidayModeEnabled) const SnowfallOverlay(),
+            if (state.isHolidayModeEnabled)
+              FutureBuilder<bool>(
+                future: GlimpourPrefs.snowfallEnabled(),
+                builder: (context, snap) {
+                  if (snap.data == false) return const SizedBox.shrink();
+                  return const SnowfallOverlay();
+                },
+              ),
             SafeArea(
               child: Column(
                 children: [
@@ -1077,6 +1085,8 @@ const Positioned(
       ),
     );
   }
+
+}
 
 class _HudTimerPill extends ConsumerStatefulWidget {
   const _HudTimerPill({required this.levelNumber});

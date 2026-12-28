@@ -62,4 +62,27 @@ class GlimpourPrefs {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_hapticsKey, value);
   }
+
+  static const _colorblindKey = 'glimpour_colorblind_patterns_v1';
+  static const _snowfallKey = 'glimpour_snowfall_enabled_v1';
+
+  static Future<bool> colorblindPatterns() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_colorblindKey) ?? false;
+  }
+
+  static Future<void> setColorblindPatterns(bool value) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_colorblindKey, value);
+  }
+
+  static Future<bool> snowfallEnabled() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_snowfallKey) ?? true;
+  }
+
+  static Future<void> setSnowfallEnabled(bool value) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_snowfallKey, value);
+  }
 }

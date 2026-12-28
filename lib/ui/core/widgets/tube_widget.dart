@@ -16,6 +16,7 @@ class TubeWidget extends StatefulWidget {
     this.onTap,
     this.height = 180,
     this.width = 56,
+    this.showColorblindPatterns = false,
   });
 
   final Tube tube;
@@ -27,6 +28,7 @@ class TubeWidget extends StatefulWidget {
   final VoidCallback? onTap;
   final double height;
   final double width;
+  final bool showColorblindPatterns;
 
   @override
   State<TubeWidget> createState() => _TubeWidgetState();
@@ -169,6 +171,22 @@ class _TubeWidgetState extends State<TubeWidget> with SingleTickerProviderStateM
                               ),
                             ),
                           ),
+
+                          // Optional colorblind pattern stripes/dots over liquid layers
+                          if (widget.showColorblindPatterns && widget.tube.colors.isNotEmpty)
+                            Positioned.fill(
+                              child: ClipPath(
+                                clipper: _LiquidClipper(
+                                  liquidHeight: (widget.tube.colors.length / widget.tube.capacity) * (widget.height - 12),
+                                ),
+                                child: CustomPaint(
+                                  painter: _ColorblindPatternPainter(
+                                    colors: widget.tube.colors,
+                                    capacity: widget.tube.capacity,
+                                  ),
+                                ),
+                              ),
+                            ),
 
                           // Bubbles rising inside liquid
                           if (widget.tube.colors.isNotEmpty)
@@ -378,4 +396,60 @@ class _LiquidClipper extends CustomClipper<Path> {
   @override
   bool shouldReclip(covariant _LiquidClipper oldDelegate) =>
       oldDelegate.liquidHeight != liquidHeight;
+}
+
+
+class _ColorblindPatternPainter extends CustomPainter {
+  const _ColorblindPatternPainter({
+    required this.colors,
+    required this.capacity,
+  });
+
+  final List<Color> colors;
+  final int capacity;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (colors.isEmpty || capacity <= 0) return;
+    final segmentHeight = size.height / capacity;
+    final paint = Paint()
+      ..color = Colors.white.withValues(alpha: 0.22)
+      ..strokeWidth = 1.6
+      ..style = PaintingStyle.stroke;
+
+    for (int i = 0; i < colors.length; i++) {
+      final logicalIndex = colors.length - 1 - i;
+      final color = colors[logicalIndex];
+      final top = size.height - (i + 1) * segmentHeight;
+      final rect = Rect.fromLTWH(0, top, size.width, segmentHeight);
+      canvas.save();
+      canvas.clipRect(rect);
+
+      final mode = color.toARGB32().abs() % 3;
+      if (mode == 0) {
+        for (double x = -size.height; x < size.width + size.height; x += 9) {
+          canvas.drawLine(Offset(x, top + segmentHeight), Offset(x + segmentHeight, top), paint);
+        }
+      } else if (mode == 1) {
+        for (double x = -size.height; x < size.width + size.height; x += 9) {
+          canvas.drawLine(Offset(x, top), Offset(x + segmentHeight, top + segmentHeight), paint);
+        }
+      } else {
+        final dotPaint = Paint()
+          ..color = Colors.white.withValues(alpha: 0.28)
+          ..style = PaintingStyle.fill;
+        for (double y = top + 6; y < top + segmentHeight; y += 10) {
+          for (double x = 8; x < size.width; x += 12) {
+            canvas.drawCircle(Offset(x, y), 1.8, dotPaint);
+          }
+        }
+      }
+      canvas.restore();
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _ColorblindPatternPainter oldDelegate) {
+    return oldDelegate.capacity != capacity || oldDelegate.colors.length != colors.length;
+  }
 }

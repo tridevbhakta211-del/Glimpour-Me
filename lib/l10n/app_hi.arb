@@ -1,0 +1,53 @@
+{
+  "@@locale": "hi",
+  "appTitle": "GlimPour",
+  "homeLevelPill": "लेवल {level}",
+  "@homeLevelPill": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "startGame": "खेल शुरू करें",
+  "continueGame": "जारी रखें",
+  "gameModes": "गेम मोड",
+  "customization": "कस्टमाइज़ेशन",
+  "howToPlay": "कैसे खेलें",
+  "settings": "सेटिंग्स",
+  "selectLevel": "लेवल चुनें",
+  "randomPuzzle": "रैंडम पज़ल",
+  "multiplayer": "मल्टीप्लेयर",
+  "howToPlayStep": "चरण {stepNumber}",
+  "@howToPlayStep": {
+    "placeholders": {
+      "stepNumber": {
+        "type": "int"
+      }
+    }
+  },
+  "gotIt": "समझ गया!",
+  "diffEasy": "आसान",
+  "diffMedium": "मध्यम",
+  "diffHard": "कठिन",
+  "diffExpert": "एक्सपर्ट",
+  "diffExtreme": "एक्सट्रीम",
+  "roomCodeCopied": "रूम कोड क्लिपबोर्ड पर कॉपी हो गया",
+  "levelSolvable": "लेवल हल करने योग्य है",
+  "levelNotSolvable": "लेवल हल नहीं किया जा सकता",
+  "levelTitle": "लेवल {levelNumber}",
+  "@levelTitle": {
+    "placeholders": {
+      "levelNumber": {
+        "type": "int"
+      }
+    }
+  },
+  "retry": "फिर कोशिश करें",
+  "undo": "पूर्ववत करें",
+  "moves": "चालें",
+  "check": "जाँचें",
+  "hint": "संकेत",
+  "noSolutionPossible": "मौजूदा स्थिति से कोई हल संभव नहीं है। कुछ चालें पूर्ववत करें!",
+  "levelComplete": "लेवल पूरा हुआ!"
+}

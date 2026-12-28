@@ -1,3 +1,4 @@
+import 'package:watersort/core/feedback/glimpour_prefs.dart';
 import 'package:watersort/core/audio/bgm_player.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:watersort/ui/features/game/widgets/retroactive_reward_modal.dart';
@@ -218,7 +219,14 @@ class _HomeViewState extends ConsumerState<HomeView> {
             : null,
         child: Stack(
           children: [
-            if (state.isHolidayModeEnabled) const SnowfallOverlay(),
+            if (state.isHolidayModeEnabled)
+              FutureBuilder<bool>(
+                future: GlimpourPrefs.snowfallEnabled(),
+                builder: (context, snap) {
+                  if (snap.data == false) return const SizedBox.shrink();
+                  return const SnowfallOverlay();
+                },
+              ),
             SafeArea(
               child: Padding(
                 padding: const EdgeInsets.symmetric(

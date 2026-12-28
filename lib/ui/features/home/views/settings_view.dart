@@ -1,7 +1,6 @@
+import 'package:watersort/ui/features/game/widgets/glimpour_game_polish.dart';
 import 'dart:async';
 import 'package:watersort/core/audio/bgm_player.dart';
-import 'customization_view.dart';
-import 'customization_view.dart';
 import 'customization_view.dart';
 import 'dart:convert';
 
@@ -313,6 +312,8 @@ class SettingsView extends ConsumerWidget {
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
                 children: [
+                  const GlimpourAccessibilityPrefsCard(),
+                  const SizedBox(height: 12),
                   _buildSectionHeader(title: l10n.sectionGameplayRules),
                   _buildCardGroup(
                     children: [

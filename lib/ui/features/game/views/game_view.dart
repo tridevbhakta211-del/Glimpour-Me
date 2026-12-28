@@ -193,7 +193,6 @@ class _GameViewState extends ConsumerState<GameView> {
                 final latest = ref.read(gameViewModelProvider);
                 _game?.updateState(latest);
               },
-            );
           });
         }
         if (next.isComplete && !(prev?.isComplete ?? false)) {
@@ -227,8 +226,6 @@ class _GameViewState extends ConsumerState<GameView> {
                     });
                   },
                 ),
-          ),
-        );
             }
             if (!mounted) return;
             _showCompleteDialog();
@@ -373,8 +370,6 @@ class _GameViewState extends ConsumerState<GameView> {
         ),
           ],
         ),
-      ),
-      ),
     );
   }
 
@@ -1059,6 +1054,8 @@ class _GameViewState extends ConsumerState<GameView> {
   }
 
 
+}
+
 class _HudTimerPill extends ConsumerStatefulWidget {
   const _HudTimerPill({required this.levelNumber});
 
@@ -1195,5 +1192,3 @@ class _HudTimerPillState extends ConsumerState<_HudTimerPill> {
       ),
     );
   }
-}
-}

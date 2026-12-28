@@ -1077,7 +1077,6 @@ const Positioned(
       ),
     );
   }
-}
 
 class _HudTimerPill extends ConsumerStatefulWidget {
   const _HudTimerPill({required this.levelNumber});

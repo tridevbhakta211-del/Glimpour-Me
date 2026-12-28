@@ -193,6 +193,7 @@ class _GameViewState extends ConsumerState<GameView> {
                 final latest = ref.read(gameViewModelProvider);
                 _game?.updateState(latest);
               },
+            );
           });
         }
         if (next.isComplete && !(prev?.isComplete ?? false)) {
@@ -1191,4 +1192,5 @@ class _HudTimerPillState extends ConsumerState<_HudTimerPill> {
         rewardCoins: preview,
       ),
     );
-  }
+}
+}

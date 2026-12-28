@@ -971,7 +971,7 @@ class _GameViewState extends ConsumerState<GameView> {
     showDialog(
       context: context,
       barrierDismissible: true,
-      builder: (_) => Dialog(
+      builder: (dialogContext) => Dialog(
         backgroundColor: const Color(0xFF0E141F),
         elevation: 0,
         shape: RoundedRectangleBorder(
@@ -1036,7 +1036,7 @@ class _GameViewState extends ConsumerState<GameView> {
     levelNumber: widget.levelNumber,
   );
   if (!allowed || !context.mounted) return;
-  Navigator.pop(context);
+  Navigator.pop(dialogContext);
   ref.read(gameViewModelProvider.notifier).resetLevel();
 },
                   ),
@@ -1046,39 +1046,11 @@ class _GameViewState extends ConsumerState<GameView> {
                     isSecondary: true,
                     height: 50,
                     onPressed: () {
-                      Navigator.pop(context);
+                      Navigator.pop(dialogContext);
                     },
                   ),
                 ],
               ),
-            
-            if (_burstCoins != null && _bStart != null && _bEnd != null)
-const Positioned(
-  top: 12,
-  right: 12,
-  child: IgnorePointer(child: CoinBadge()),
-),
-              if (_showFlyOverlay && _pourFromRect != null && _pourToRect != null)
-                Positioned.fill(
-                  child: FlyingPourTubeOverlay(
-                  key: ValueKey(_flySeq),
-                  fromRect: _pourFromRect!,
-                  toRect: _pourToRect!,
-                  liquidColor: _pourColor ?? const Color(0xFF22C55E),
-                  onComplete: () {
-                    if (mounted) setState(() => _showFlyOverlay = false);
-                  },
-                ),
-                ),
-              if (_burstCoins != null && _bStart != null && _bEnd != null)
-                CoinBurstOverlay(
-                  start: _bStart!,
-                  end: _bEnd!,
-                  coins: _burstCoins!,
-                  onDone: () {
-                    if (mounted) setState(() => _burstCoins = null);
-                  },
-                ),
             ],
           ),
         ),

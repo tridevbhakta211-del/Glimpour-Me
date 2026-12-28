@@ -706,22 +706,32 @@ scheduleLiveCheck();
     }
 
     Future<void> completeLevel() async {
-      if (state.level == null || !state.isComplete || state.isProgressSaved) return;
+      final level = state.level;
+      if (level == null || !state.isComplete || state.isProgressSaved) return;
       state = state.copyWith(isProgressSaved: true);
-      _progressRepository.clearActiveLevelState();
-      final filledStars = state.level!.calculateStars(state.moveCount);
-      await _progressRepository.saveLevelStars(state.level!.levelNumber, filledStars);
-      await StarRewardService.grantWinReward(
-        levelIndex: state.level!.levelNumber,
-        movesUsed: state.moveCount,
-        parMoves: (state.level!.tubeCount * 2).clamp(6, 60),
-      );
-      await GlimpourFeedback.instance.play(GlimpourCue.win);
-      if (state.isRandomMode) {
-        await _progressRepository.addRandomLevelMoves(state.moveCount);
-      } else {
-        await _progressRepository.completeLevel(state.level!.levelNumber, state.moveCount);
+      try {
+        _progressRepository.clearActiveLevelState();
+        if (state.isRandomMode) {
+          await _progressRepository.addRandomLevelMoves(state.moveCount);
+        } else {
+          await _progressRepository.completeLevel(level.levelNumber, state.moveCount);
+        }
+        final filledStars = level.calculateStars(state.moveCount);
+        await _progressRepository.saveLevelStars(level.levelNumber, filledStars);
+      } catch (_) {
+        state = state.copyWith(isProgressSaved: false);
+        rethrow;
       }
+      try {
+        await StarRewardService.grantWinReward(
+          levelIndex: level.levelNumber,
+          movesUsed: state.moveCount,
+          parMoves: (level.tubeCount * 2).clamp(6, 60),
+        );
+      } catch (_) {}
+      try {
+        await GlimpourFeedback.instance.play(GlimpourCue.win);
+      } catch (_) {}
     }
 
     void resetLevel() {

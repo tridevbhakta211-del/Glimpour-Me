@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 import 'package:flame/components.dart';
-import 'package:flame/sprite_animation.dart';
 import 'package:flame/game.dart';
 import 'package:flame/events.dart';
 import 'package:flame_audio/flame_audio.dart';
@@ -11,7 +10,8 @@ import 'package:watersort/ui/features/game/view_models/game_view_model.dart';
 import 'package:watersort/ui/core/theme/app_colors.dart';
 
 class WaterSortGame extends FlameGame with TapCallbacks, ScaleCallbacks {
-  SpriteAnimationTicker? _pourStreamAnim;
+  ui.Image? _pourStreamSheet;
+  double _pourStreamClock = 0.0;
   bool _pourStreamLoaded = false;
   ui.Image? _tubeGlassImage;
 
@@ -178,7 +178,8 @@ class WaterSortGame extends FlameGame with TapCallbacks, ScaleCallbacks {
     final availableSpace = toTube.capacity - toTube.colors.length;
     final pourCount = countToMove.clamp(0, availableSpace);
 
-    toComp.pourStreamAnim = _pourStreamAnim;
+    toComp.pourStreamSheet = _pourStreamSheet;
+    toComp.pourStreamFrame = (_pourStreamClock / 0.045);
     fromComp.tubeGlassImage = _tubeGlassImage;
     if (pourCount > 0) {
       _activePour = ActivePourAnimation(
@@ -512,16 +513,8 @@ class WaterSortGame extends FlameGame with TapCallbacks, ScaleCallbacks {
         _tubeGlassImage = null;
       }
       final image = await images.load('animations/pour_stream_sheet.png');
-      _pourStreamAnim = SpriteAnimation.fromFrameData(
-        image,
-        SpriteAnimationData.sequenced(
-          amount: 12,
-          stepTime: 0.045,
-          textureSize: Vector2(128, 256),
-          loop: true,
-        ),
-      ).createTicker();
-    } catch (_) {
+      _pourStreamSheet = image;
+} catch (_) {
       _pourStreamAnim = null;
     }
   }
@@ -529,7 +522,7 @@ class WaterSortGame extends FlameGame with TapCallbacks, ScaleCallbacks {
   @override
   void update(double dt) {
     _ensurePourStreamLoaded();
-    _pourStreamAnim?.update(dt.clamp(0.0, 0.05));
+    if (_pourStreamSheet != null) { _pourStreamClock += dt.clamp(0.0, 0.05); }
     final double safeDt = dt.clamp(0.0, 0.033);
     super.update(safeDt);
 
@@ -645,7 +638,8 @@ class TubeComponent extends PositionComponent {
   double pourDeltaX = 0.0;
   double pourDeltaY = 0.0;
   double pourTiltSign = 1.0;
-  SpriteAnimationTicker? pourStreamAnim;
+  ui.Image? pourStreamSheet;
+  double pourStreamFrame = 0.0;
   ui.Image? tubeGlassImage;
   Color? animatingColor;
   int animatingPourCount = 0;
@@ -742,15 +736,17 @@ class TubeComponent extends PositionComponent {
       }
     } else if (isAnimatingTarget) {
       final streamColor = animatingColor ?? const Color(0xFF22C55E);
-      final anim = pourStreamAnim;
-      if (anim != null) {
+      final sheet = pourStreamSheet;
+      if (sheet != null) {
+        const frameCount = 12;
+        final frameW = sheet.width / frameCount;
+        final frameH = sheet.height.toDouble();
+        final idx = (pourStreamFrame.floor() % frameCount + frameCount) % frameCount;
+        final srcRect = Rect.fromLTWH(idx * frameW, 0, frameW, frameH);
+        final dstRect = Rect.fromLTWH(size.x * 0.5 - 24, -size.y * 0.45, 48, size.y * 0.85);
         final spritePaint = Paint()
           ..colorFilter = ColorFilter.mode(streamColor, BlendMode.modulate);
-        anim.getSprite().renderRect(
-          canvas,
-          Rect.fromLTWH(size.x * 0.5 - 24, -size.y * 0.45, 48, size.y * 0.85),
-          overridePaint: spritePaint,
-        );
+        canvas.drawImageRect(sheet, srcRect, dstRect, spritePaint);
       } else {
         final paint = Paint()
           ..color = streamColor.withValues(alpha: 0.85 * arc)

@@ -102,8 +102,10 @@ class WaterSortGame extends FlameGame with TapCallbacks, ScaleCallbacks {
       }
     }
 
-    if (!newState.isInstantPouringEnabled && newState.pouringFromIndex != null && newState.pouringToIndex != null && _activePour == null) {
-      _startLevelAnimation(newState.pouringFromIndex!, newState.pouringToIndex!);
+    if (!newState.isInstantPouringEnabled && newState.pouringFromIndex != null && newState.pouringToIndex != null) {
+      if (_activePour == null) {
+        _startLevelAnimation(newState.pouringFromIndex!, newState.pouringToIndex!);
+      }
       if (_activePour == null) {
         onPourComplete();
       }

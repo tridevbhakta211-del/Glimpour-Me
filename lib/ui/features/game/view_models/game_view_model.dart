@@ -29,7 +29,8 @@ class GameViewModelState {
     this.selectedTubeIndex,
     this.pouringFromIndex,
     this.pouringToIndex,
-    this.moveCount = 0,
+        this.isDeadlocked = false,
+this.moveCount = 0,
     this.error,
     this.isRandomMode = false,
     this.randomDifficulty,
@@ -62,7 +63,8 @@ this.isUndoDecrementsMovesEnabled = false,
   final int? selectedTubeIndex;
   final int? pouringFromIndex;
   final int? pouringToIndex;
-  final int moveCount;
+    final bool isDeadlocked;
+final int moveCount;
   final String? error;
   final bool isRandomMode;
   final String? randomDifficulty;
@@ -98,7 +100,8 @@ final bool isUndoDecrementsMovesEnabled;
     int? Function()? selectedTubeIndex,
     int? Function()? pouringFromIndex,
     int? Function()? pouringToIndex,
-    int? moveCount,
+        bool? isDeadlocked,
+int? moveCount,
     String? error,
     bool? isRandomMode,
     String? randomDifficulty,
@@ -134,7 +137,8 @@ bool? isUndoDecrementsMovesEnabled,
           pouringFromIndex != null ? pouringFromIndex() : this.pouringFromIndex,
       pouringToIndex:
           pouringToIndex != null ? pouringToIndex() : this.pouringToIndex,
-      moveCount: moveCount ?? this.moveCount,
+            isDeadlocked: isDeadlocked ?? this.isDeadlocked,
+moveCount: moveCount ?? this.moveCount,
       error: error,
       isRandomMode: isRandomMode ?? this.isRandomMode,
       randomDifficulty: randomDifficulty ?? this.randomDifficulty,
@@ -594,6 +598,29 @@ class GameViewModel extends StateNotifier<GameViewModelState> {
     }
   }
 
+  bool _hasAnyValidMove(List<Tube> tubes) {
+    for (int i = 0; i < tubes.length; i++) {
+      final from = tubes[i];
+      if (from.isEmpty || from.isSolved) continue;
+      final top = from.topColor!;
+      for (int j = 0; j < tubes.length; j++) {
+        if (i == j) continue;
+        final to = tubes[j];
+        if (to.canReceive(top)) return true;
+      }
+    }
+    return false;
+  }
+
+  void addExtraEmptyTube() {
+    final level = state.level;
+    if (level == null || level.tubes.isEmpty) return;
+    final capacity = level.tubes.first.capacity;
+    final updatedTubes = [...level.tubes, Tube(colors: const [], capacity: capacity)];
+    final updatedLevel = level.copyWith(tubes: updatedTubes);
+    state = state.copyWith(level: updatedLevel, isDeadlocked: false, selectedTubeIndex: () => null);
+  }
+
   Future<void> completePendingPour() async {
     if (state.pouringFromIndex == null || state.pouringToIndex == null || state.level == null) return;
     final fromIndex = state.pouringFromIndex!;
@@ -621,7 +648,10 @@ class GameViewModel extends StateNotifier<GameViewModelState> {
         pouringFromIndex: () => null,
         pouringToIndex: () => null,
       );
-    scheduleLiveCheck();
+        if (!state.isComplete && state.level != null && !_hasAnyValidMove(state.level!.tubes)) {
+      state = state.copyWith(isDeadlocked: true);
+    }
+scheduleLiveCheck();
       return;
     }
 

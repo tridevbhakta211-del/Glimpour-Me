@@ -177,6 +177,20 @@ class _GameViewState extends ConsumerState<GameView> {
         }
         _game!.updateState(next);
       }
+        if (next.isDeadlocked && !(prev?.isDeadlocked ?? false)) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (!mounted) return;
+            final lvl = ref.read(gameViewModelProvider).level?.levelNumber ?? widget.levelNumber;
+            _openStuckRecoveryModal(
+              onRetry: () => ref.read(gameViewModelProvider.notifier).restartLevel(),
+              onBuyTempTube: () {
+                ref.read(gameViewModelProvider.notifier).addExtraEmptyTube();
+                final latest = ref.read(gameViewModelProvider);
+                _game?.updateState(latest);
+              },
+            );
+          });
+        }
         if (next.isComplete && !(prev?.isComplete ?? false)) {
           final delayMs = next.isInstantPouringEnabled ? 0 : 500;
           Future<void>.delayed(Duration(milliseconds: delayMs), () async {

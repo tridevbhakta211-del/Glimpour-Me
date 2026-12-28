@@ -49,74 +49,32 @@ class _FlyingPourTubeOverlayState extends State<FlyingPourTubeOverlay>
       child: AnimatedBuilder(
         animation: _controller,
         builder: (context, _) {
-          final t = _controller.value;
-          final liftT = Curves.easeOutCubic.transform((t / 0.20).clamp(0.0, 1.0));
-          final flyT = Curves.easeInOutCubic.transform(((t - 0.16) / 0.40).clamp(0.0, 1.0));
-          final pourWave = t < 0.48
-              ? 0.0
-              : t > 0.84
-                  ? 0.0
-                  : math.sin(((t - 0.48) / 0.36) * math.pi).clamp(0.0, 1.0);
-          final drainT = t < 0.50
-              ? 0.0
-              : t > 0.84
-                  ? 1.0
-                  : Curves.easeInOut.transform((t - 0.50) / 0.34);
-          final retT = Curves.easeInCubic.transform(((t - 0.82) / 0.18).clamp(0.0, 1.0));
-
-          final width = widget.fromRect.width;
-          final height = widget.fromRect.height;
-          final dir = widget.fromRect.center.dx <= widget.toRect.center.dx ? 1.0 : -1.0;
-
-          final startCenter = widget.fromRect.center;
-          final targetHover = Offset(
-            widget.toRect.center.dx - dir * (width * 0.45),
-            widget.toRect.top - height * 0.46,
+          final t = Curves.easeInOutCubic.transform(_controller.value);
+          final fromCenter = widget.fromRect.center;
+          final toCenter = widget.toRect.center;
+          final arcLift = -90.0 * (4 * t * (1 - t));
+          final finalCenter = Offset(
+            fromCenter.dx + (toCenter.dx - fromCenter.dx) * t,
+            fromCenter.dy + (toCenter.dy - fromCenter.dy) * t + arcLift,
           );
-          final liftedStart = Offset(startCenter.dx, startCenter.dy - 34 * liftT);
-          final midCenter = Offset.lerp(liftedStart, targetHover, flyT)!;
-          final finalCenter = Offset.lerp(midCenter, startCenter, retT)!;
+          final width = widget.fromRect.width + (widget.toRect.width - widget.fromRect.width) * t;
+          final height = widget.fromRect.height + (widget.toRect.height - widget.fromRect.height) * t;
+          final tiltAngle = 0.55 * (4 * t * (1 - t)) * ((toCenter.dx >= fromCenter.dx) ? 1.0 : -1.0);
+          final liquidFraction = (1.0 - 0.35 * t).clamp(0.25, 1.0);
 
-          final tiltAngle = dir * 1.12 * pourWave;
-          final liquidFraction = (0.58 * (1.0 - 0.45 * drainT)).clamp(0.12, 0.75);
-
-          final lipX = widget.toRect.center.dx - dir * (width * 0.12);
-          final streamTop = targetHover.dy + height * 0.18;
-          final streamBottom = widget.toRect.top + widget.toRect.height * 0.55;
-          final streamHeight = math.max(0.0, (streamBottom - streamTop) * pourWave);
-
-          return Stack(
-            children: [
-              if (pourWave > 0.06)
+          return IgnorePointer(
+            child: Stack(
+              children: [
                 Positioned(
-                  left: lipX - 4,
-                  top: streamTop,
-                  width: 8,
-                  height: streamHeight,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(99),
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          widget.liquidColor,
-                          widget.liquidColor.withValues(alpha: 0.45),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              Positioned(
-                left: finalCenter.dx - width / 2,
-                top: finalCenter.dy - height / 2,
-                width: width,
-                height: height,
-                child: Transform.rotate(
-                  angle: tiltAngle,
-                  alignment: Alignment.bottomCenter,
-                  child: Stack(
+                  left: finalCenter.dx - width / 2,
+                  top: finalCenter.dy - height / 2,
+                  width: width,
+                  height: height,
+                  child: Transform.rotate(
+                    angle: tiltAngle,
                     alignment: Alignment.bottomCenter,
+                    child: Stack(
+                      alignment: Alignment.bottomCenter,
                       children: [
                         Container(
                           margin: const EdgeInsets.all(5),
@@ -140,11 +98,11 @@ class _FlyingPourTubeOverlayState extends State<FlyingPourTubeOverlay>
                     ),
                   ),
                 ),
-              ),
+              ],
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 }

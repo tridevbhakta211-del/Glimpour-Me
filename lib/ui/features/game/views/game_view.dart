@@ -181,9 +181,13 @@ class _GameViewState extends ConsumerState<GameView> {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (!mounted) return;
             final lvl = ref.read(gameViewModelProvider).level?.levelNumber ?? widget.levelNumber;
-            _openStuckRecoveryModal(
-              onRetry: () => ref.read(gameViewModelProvider.notifier).resetLevel(),
-              onBuyTempTube: () {
+            showDialog<void>(
+          context: context,
+          barrierDismissible: false,
+          builder: (_) => StuckRecoveryModal(
+            levelNumber: lvl,
+            onRetry: () => ref.read(gameViewModelProvider.notifier).resetLevel(),
+            onBuyTempTube: () {
                 ref.read(gameViewModelProvider.notifier).addExtraEmptyTube();
                 final latest = ref.read(gameViewModelProvider);
                 _game?.updateState(latest);
@@ -222,7 +226,8 @@ class _GameViewState extends ConsumerState<GameView> {
                     });
                   },
                 ),
-              );
+          ),
+        );
             }
             if (!mounted) return;
             _showCompleteDialog();

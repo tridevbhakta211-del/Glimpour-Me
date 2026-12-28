@@ -515,7 +515,7 @@ class WaterSortGame extends FlameGame with TapCallbacks, ScaleCallbacks {
       final image = await images.load('animations/pour_stream_sheet.png');
       _pourStreamSheet = image;
 } catch (_) {
-      _pourStreamAnim = null;
+      _pourStreamSheet = null;
     }
   }
 

@@ -117,29 +117,34 @@ class _FlyingPourTubeOverlayState extends State<FlyingPourTubeOverlay>
                   alignment: Alignment.bottomCenter,
                   child: Stack(
                     alignment: Alignment.bottomCenter,
-                    children: [
-                      Container(
-                        margin: const EdgeInsets.all(5),
-                        height: height * liquidFraction,
-                        decoration: BoxDecoration(
-                          color: widget.liquidColor.withValues(alpha: 0.80),
-                          borderRadius: BorderRadius.circular(14),
+                      children: [
+                        Container(
+                          margin: const EdgeInsets.all(5),
+                          height: height * liquidFraction,
+                          decoration: BoxDecoration(
+                            color: widget.liquidColor.withValues(alpha: 0.80),
+                            borderRadius: BorderRadius.circular(14),
+                          ),
                         ),
-                      ),
-                      const SizedBox.shrink(),
-width: 2,
-                              ),
+                        const SizedBox.shrink(),
+                        Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(18),
+                            border: Border.all(
+                              color: Colors.white.withValues(alpha: 0.75),
+                              width: 2,
                             ),
                           ),
-                      ),
-                    ],
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ],
-          );
-        },
-      ),
+            ),
+          ),
+        );
+      },
     );
   }
 }

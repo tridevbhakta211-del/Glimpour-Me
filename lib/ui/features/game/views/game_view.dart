@@ -182,7 +182,7 @@ class _GameViewState extends ConsumerState<GameView> {
             if (!mounted) return;
             final lvl = ref.read(gameViewModelProvider).level?.levelNumber ?? widget.levelNumber;
             _openStuckRecoveryModal(
-              onRetry: () => ref.read(gameViewModelProvider.notifier).restartLevel(),
+              onRetry: () => ref.read(gameViewModelProvider.notifier).resetLevel(),
               onBuyTempTube: () {
                 ref.read(gameViewModelProvider.notifier).addExtraEmptyTube();
                 final latest = ref.read(gameViewModelProvider);

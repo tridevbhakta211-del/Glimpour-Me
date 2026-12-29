@@ -1,7 +1,9 @@
+import 'package:flutter/foundation.dart';
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class GlimpourPrefs {
+  static final ValueNotifier<bool> snowfallNotifier = ValueNotifier<bool>(true);
   static const _starsKey = 'glimpour_level_stars_v1';
   static const _coinsKey = 'glimpour_coins_v1';
 
@@ -78,11 +80,14 @@ class GlimpourPrefs {
 
   static Future<bool> snowfallEnabled() async {
     final prefs = await SharedPreferences.getInstance();
-    return prefs.getBool(_snowfallKey) ?? true;
+    final v = prefs.getBool(_snowfallKey) ?? true;
+    snowfallNotifier.value = v;
+    return v;
   }
 
   static Future<void> setSnowfallEnabled(bool value) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_snowfallKey, value);
+    snowfallNotifier.value = value;
   }
 }

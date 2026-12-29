@@ -220,10 +220,10 @@ class _HomeViewState extends ConsumerState<HomeView> {
         child: Stack(
           children: [
             if (state.isHolidayModeEnabled)
-              FutureBuilder<bool>(
-                future: GlimpourPrefs.snowfallEnabled(),
-                builder: (context, snap) {
-                  if (snap.data == false) return const SizedBox.shrink();
+              ValueListenableBuilder<bool>(
+                valueListenable: GlimpourPrefs.snowfallNotifier,
+                builder: (context, enabled, _) {
+                  if (!enabled) return const SizedBox.shrink();
                   return const SnowfallOverlay();
                 },
               ),

@@ -7,10 +7,12 @@ class HomeWaterRippleBackdrop extends StatefulWidget {
     super.key,
     required this.child,
     this.dimOpacity = 0.68,
+    this.animationsEnabled = true,
   });
 
   final Widget child;
   final double dimOpacity;
+  final bool animationsEnabled;
 
   @override
   State<HomeWaterRippleBackdrop> createState() => _HomeWaterRippleBackdropState();
@@ -30,7 +32,10 @@ class _HomeWaterRippleBackdropState extends State<HomeWaterRippleBackdrop>
     _flowCtrl = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 9),
-    )..repeat();
+    );
+    if (widget.animationsEnabled) {
+      _flowCtrl.repeat();
+    }
     _rippleCtrl = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 950),
@@ -45,6 +50,7 @@ class _HomeWaterRippleBackdropState extends State<HomeWaterRippleBackdrop>
   }
 
   void _triggerSingleRipple(Offset localPos) {
+    if (!widget.animationsEnabled) return;
     _colorIdx = (_colorIdx + 1) % AppColors.ripplePalette.length;
     setState(() {
       _tapPos = localPos;
@@ -167,4 +173,3 @@ class _WaterFlowAnd3DRipplePainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _WaterFlowAnd3DRipplePainter old) => true;
 }
-[copied command + output to clipboard]

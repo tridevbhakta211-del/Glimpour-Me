@@ -508,7 +508,6 @@ class WaterSortGame extends FlameGame with TapCallbacks, ScaleCallbacks {
     _pourStreamLoaded = true;
     try {
       try {
-        _tubeGlassImage = await images.load('images/generated_rewards/tube_glass_template.png');
       } catch (_) {
         _tubeGlassImage = null;
       }

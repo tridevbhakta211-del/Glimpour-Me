@@ -8,11 +8,13 @@ class HomeWaterRippleBackdrop extends StatefulWidget {
     required this.child,
     this.dimOpacity = 0.68,
     this.animationsEnabled = true,
+    this.staticColor,
   });
 
   final Widget child;
   final double dimOpacity;
   final bool animationsEnabled;
+  final Color? staticColor;
 
   @override
   State<HomeWaterRippleBackdrop> createState() => _HomeWaterRippleBackdropState();
@@ -67,6 +69,9 @@ class _HomeWaterRippleBackdropState extends State<HomeWaterRippleBackdrop>
       child: AnimatedBuilder(
         animation: Listenable.merge([_flowCtrl, _rippleCtrl]),
         builder: (context, _) {
+          if (!widget.animationsEnabled && widget.staticColor != null) {
+            return ColoredBox(color: widget.staticColor!, child: widget.child);
+          }
           return CustomPaint(
             painter: _WaterFlowAnd3DRipplePainter(
               flowT: _flowCtrl.value,

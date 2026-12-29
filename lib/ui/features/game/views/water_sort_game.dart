@@ -725,9 +725,11 @@ class TubeComponent extends PositionComponent {
     final arc = math.sin(p * math.pi);
     if (isAnimatingSource) {
       final tilt = pourTiltSign * 0.95 * arc;
-      canvas.translate(size.x / 2 + pourDeltaX, size.y / 2 + pourDeltaY);
+      final lipX = pourTiltSign >= 0 ? size.x : 0.0;
+      const lipY = 0.0;
+      canvas.translate(lipX + pourDeltaX, lipY + pourDeltaY);
       canvas.rotate(tilt);
-      canvas.translate(-size.x / 2, -size.y / 2);
+      canvas.translate(-lipX, -lipY);
       final glassImg = tubeGlassImage;
       if (glassImg != null) {
         final srcRect = Rect.fromLTWH(0, 0, glassImg.width.toDouble(), glassImg.height.toDouble());
@@ -745,7 +747,7 @@ class TubeComponent extends PositionComponent {
         final frameH = sheet.height.toDouble();
         final idx = (pourStreamFrame.floor() % frameCount + frameCount) % frameCount;
         final srcRect = Rect.fromLTWH(idx * frameW, 0, frameW, frameH);
-        final dstRect = Rect.fromLTWH(size.x * 0.5 - 24, -size.y * 0.45, 48, size.y * 0.85);
+        final dstRect = Rect.fromLTWH(size.x * 0.5 - 16, -size.y * 0.16, 32, size.y * 0.72);
         final spritePaint = Paint()
           ..colorFilter = ColorFilter.mode(streamColor, BlendMode.modulate);
         canvas.drawImageRect(sheet, srcRect, dstRect, spritePaint);
@@ -756,7 +758,7 @@ class TubeComponent extends PositionComponent {
           ..strokeWidth = (4.0 + animatingPourCount * 1.5).clamp(4.0, 10.0)
           ..strokeCap = StrokeCap.round;
         canvas.drawLine(
-          Offset(size.x * 0.5, -size.y * 0.35),
+          Offset(size.x * 0.5, -size.y * 0.16),
           Offset(size.x * 0.5, size.y * 0.35),
           paint,
         );
@@ -1303,14 +1305,15 @@ class ActivePourAnimation {
     elapsed += dt;
     final p = (elapsed / duration).clamp(0.0, 1.0);
 
-    // Direction & anchor just above target rim
-    final dxRaw = toComponent.originalPosition.x - fromComponent.originalPosition.x;
-    final tiltSign = dxRaw >= 0 ? 1.0 : -1.0;
-    final hoverOffsetX = -tiltSign * (toComponent.size.x * 0.55);
-    final targetDeltaX = dxRaw + hoverOffsetX;
+    // Anchor pouring lip directly above target tube center mouth
+    final fromCenterX = fromComponent.originalPosition.x + fromComponent.size.x * 0.5;
+    final toCenterX = toComponent.originalPosition.x + toComponent.size.x * 0.5;
+    final tiltSign = (toCenterX - fromCenterX) >= 0 ? 1.0 : -1.0;
+    final lipOffsetX = tiltSign >= 0 ? fromComponent.size.x : 0.0;
+    final targetDeltaX = toCenterX - (fromComponent.originalPosition.x + lipOffsetX);
     final targetDeltaY =
-        (toComponent.originalPosition.y - fromComponent.originalPosition.y) -
-            toComponent.size.y * 0.58;
+        (toComponent.originalPosition.y - toComponent.size.y * 0.14) -
+            fromComponent.originalPosition.y;
 
     // 3-phase flight: 0.00-0.28 fly in, 0.28-0.72 pour & tilt, 0.72-1.00 return
     double flight;

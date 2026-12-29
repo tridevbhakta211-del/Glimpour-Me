@@ -179,14 +179,39 @@ class _GameViewState extends ConsumerState<GameView> {
         }
         _game!.updateState(next);
       }
-if (!next.isComplete &&
+        if (!next.isComplete &&
             !next.isTimeOut &&
             next.pouringFromIndex == null &&
             next.isDeadlocked &&
+            !_isCookedDialogOpen &&
             next.cookedSignature != null &&
             next.cookedSignature != prev?.cookedSignature) {
-          // Automatic cooked/extra-tube popup suppressed; keep detection state only.
-          _isCookedDialogOpen = false;
+          _isCookedDialogOpen = true;
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (!mounted) {
+              _isCookedDialogOpen = false;
+              return;
+            }
+            final notifier = ref.read(gameViewModelProvider.notifier);
+            final lvl = ref.read(gameViewModelProvider).level?.levelNumber ?? widget.levelNumber;
+            showDialog<void>(
+              context: context,
+              barrierDismissible: false,
+              builder: (dialogCtx) => StuckRecoveryModal(
+                levelNumber: lvl,
+                onRetry: () {
+                  Navigator.of(dialogCtx).pop();
+                  notifier.resetLevel();
+                },
+                onBuyTempTube: () {
+                  notifier.addExtraEmptyTube();
+                  Navigator.of(dialogCtx).pop();
+                },
+              ),
+            ).whenComplete(() {
+              if (mounted) _isCookedDialogOpen = false;
+            });
+          });
         }
         if (next.isComplete && !(prev?.isComplete ?? false)) {
           final delayMs = next.isInstantPouringEnabled ? 0 : 500;

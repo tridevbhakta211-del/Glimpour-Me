@@ -59,6 +59,7 @@ class _GameViewState extends ConsumerState<GameView> {
   bool _showFlyOverlay = false;
   int _flySeq = 0;
   WaterSortGame? _game;
+  bool _isCookedDialogOpen = false;
   final GlobalKey<TooltipState> _solvabilityTooltipKey = GlobalKey<TooltipState>();
   String? _solvabilityTooltipMessage;
   bool _showHintBackToLive = false;
@@ -178,23 +179,51 @@ class _GameViewState extends ConsumerState<GameView> {
         }
         _game!.updateState(next);
       }
-        if (next.isDeadlocked && !(prev?.isDeadlocked ?? false)) {
+        if (!next.isComplete &&
+            !next.isTimeOut &&
+            next.pouringFromIndex == null &&
+            next.isDeadlocked &&
+            !_isCookedDialogOpen &&
+            next.cookedSignature != null &&
+            next.cookedSignature != prev?.cookedSignature) {
+          _isCookedDialogOpen = true;
           WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (!mounted) return;
+            if (!mounted) {
+              _isCookedDialogOpen = false;
+              return;
+            }
             final lvl = ref.read(gameViewModelProvider).level?.levelNumber ?? widget.levelNumber;
             showDialog<void>(
-          context: context,
-          barrierDismissible: false,
-          builder: (_) => StuckRecoveryModal(
-            levelNumber: lvl,
-            onRetry: () => ref.read(gameViewModelProvider.notifier).resetLevel(),
-            onBuyTempTube: () {
-                ref.read(gameViewModelProvider.notifier).addExtraEmptyTube();
-                final latest = ref.read(gameViewModelProvider);
-                _game?.updateState(latest);
-              },
-            )
-            );
+              context: context,
+              barrierDismissible: false,
+              builder: (dialogCtx) => StuckRecoveryModal(
+                levelNumber: lvl,
+                onRetry: () {
+                  Navigator.of(dialogCtx).pop();
+                  ref.read(gameViewModelProvider.notifier).resetLevel();
+                },
+                onBuyTempTube: () {
+                  unawaited(() async {
+                  final paid = await CoinService.instance.spendCoins(200);
+                  if (!dialogCtx.mounted) return;
+                  Navigator.of(dialogCtx).pop();
+                  if (!mounted) return;
+                  if (!paid) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('Need 200 coins to add 1 tube.')),
+                    );
+                    return;
+                  }
+                  final notifier = ref.read(gameViewModelProvider.notifier);
+                  notifier.addExtraEmptyTube();
+                  final latest = ref.read(gameViewModelProvider);
+                  _game?.updateState(latest);
+                  }());
+                },
+              ),
+            ).whenComplete(() {
+              if (mounted) _isCookedDialogOpen = false;
+            });
           });
         }
         if (next.isComplete && !(prev?.isComplete ?? false)) {

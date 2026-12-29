@@ -703,6 +703,9 @@ class TubeComponent extends PositionComponent {
       sloshVelocity = 0.0;
     }
 
+    if (isAnimatingSource) {
+      return;
+    }
     if (isSelected) {
       position.y = originalPosition.y - 18 + 3.0 * math.sin(time * 6.0);
     } else if (isHintSource) {
@@ -1289,6 +1292,8 @@ class ActivePourAnimation {
     fromComponent.pourDeltaX = 0.0;
     fromComponent.pourDeltaY = 0.0;
     fromComponent.pourTiltSign = 1.0;
+    fromComponent.priority = 0;
+    fromComponent.position.setFrom(fromComponent.originalPosition);
     toComponent.isAnimatingTarget = false;
     toComponent.animationProgress = 0.0;
     toComponent.animatingColor = null;
@@ -1296,15 +1301,45 @@ class ActivePourAnimation {
 
   bool update(double dt) {
     elapsed += dt;
-    final progress = (elapsed / duration).clamp(0.0, 1.0);
-    final easedProgress = Curves.easeInOutCubic.transform(progress);
+    final p = (elapsed / duration).clamp(0.0, 1.0);
 
+    // Direction & anchor just above target rim
+    final dxRaw = toComponent.originalPosition.x - fromComponent.originalPosition.x;
+    final tiltSign = dxRaw >= 0 ? 1.0 : -1.0;
+    final hoverOffsetX = -tiltSign * (toComponent.size.x * 0.55);
+    final targetDeltaX = dxRaw + hoverOffsetX;
+    final targetDeltaY =
+        (toComponent.originalPosition.y - fromComponent.originalPosition.y) -
+            toComponent.size.y * 0.58;
+
+    // 3-phase flight: 0.00-0.28 fly in, 0.28-0.72 pour & tilt, 0.72-1.00 return
+    double flight;
+    double tiltPhase;
+    if (p < 0.28) {
+      flight = Curves.easeOutCubic.transform(p / 0.28);
+      tiltPhase = (p / 0.28) * 0.5;
+    } else if (p < 0.72) {
+      flight = 1.0;
+      tiltPhase = 0.5; // peak of math.sin(tiltPhase * pi) = 1.0
+    } else {
+      final r = (p - 0.72) / 0.28;
+      flight = 1.0 - Curves.easeInCubic.transform(r);
+      tiltPhase = 0.5 + r * 0.5;
+    }
+
+    final liftArc = -math.sin(flight * math.pi) * 18.0;
+
+    fromComponent.priority = 20;
     fromComponent.isAnimatingSource = true;
-    fromComponent.animationProgress = easedProgress;
+    fromComponent.pourTiltSign = tiltSign;
+    fromComponent.pourDeltaX = targetDeltaX * flight;
+    fromComponent.pourDeltaY = targetDeltaY * flight + liftArc;
+    fromComponent.animationProgress = tiltPhase;
     fromComponent.animatingPourCount = pourCount;
 
-    toComponent.isAnimatingTarget = true;
-    toComponent.animationProgress = easedProgress;
+    toComponent.isAnimatingTarget = p >= 0.26 && p <= 0.74;
+    toComponent.animationProgress = p >= 0.26 && p <= 0.74 ? 0.5 : 0.0;
+    toComponent.pourStreamFrame = elapsed * 24.0; // 24 FPS stream cadence
     toComponent.animatingColor = color;
     toComponent.animatingPourCount = pourCount;
 

@@ -1,4 +1,3 @@
-import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:watersort/domain/models/user_progress.dart';
@@ -52,15 +51,6 @@ class ProgressRepository {
     final current = await getProgress();
     final updated = current.completeLevel(levelNumber).addMoves(moves);
     await saveProgress(updated);
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      final prevHigh = prefs.getInt('highest_level') ?? 0;
-      if (updated.highestLevelCompleted > prevHigh) {
-        await prefs.setInt('highest_level', updated.highestLevelCompleted);
-      }
-      await prefs.setInt('current_level', updated.currentLevel);
-      await prefs.setInt('unlocked_level', updated.currentLevel);
-    } catch (_) {}
   }
 
   Future<void> addRandomLevelMoves(int moves) async {

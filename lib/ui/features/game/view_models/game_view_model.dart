@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:watersort/data/repositories/progress_repository.dart';
 import 'package:watersort/domain/models/game_level.dart';
 import 'package:watersort/domain/models/tube.dart';
+import 'package:watersort/ui/features/game/utils/cooked_level_detector.dart';
 import 'package:watersort/domain/use_cases/level_generator.dart';
 import 'package:watersort/domain/use_cases/level_solver.dart';
 import 'package:watersort/core/audio/glimpour_feedback.dart';
@@ -63,6 +64,7 @@ this.isUndoDecrementsMovesEnabled = false,
   final int? pouringFromIndex;
   final int? pouringToIndex;
     final bool isDeadlocked;
+  final String? cookedSignature;
 final int moveCount;
   final String? error;
   final bool isRandomMode;
@@ -100,6 +102,7 @@ final bool isUndoDecrementsMovesEnabled;
     int? Function()? pouringFromIndex,
     int? Function()? pouringToIndex,
         bool? isDeadlocked,
+    String? Function()? cookedSignature,
 int? moveCount,
     String? error,
     bool? isRandomMode,
@@ -137,6 +140,7 @@ bool? isUndoDecrementsMovesEnabled,
       pouringToIndex:
           pouringToIndex != null ? pouringToIndex() : this.pouringToIndex,
             isDeadlocked: isDeadlocked ?? this.isDeadlocked,
+      cookedSignature: cookedSignature != null ? cookedSignature() : this.cookedSignature,
 moveCount: moveCount ?? this.moveCount,
       error: error,
       isRandomMode: isRandomMode ?? this.isRandomMode,
@@ -617,7 +621,7 @@ class GameViewModel extends StateNotifier<GameViewModelState> {
     final capacity = level.tubes.first.capacity;
     final updatedTubes = [...level.tubes, Tube(colors: const [], capacity: capacity)];
     final updatedLevel = level.copyWith(tubes: updatedTubes);
-    state = state.copyWith(level: updatedLevel, isDeadlocked: false, selectedTubeIndex: () => null);
+    state = state.copyWith(level: updatedLevel, isDeadlocked: false, cookedSignature: () => null, selectedTubeIndex: () => null);
   }
 
   Future<void> completePendingPour() async {
@@ -685,13 +689,20 @@ scheduleLiveCheck();
         }
       }
 
+      final nextMoveCount = state.moveCount + 1;
+      final cap = newLevel.tubes.isNotEmpty ? newLevel.tubes.first.capacity : 4;
+      final deadlocked = !isComplete && CookedLevelDetector.isCooked(newLevel.tubes, capacity: cap);
+      final sig = deadlocked ? CookedLevelDetector.boardSignature(newLevel.tubes, nextMoveCount) : null;
+
       state = state.copyWith(
         level: newLevel,
-        moveCount: state.moveCount + 1,
+        moveCount: nextMoveCount,
         selectedTubeIndex: () => null,
         pouringFromIndex: () => null,
         pouringToIndex: () => null,
         isComplete: isComplete,
+        isDeadlocked: deadlocked,
+        cookedSignature: () => sig,
         moveHistory: [...state.moveHistory, snapshot],
       );
 

@@ -179,52 +179,14 @@ class _GameViewState extends ConsumerState<GameView> {
         }
         _game!.updateState(next);
       }
-        if (!next.isComplete &&
+if (!next.isComplete &&
             !next.isTimeOut &&
             next.pouringFromIndex == null &&
             next.isDeadlocked &&
-            !_isCookedDialogOpen &&
             next.cookedSignature != null &&
             next.cookedSignature != prev?.cookedSignature) {
-          _isCookedDialogOpen = true;
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (!mounted) {
-              _isCookedDialogOpen = false;
-              return;
-            }
-            final lvl = ref.read(gameViewModelProvider).level?.levelNumber ?? widget.levelNumber;
-            showDialog<void>(
-              context: context,
-              barrierDismissible: false,
-              builder: (dialogCtx) => StuckRecoveryModal(
-                levelNumber: lvl,
-                onRetry: () {
-                  Navigator.of(dialogCtx).pop();
-                  ref.read(gameViewModelProvider.notifier).resetLevel();
-                },
-                onBuyTempTube: () {
-                  unawaited(() async {
-                  final paid = await CoinService.instance.spendCoins(200);
-                  if (!dialogCtx.mounted) return;
-                  Navigator.of(dialogCtx).pop();
-                  if (!mounted) return;
-                  if (!paid) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Need 200 coins to add 1 tube.')),
-                    );
-                    return;
-                  }
-                  final notifier = ref.read(gameViewModelProvider.notifier);
-                  notifier.addExtraEmptyTube();
-                  final latest = ref.read(gameViewModelProvider);
-                  _game?.updateState(latest);
-                  }());
-                },
-              ),
-            ).whenComplete(() {
-              if (mounted) _isCookedDialogOpen = false;
-            });
-          });
+          // Automatic cooked/extra-tube popup suppressed; keep detection state only.
+          _isCookedDialogOpen = false;
         }
         if (next.isComplete && !(prev?.isComplete ?? false)) {
           final delayMs = next.isInstantPouringEnabled ? 0 : 500;

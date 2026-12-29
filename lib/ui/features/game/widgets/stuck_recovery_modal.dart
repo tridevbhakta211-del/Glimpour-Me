@@ -39,7 +39,7 @@ class StuckRecoveryModal extends StatelessWidget {
             SizedBox(
               height: 84,
               child: Image.asset(
-                GeneratedRewardAssets.tubeGlassTemplate,
+                GeneratedRewardAssets.coinGold,
                 fit: BoxFit.contain,
                 errorBuilder: (_, __, ___) => const Icon(
                   Icons.science_rounded,

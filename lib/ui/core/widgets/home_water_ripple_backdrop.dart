@@ -40,7 +40,7 @@ class _HomeWaterRippleBackdropState extends State<HomeWaterRippleBackdrop>
     }
     _rippleCtrl = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 950),
+      duration: const Duration(milliseconds: 1100),
     );
   }
 
@@ -147,32 +147,76 @@ class _WaterFlowAnd3DRipplePainter extends CustomPainter {
       canvas.drawPath(path, wavePaint);
     }
 
-    if (tapPos != null && rippleT > 0.0 && rippleT < 1.0) {
-      final maxR = max(size.width, size.height) * 0.42;
-      final radius = 14 + rippleT * maxR;
-      final fade = (1.0 - rippleT).clamp(0.0, 1.0);
-      final bendOffset = Offset(cos(angle) * 6 * rippleT, sin(angle) * 6 * rippleT);
-      final center = tapPos! + bendOffset;
-
-      final ringPaint = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = (18 * fade).clamp(2.0, 18.0)
-        ..blendMode = BlendMode.plus
-        ..shader = RadialGradient(
-          colors: [
-            Colors.white.withValues(alpha: 0.55 * fade),
-            rippleColor.withValues(alpha: 0.72 * fade),
-            rippleColor.withValues(alpha: 0.0),
-          ],
-          stops: const [0.0, 0.55, 1.0],
-        ).createShader(Rect.fromCircle(center: center, radius: radius + 18));
-      canvas.drawCircle(center, radius, ringPaint);
-    }
-
     canvas.drawRect(
       bgRect,
-      Paint()..color = Colors.black.withValues(alpha: dimOpacity.clamp(0.58, 0.78)),
+      Paint()..color = Colors.black.withValues(alpha: dimOpacity.clamp(0.56, 0.76)),
     );
+
+    if (tapPos != null && rippleT > 0.0 && rippleT < 1.0) {
+      final eased = Curves.easeOutCubic.transform(rippleT);
+      final fade = (1.0 - rippleT).clamp(0.0, 1.0);
+      final maxR = max(size.width, size.height) * 0.44;
+      final radius = 16.0 + eased * maxR;
+      final center = tapPos!;
+
+      canvas.drawCircle(
+        center,
+        radius,
+        Paint()
+          ..shader = RadialGradient(
+            colors: [
+              Colors.transparent,
+              rippleColor.withValues(alpha: 0.16 * fade),
+              Colors.transparent,
+            ],
+            stops: const [0.65, 0.90, 1.0],
+          ).createShader(Rect.fromCircle(center: center, radius: radius)),
+      );
+
+      if (radius > 10) {
+        canvas.drawCircle(
+          center,
+          radius - 6,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = (10 * fade).clamp(1.5, 10.0)
+            ..color = Colors.black.withValues(alpha: 0.42 * fade),
+        );
+      }
+
+      canvas.drawCircle(
+        center,
+        radius,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = (14 * fade).clamp(2.5, 14.0)
+          ..color = rippleColor.withValues(alpha: 0.88 * fade)
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, 4.0 * fade + 0.5),
+      );
+
+      canvas.drawCircle(
+        center,
+        radius + 1.5,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = (3.5 * fade).clamp(0.8, 3.5)
+          ..color = Colors.white.withValues(alpha: 0.92 * fade),
+      );
+
+      if (rippleT > 0.14) {
+        final echoT = ((rippleT - 0.14) / 0.86).clamp(0.0, 1.0);
+        final echoFade = (1.0 - echoT).clamp(0.0, 1.0);
+        final echoR = 12.0 + Curves.easeOutCubic.transform(echoT) * maxR * 0.62;
+        canvas.drawCircle(
+          center,
+          echoR,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = (2.5 * echoFade).clamp(0.6, 2.5)
+            ..color = Colors.white.withValues(alpha: 0.48 * echoFade),
+        );
+      }
+    }
   }
 
   @override

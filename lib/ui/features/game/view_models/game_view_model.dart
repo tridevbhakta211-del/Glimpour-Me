@@ -55,6 +55,7 @@ this.isUndoDecrementsMovesEnabled = false,
     this.customBackgroundImagePath,
     this.isHolidayModeEnabled = false,
     this.isSolving = false,
+    this.cookedSignature,
   });
 
   final GameLevel? level;

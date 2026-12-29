@@ -22,29 +22,26 @@ class HomeWaterRippleBackdrop extends StatefulWidget {
 
 class _HomeWaterRippleBackdropState extends State<HomeWaterRippleBackdrop>
     with TickerProviderStateMixin {
-  static const int _frameIntervalMs = 42;
-
   late final AnimationController _flowCtrl;
   late final AnimationController _rippleCtrl;
   Offset? _tapPos;
   Color _rippleColor = AppColors.ripplePalette.first;
   int _colorIdx = 0;
-  int _lastPaintMs = 0;
-  double _cachedFlowT = 0.0;
-  double _cachedRippleT = 0.0;
 
   @override
   void initState() {
     super.initState();
-    _flowCtrl = AnimationController(vsync: this, duration: const Duration(seconds: 14));
+    _flowCtrl = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 14),
+    );
     if (widget.animationsEnabled) _flowCtrl.repeat();
-    _rippleCtrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 2400))
-      ..addStatusListener((s) {
+    _rippleCtrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 2000),
+    )..addStatusListener((s) {
         if (s == AnimationStatus.completed && mounted) {
-          setState(() {
-            _cachedRippleT = 0.0;
-            _tapPos = null;
-          });
+          setState(() => _tapPos = null);
         }
       });
   }
@@ -59,11 +56,9 @@ class _HomeWaterRippleBackdropState extends State<HomeWaterRippleBackdrop>
   void _triggerSingleRipple(Offset localPos) {
     if (!widget.animationsEnabled) return;
     _colorIdx = (_colorIdx + 1) % AppColors.ripplePalette.length;
-    _lastPaintMs = 0;
     setState(() {
       _tapPos = localPos;
       _rippleColor = AppColors.ripplePalette[_colorIdx];
-      _cachedRippleT = 0.01;
     });
     _rippleCtrl.forward(from: 0.0);
   }
@@ -79,17 +74,10 @@ class _HomeWaterRippleBackdropState extends State<HomeWaterRippleBackdrop>
           if (!widget.animationsEnabled && widget.staticColor != null) {
             return ColoredBox(color: widget.staticColor!, child: widget.child);
           }
-          final nowMs = DateTime.now().millisecondsSinceEpoch;
-          final active = _tapPos != null && _rippleCtrl.isAnimating;
-          if (_lastPaintMs == 0 || nowMs - _lastPaintMs >= _frameIntervalMs || !active) {
-            _lastPaintMs = nowMs;
-            _cachedFlowT = _flowCtrl.value;
-            _cachedRippleT = _tapPos == null ? 0.0 : _rippleCtrl.value;
-          }
           return CustomPaint(
-            painter: _WaterFlowAndSingle24FpsRipplePainter(
-              flowT: _cachedFlowT,
-              rippleT: _cachedRippleT,
+            painter: _WaterFlowAndSingle60FpsRipplePainter(
+              flowT: _flowCtrl.value,
+              rippleT: _tapPos == null ? 0.0 : _rippleCtrl.value,
               tapPos: _tapPos,
               rippleColor: _rippleColor,
               dimOpacity: widget.dimOpacity,
@@ -102,8 +90,8 @@ class _HomeWaterRippleBackdropState extends State<HomeWaterRippleBackdrop>
   }
 }
 
-class _WaterFlowAndSingle24FpsRipplePainter extends CustomPainter {
-  _WaterFlowAndSingle24FpsRipplePainter({
+class _WaterFlowAndSingle60FpsRipplePainter extends CustomPainter {
+  _WaterFlowAndSingle60FpsRipplePainter({
     required this.flowT,
     required this.rippleT,
     required this.tapPos,
@@ -147,33 +135,33 @@ class _WaterFlowAndSingle24FpsRipplePainter extends CustomPainter {
     if (tapPos != null && rippleT > 0.0 && rippleT < 1.0) {
       final eased = Curves.easeOutQuart.transform(rippleT);
       final fade = pow(1.0 - rippleT, 1.35).toDouble().clamp(0.0, 1.0);
-      final radius = 14.0 + eased * max(size.width, size.height) * 0.36;
+      final radius = 12.0 + eased * max(size.width, size.height) * 0.38;
       final center = tapPos!;
 
-      if (radius > 12) {
+      if (radius > 8) {
         final troughPaint = Paint()
           ..style = PaintingStyle.stroke
-          ..strokeWidth = (8.0 * fade).clamp(1.5, 8.0)
-          ..color = Colors.black.withValues(alpha: 0.45 * fade);
-        canvas.drawCircle(center, radius - 5, troughPaint);
+          ..strokeWidth = (2.5 * fade).clamp(0.8, 2.5)
+          ..color = Colors.black.withValues(alpha: 0.40 * fade);
+        canvas.drawCircle(center, radius - 2.5, troughPaint);
       }
 
       final crestPaint = Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = (11.0 * fade).clamp(2.5, 11.0)
-        ..color = rippleColor.withValues(alpha: 0.90 * fade);
+        ..strokeWidth = (3.5 * fade).clamp(1.0, 3.5)
+        ..color = rippleColor.withValues(alpha: 0.92 * fade);
       canvas.drawCircle(center, radius, crestPaint);
 
       final rimPaint = Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = (3.0 * fade).clamp(1.0, 3.0)
+        ..strokeWidth = (1.2 * fade).clamp(0.5, 1.2)
         ..color = Colors.white.withValues(alpha: 0.95 * fade);
-      canvas.drawCircle(center, radius + 2.0, rimPaint);
+      canvas.drawCircle(center, radius + 1.5, rimPaint);
     }
   }
 
   @override
-  bool shouldRepaint(covariant _WaterFlowAndSingle24FpsRipplePainter old) {
+  bool shouldRepaint(covariant _WaterFlowAndSingle60FpsRipplePainter old) {
     return old.flowT != flowT ||
         old.rippleT != rippleT ||
         old.tapPos != tapPos ||

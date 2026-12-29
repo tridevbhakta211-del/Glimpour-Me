@@ -1,215 +1,170 @@
-import 'dart:math' as math;
+import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:watersort/ui/core/theme/app_colors.dart';
-
-class _WaterRipple {
-  _WaterRipple({
-    required this.origin,
-    required this.color,
-    required this.startMs,
-    required this.durationMs,
-  });
-
-  final Offset origin;
-  final Color color;
-  final int startMs;
-  final int durationMs;
-}
 
 class HomeWaterRippleBackdrop extends StatefulWidget {
   const HomeWaterRippleBackdrop({
     super.key,
     required this.child,
-    this.flowDuration = const Duration(seconds: 13),
-    this.dimOpacity = 0.46,
-    this.animationsEnabled = true,
-    this.staticColor = const Color(0xFF2A1026),
+    this.dimOpacity = 0.68,
   });
 
   final Widget child;
-  final Duration flowDuration;
   final double dimOpacity;
-  final bool animationsEnabled;
-  final Color staticColor;
 
   @override
   State<HomeWaterRippleBackdrop> createState() => _HomeWaterRippleBackdropState();
 }
 
 class _HomeWaterRippleBackdropState extends State<HomeWaterRippleBackdrop>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-  _WaterRipple? _ripple;
-  final math.Random _rng = math.Random();
+    with TickerProviderStateMixin {
+  late final AnimationController _flowCtrl;
+  late final AnimationController _rippleCtrl;
+  Offset? _tapPos;
+  Color _rippleColor = AppColors.ripplePalette.first;
+  int _colorIdx = 0;
 
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
+    _flowCtrl = AnimationController(
       vsync: this,
-      duration: widget.flowDuration,
+      duration: const Duration(seconds: 9),
+    )..repeat();
+    _rippleCtrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 950),
     );
-    if (widget.animationsEnabled) {
-      _controller.repeat();
-    }
-  }
-
-  @override
-  void didUpdateWidget(covariant HomeWaterRippleBackdrop oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (false) {
-      _ripple = null;
-      _controller.stop();
-    } else if (!_controller.isAnimating) {
-      _controller.repeat();
-    }
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    _flowCtrl.dispose();
+    _rippleCtrl.dispose();
     super.dispose();
   }
 
-  Color _vibrantPaletteColor() {
-    final palette = AppColors.waterColors;
-    if (palette.isEmpty) return AppColors.accent;
-    final base = palette[_rng.nextInt(palette.length)];
-    final hsl = HSLColor.fromColor(base);
-    return hsl
-        .withSaturation((hsl.saturation * 1.2).clamp(0.0, 1.0))
-        .withLightness(hsl.lightness.clamp(0.54, 0.80))
-        .toColor();
-  }
-
-  void _spawnRipple(Offset localPos) {
-    if (!mounted) return;
-    final now = DateTime.now().millisecondsSinceEpoch;
-    _ripple = _WaterRipple(
-      origin: localPos,
-      color: _vibrantPaletteColor(),
-      startMs: now,
-      durationMs: 950,
-    );
-    if (!_controller.isAnimating) {
-      _controller.repeat();
-    }
+  void _triggerSingleRipple(Offset localPos) {
+    _colorIdx = (_colorIdx + 1) % AppColors.ripplePalette.length;
+    setState(() {
+      _tapPos = localPos;
+      _rippleColor = AppColors.ripplePalette[_colorIdx];
+    });
+    _rippleCtrl.forward(from: 0.0);
   }
 
   @override
   Widget build(BuildContext context) {
-    if (false) {
-      return ColoredBox(
-        color: widget.staticColor,
-        child: widget.child,
-      );
-    }
-
     return Listener(
       behavior: HitTestBehavior.translucent,
-      onPointerDown: (event) => _spawnRipple(event.localPosition),
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          Positioned.fill(
-            child: IgnorePointer(
-              child: RepaintBoundary(
-                child: AnimatedBuilder(
-                  animation: _controller,
-                  builder: (context, _) {
-                    final now = DateTime.now().millisecondsSinceEpoch;
-                    final r = _ripple;
-                    if (r != null && now - r.startMs >= r.durationMs) {
-                      _ripple = null;
-                    }
-                    return CustomPaint(
-                      painter: _HomeWaterPainter(
-                        t: _controller.value,
-                        palette: AppColors.waterColors,
-                        accent: AppColors.accent,
-                        dimOpacity: widget.dimOpacity.clamp(0.20, 0.75),
-                        ripple: _ripple,
-                        nowMs: now,
-                      ),
-                    );
-                  },
-                ),
-              ),
+      onPointerDown: (e) => _triggerSingleRipple(e.localPosition),
+      child: AnimatedBuilder(
+        animation: Listenable.merge([_flowCtrl, _rippleCtrl]),
+        builder: (context, _) {
+          return CustomPaint(
+            painter: _WaterFlowAnd3DRipplePainter(
+              flowT: _flowCtrl.value,
+              rippleT: _tapPos == null ? 0.0 : _rippleCtrl.value,
+              tapPos: _tapPos,
+              rippleColor: _rippleColor,
+              dimOpacity: widget.dimOpacity,
             ),
-          ),
-          widget.child,
-        ],
+            child: widget.child,
+          );
+        },
       ),
     );
   }
 }
 
-class _HomeWaterPainter extends CustomPainter {
-  const _HomeWaterPainter({
-    required this.t,
-    required this.palette,
-    required this.accent,
+class _WaterFlowAnd3DRipplePainter extends CustomPainter {
+  _WaterFlowAnd3DRipplePainter({
+    required this.flowT,
+    required this.rippleT,
+    required this.tapPos,
+    required this.rippleColor,
     required this.dimOpacity,
-    required this.ripple,
-    required this.nowMs,
   });
 
-  final double t;
-  final List<Color> palette;
-  final Color accent;
+  final double flowT;
+  final double rippleT;
+  final Offset? tapPos;
+  final Color rippleColor;
   final double dimOpacity;
-  final _WaterRipple? ripple;
-  final int nowMs;
-
-  Color _lerp(Color a, Color b, double amount) => Color.lerp(a, b, amount) ?? a;
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (size.isEmpty) return;
+    final palette = AppColors.vibrantWaterGradients;
+    final scaled = flowT * palette.length;
+    final i0 = scaled.floor() % palette.length;
+    final i1 = (i0 + 1) % palette.length;
+    final mix = scaled - scaled.floor();
 
-    final colors = palette.isNotEmpty ? palette : <Color>[accent];
-    final count = colors.length;
-    final phase = t * count;
-    final idx0 = phase.floor() % count;
-    final idx1 = (idx0 + 1) % count;
-    final frac = phase - phase.floor();
+    final cA = Color.lerp(palette[i0][0], palette[i1][0], mix)!;
+    final cB = Color.lerp(palette[i0][1], palette[i1][1], mix)!;
 
-    final cA = _lerp(colors[idx0], colors[idx1], frac);
-    final angle = t * math.pi * 2;
-    const deepBase = Color(0xFF1A0B1A);
-
-    final flowPaint = Paint()
+    final angle = flowT * pi * 2;
+    final bgRect = Offset.zero & size;
+    final bgPaint = Paint()
       ..shader = LinearGradient(
-        begin: Alignment(math.cos(angle) * 0.9, math.sin(angle) * 0.9),
-        end: Alignment(-math.cos(angle) * 0.9, -math.sin(angle) * 0.9),
+        begin: Alignment(cos(angle) * 0.9, sin(angle) * 0.9),
+        end: Alignment(-cos(angle) * 0.9, -sin(angle) * 0.9),
         colors: [
-          _lerp(deepBase, cA, 0.55),
-          const Color(0xFF2A1026),
+          cA.withValues(alpha: 0.92),
+          cB.withValues(alpha: 0.85),
+          const Color(0xFF090B1A),
         ],
-      ).createShader(Offset.zero & size);
+        stops: const [0.0, 0.52, 1.0],
+      ).createShader(bgRect);
+    canvas.drawRect(bgRect, bgPaint);
 
-    canvas.drawRect(Offset.zero & size, flowPaint);
+    final wavePaint = Paint()
+      ..style = PaintingStyle.fill
+      ..blendMode = BlendMode.screen;
+    for (int band = 0; band < 3; band++) {
+      final path = Path();
+      final baseY = size.height * (0.22 + band * 0.28);
+      path.moveTo(0, size.height);
+      for (double x = 0; x <= size.width; x += 24) {
+        final phase = (x / size.width) * pi * 2 + angle * (band + 1) * 0.6;
+        final y = baseY + sin(phase) * 34;
+        path.lineTo(x, y);
+      }
+      path.lineTo(size.width, size.height);
+      path.close();
+      wavePaint.color = (band.isEven ? cA : cB).withValues(alpha: 0.14);
+      canvas.drawPath(path, wavePaint);
+    }
+
+    if (tapPos != null && rippleT > 0.0 && rippleT < 1.0) {
+      final maxR = max(size.width, size.height) * 0.42;
+      final radius = 14 + rippleT * maxR;
+      final fade = (1.0 - rippleT).clamp(0.0, 1.0);
+      final bendOffset = Offset(cos(angle) * 6 * rippleT, sin(angle) * 6 * rippleT);
+      final center = tapPos! + bendOffset;
+
+      final ringPaint = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = (18 * fade).clamp(2.0, 18.0)
+        ..blendMode = BlendMode.plus
+        ..shader = RadialGradient(
+          colors: [
+            Colors.white.withValues(alpha: 0.55 * fade),
+            rippleColor.withValues(alpha: 0.72 * fade),
+            rippleColor.withValues(alpha: 0.0),
+          ],
+          stops: const [0.0, 0.55, 1.0],
+        ).createShader(Rect.fromCircle(center: center, radius: radius + 18));
+      canvas.drawCircle(center, radius, ringPaint);
+    }
+
     canvas.drawRect(
-      Offset.zero & size,
-      Paint()..color = Colors.black.withValues(alpha: dimOpacity),
+      bgRect,
+      Paint()..color = Colors.black.withValues(alpha: dimOpacity.clamp(0.58, 0.78)),
     );
-
-    final r = ripple;
-    if (r == null) return;
-
-    final p = ((nowMs - r.startMs) / r.durationMs).clamp(0.0, 1.0);
-    final ease = Curves.easeOutQuart.transform(p);
-    final fade = (1.0 - p).clamp(0.0, 1.0);
-    final maxReach = math.sqrt(size.width * size.width + size.height * size.height) * 0.55;
-    final radius = 16.0 + ease * maxReach;
-
-    final ringPaint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.6
-      ..color = r.color.withValues(alpha: fade * 0.78);
-    canvas.drawCircle(r.origin, radius, ringPaint);
   }
 
   @override
-  bool shouldRepaint(covariant _HomeWaterPainter oldDelegate) => true;
+  bool shouldRepaint(covariant _WaterFlowAnd3DRipplePainter old) => true;
 }
+[copied command + output to clipboard]

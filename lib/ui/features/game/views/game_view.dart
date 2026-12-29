@@ -184,8 +184,7 @@ class _GameViewState extends ConsumerState<GameView> {
             next.pouringFromIndex == null &&
             next.isDeadlocked &&
             !_isCookedDialogOpen &&
-            next.cookedSignature != null &&
-            next.cookedSignature != prev?.cookedSignature) {
+            next.cookedSignature != null) {
           _isCookedDialogOpen = true;
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (!mounted) {
@@ -205,7 +204,6 @@ class _GameViewState extends ConsumerState<GameView> {
                 },
                 onBuyTempTube: () {
                   notifier.addExtraEmptyTube();
-                  Navigator.of(dialogCtx).pop();
                 },
               ),
             ).whenComplete(() {
@@ -264,7 +262,7 @@ class _GameViewState extends ConsumerState<GameView> {
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: HomeWaterRippleBackdrop(
-        dimOpacity: 0.56,
+        dimOpacity: 0.68,
         child: Container(
         decoration: bgImage != null
             ? BoxDecoration(

@@ -39,15 +39,15 @@ class AppColors {
   static Color get accent {
     switch (_activeTheme) {
       case ThemePack.midnight: return const Color(0xFF86EF4D);
-      case ThemePack.cyberpunk: return const Color(0xFFFF007F);
+      case ThemePack.cyberpunk: return const Color(0xFFFF1E8A);
       case ThemePack.forest: return const Color(0xFF50C878);
       case ThemePack.space: return const Color(0xFFBD93F9);
       case ThemePack.retro: return const Color(0xFFFFB86C);
       case ThemePack.sunset: return const Color(0xFFF9844A);
-      case ThemePack.neon: return const Color(0xFF39FF14);
+      case ThemePack.neon: return const Color(0xFF2BFF2B);
       case ThemePack.ocean: return const Color(0xFF00D2FF);
       case ThemePack.volcano: return const Color(0xFFFF4500);
-      case ThemePack.aurora: return const Color(0xFF00FFCC);
+      case ThemePack.aurora: return const Color(0xFF00F5D4);
       case ThemePack.lavender: return const Color(0xFFE0B0FF);
       case ThemePack.desert: return const Color(0xFFE6C229);
       case ThemePack.glitch: return const Color(0xFF00FF00);
@@ -88,6 +88,24 @@ class AppColors {
   static Color get gridLines => const Color(0xFF24344D);
 
   static Color get darkBg => bg;
+
+  static const List<List<Color>> vibrantWaterGradients = [
+    [Color(0xFFFF1E56), Color(0xFFFF9A00)],
+    [Color(0xFF00F5D4), Color(0xFF00BBF9)],
+    [Color(0xFF9B5DE5), Color(0xFFF15BB5)],
+    [Color(0xFF00E676), Color(0xFFAEEA00)],
+    [Color(0xFFFF3D00), Color(0xFFFFEA00)],
+    [Color(0xFF2979FF), Color(0xFFD500F9)],
+  ];
+  static const List<Color> ripplePalette = [
+    Color(0xFF00F5D4),
+    Color(0xFFFF2A85),
+    Color(0xFFFFBE0B),
+    Color(0xFF8338EC),
+    Color(0xFF3A86FF),
+    Color(0xFF00E676),
+  ];
+
   static Color get darkSurface => const Color(0xFF151E2E);
   static Color get darkCard => const Color(0xFF1B273B);
   static Color get darkBorder => accent;

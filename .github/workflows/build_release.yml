@@ -41,11 +41,11 @@ jobs:
           test -s android/app/upload-keystore.jks
           STORE_PWD="${KEY_STORE_PASSWORD:-${STORE_PASSWORD:-$ANDROID_KEYSTORE_PASSWORD}}"
           cat > android/key.properties <<EOF
-storeFile=upload-keystore.jks
-storePassword=${STORE_PWD}
-keyAlias=${KEY_ALIAS}
-keyPassword=${KEY_PASSWORD}
-EOF
+            storeFile=upload-keystore.jks
+            storePassword=${STORE_PWD}
+            keyAlias=${KEY_ALIAS}
+            keyPassword=${KEY_PASSWORD}
+          EOF
 
       - name: Build Android App Bundle (.aab)
         env:

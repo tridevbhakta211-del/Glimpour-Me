@@ -1,3 +1,4 @@
+import 'package:watersort/core/audio/coin_sound_player.dart';
 import '../../core/feedback/glimpour_prefs.dart';
 
 class BackgroundPack {
@@ -55,6 +56,7 @@ class StarRewardService {
     final starBonusCoins = newStarDelta * 15;
     final totalEarned = baseWinCoins + starBonusCoins;
     await GlimpourPrefs.addCoins(totalEarned);
+    await CoinSoundPlayer.play();
     return WinRewardResult(
       stars: stars,
       winCoins: baseWinCoins,

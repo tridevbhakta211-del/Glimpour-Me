@@ -1,6 +1,7 @@
 import 'package:watersort/core/feedback/glimpour_prefs.dart';
 import 'package:watersort/ui/features/game/widgets/retroactive_reward_modal.dart';
 import 'package:watersort/core/rewards/coin_service.dart';
+import 'package:watersort/core/audio/coin_sound_player.dart';
 import 'package:watersort/ui/features/game/widgets/ad_fallback_modal.dart';
 import 'package:watersort/ui/features/game/widgets/stuck_recovery_modal.dart';
 import 'package:watersort/ui/features/game/widgets/reward_chest_modal.dart';
@@ -236,6 +237,7 @@ class _GameViewState extends ConsumerState<GameView> {
                     final box = _coinKey.currentContext?.findRenderObject() as RenderBox?;
                     setState(() {
                       _burstCoins = c;
+                      CoinSoundPlayer.play();
                       _bStart = Offset(sz.width * .5, sz.height * .55);
                       _bEnd = box?.localToGlobal(box.size.center(Offset.zero)) ??
                           Offset(sz.width - 48, 48);
